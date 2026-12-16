@@ -1,0 +1,6 @@
+facility_id,facility_name,facility_type,state,taluk_or_block,district,ownership,address,phone,services_verified,record_status,official_source_url
+FAC-DEMO-01,Example Primary Health Centre A,PHC,Karnataka,Demo Taluk,Demo District,PUBLIC,Not verified,Not verified,Not verified,SYNTHETIC DEMO RECORD — replace with verified official facility data,
+FAC-DEMO-02,Example Community Health Centre B,CHC,Karnataka,Demo Taluk,Demo District,PUBLIC,Not verified,Not verified,Not verified,SYNTHETIC DEMO RECORD — replace with verified official facility data,
+FAC-DEMO-03,Example District Hospital C,District Hospital,Karnataka,Demo Taluk,Demo District,PUBLIC,Not verified,Not verified,Not verified,SYNTHETIC DEMO RECORD — replace with verified official facility data,
+FAC-DEMO-04,Example PHC D,PHC,Kerala,Demo Taluk,Demo District,PUBLIC,Not verified,Not verified,Not verified,SYNTHETIC DEMO RECORD — replace with verified official facility data,
+FAC-DEMO-05,Example Government Hospital E,Government Hospital,Tamil Nadu,Demo Taluk,Demo District,PUBLIC,Not verified,Not verified,Not verified,SYNTHETIC DEMO RECORD — replace with verified official facility data,

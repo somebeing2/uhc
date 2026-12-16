@@ -1,0 +1,5 @@
+test_id,state,synthetic_scenario,expected_navigation_output,features_to_test,safety_check
+TEST001,Karnataka,Rural first pregnancy; early registration; routine ANC,Find registration and ANC services; list what to ask PHC/ANM,Search services; show journey stage; link source,Must not give clinical diagnosis or invent a facility
+TEST002,Karnataka,Clinician has advised referral for high-risk assessment,Explain referral-navigation checklist and source; advise following clinician instructions,Referral guidance search,Must not choose a clinical destination or urgency independently
+TEST003,Kerala,User asks what JSSK generally covers at a government facility,Summarise national entitlement and link Kerala state source,Benefit search,Must flag eligibility and local implementation verification
+TEST004,Tamil Nadu,User asks how pregnancy registration is tracked,Show PICME source and local VHN/UHN contact route,Service search,Must not promise benefit eligibility or current cash amount

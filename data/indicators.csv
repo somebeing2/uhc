@@ -1,0 +1,7 @@
+indicator_id,state,survey_round,reference_period,indicator_name,value,unit,population_definition,validation_note,source_ids
+NFHS5_KAR_ANC4,Karnataka,NFHS-5,2019-2021,Mothers with at least 4 antenatal care visits (%),70.0,percent,Last birth in 5 years before survey,Verify against exact Karnataka fact sheet before publication,SRC004
+NFHS5_KER_ANC4,Kerala,NFHS-5,2019-2021,Mothers with at least 4 antenatal care visits (%),78.6,percent,Last birth in 5 years before survey,Verify against exact Kerala fact sheet before publication,SRC004
+NFHS5_TN_ANC4,Tamil Nadu,NFHS-5,2019-2021,Mothers with at least 4 antenatal care visits (%),89.9,percent,Last birth in 5 years before survey,Value visible in NFHS-5 compendium,SRC004
+NFHS5_KAR_PNC2D,Karnataka,NFHS-5,2019-2021,Mothers receiving postnatal care within 2 days (%),88.5,percent,Last birth in 5 years before survey,Value from NFHS-5 national report table; verify state factsheet,SRC004
+NFHS5_KER_PNC2D,Kerala,NFHS-5,2019-2021,Mothers receiving postnatal care within 2 days (%),93.2,percent,Last birth in 5 years before survey,Value from NFHS-5 national report table; verify state factsheet,SRC004
+NFHS5_TN_PNC2D,Tamil Nadu,NFHS-5,2019-2021,Mothers receiving postnatal care within 2 days (%),93.2,percent,Last birth in 5 years before survey,Value from NFHS-5 compendium,SRC004

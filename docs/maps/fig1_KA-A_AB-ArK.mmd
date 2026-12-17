@@ -1,0 +1,10 @@
+%%{init: {'theme':'default','flowchart':{'htmlLabels':true,'wrappingWidth':420}}}%%
+flowchart TD
+%% Figure 1. Citizen journey for AB-ArK (KA-A). Transcribed from Report v1.0, Figure 1.
+A["1 Person needs hospital care<br/>Resident or general patient [S02 official]"] --> B["2 Visit public health institution<br/>Aadhaar and PDS card [S05 official]<br/>Pain point: biometric fallback may be needed [S01 official]"]
+B --> C["3 Staff run Aadhaar e-KYC<br/>ArKID issued, Rs 10 or Rs 35 [S01, S02 official]<br/>Pain point: no citizen status page found [S01 not found]"]
+C --> D["4 Primary and simple secondary care at PHI [S05 official]"]
+D --> E{"5 Referral needed?"}
+E -- Yes --> F["6 Referral to empanelled private hospital<br/>Aadhaar authentication mandatory [S01 official]"]
+E -- No --> G["7 Continue at PHI [S05 official]"]
+F --> H["8 Cashless care up to Rs 5 lakh per family [S02 official]"]

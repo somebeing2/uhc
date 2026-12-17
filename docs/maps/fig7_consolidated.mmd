@@ -1,0 +1,15 @@
+%%{init: {'theme':'default','flowchart':{'htmlLabels':true,'wrappingWidth':420}}}%%
+flowchart TD
+%% Figure 7. Consolidated comparison of the six cases. Transcribed from Report v1.0, Figure 7.
+subgraph HA["Hospitalisation assurance"]
+  A1["AB-ArK<br/>portal information, staff enrolment<br/>no citizen status page [S01]"]
+  A2["KASP<br/>kiosk enrolment, portal information<br/>no self-application page [S38]"]
+  A3["CMCHIS<br/>six online tiles, untested<br/>district office application [S15, S16]"]
+end
+subgraph CN["Community NCD programmes"]
+  B1["Gruha Arogya<br/>household screening<br/>no citizen channel found [S08]"]
+  B2["Amrutham Arogyam<br/>clinic screening<br/>no citizen channel found [S12]"]
+  B3["MTM<br/>doorstep visits and medicines<br/>no citizen channel found [S23]"]
+end
+HA --> Z["Digital access today<br/>citizen-facing information yes<br/>citizen transactions limited<br/>staff data entry in all three community programmes"]
+CN --> Z

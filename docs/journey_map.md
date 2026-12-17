@@ -1,36 +1,47 @@
-# One-page journey map - maternal and newborn care, rural Raichur (Karnataka)
+# Diabetes follow-up pathway in Karnataka - journey map
 
-Setting: rural Raichur district, Karnataka (decision DEC02; district values from NFHS-5 need confirmation, gap G01). Pathway: maternal and newborn care through government services. Figure: `docs/journey_map.png` / `journey_map.svg` (generated from `data/pathway.csv` by `scripts/build_figures.py`).
+Current and proposed maps are editable Mermaid files: docs/maps/fig8_KA_diabetes_pathway_current.mmd and docs/maps/fig9_KA_diabetes_pathway_proposed.mmd (PNG renders beside them; rebuild with python scripts/build_figures.py). The app's Patient journey page draws the same steps from data/pathway.csv.
+
+## Current pathway (what sources show)
 
 ```mermaid
-flowchart LR
-    J1["J1: Recognise pregnancy or newborn need"] --> J2["J2: Register pregnancy"]
-    J2 --> J3["J3: Antenatal care"] --> J4["J4: Risk identification and referral"]
-    J4 --> J5["J5: Delivery and benefits (JSSK, JSY)"] --> J6["J6: Postnatal and newborn care"]
-    J6 --> J7["J7: Benefit receipt and continuing follow-up"]
-    H["Assisted route at every stage: ASHA / ANM / VHN-UHN / health centre; emergency 108"]
-    H -.-> J2 & J4 & J5 & J6
-    F1(["F1 late registration"]) -.- J2
-    F2(["F2 referral not completed"]) -.- J4
-    F3(["F3 out-of-pocket despite JSSK"]) -.- J5
-    F4(["F4 JSY documents / payment unclear"]) -.- J7
-    F5(["F5 postnatal follow-up missed"]) -.- J6
+%%{init: {'theme':'default','flowchart':{'htmlLabels':true,'wrappingWidth':420}}}%%
+flowchart TD
+%% Figure 8. Diabetes follow-up pathway in Karnataka (current state). Transcribed from Report v1.0, Figure 8.
+A["1 Screening at home<br/>age 30 and above, 14 NCDs [S08 secondary]"] --> B["2 Blood pressure and glucose recorded<br/>data entered in NCD portal by CHO [S08 secondary]<br/>Citizen digital access: none found [S08 not found]"]
+B --> C["3 Diagnosis at Ayushman Arogya Mandir<br/>free medicines started [S08 secondary]"]
+C --> D["4 Routine follow-up<br/>interval and refill rule not found [S08 not found]<br/>Citizen digital access: none found [S08 not found]"]
+D --> E["5 Complication suspected<br/>referral to taluk or district hospital [S06 official]"]
+E --> F["6 Hospitalisation under AB-ArK<br/>Aadhaar and PDS card, referral for private care [S02, S05 official]<br/>Citizen digital access: card only, no status tracking [S01 not found]"]
+F --> G["7 Discharge and return to AAM<br/>linkage between records not found [S08 not found]"]
 ```
 
-![Journey map](journey_map.svg)
+## Step table
 
-## Detailed pathway table
-| Stage | What the person needs | Who helps in person | Digital route | Benefit touchpoint | Evidence point | Main failure risk | Sources |
-|---|---|---|---|---|---|---|---|
-| J1 Recognise pregnancy or newborn need | Know that early contact matters and whom to contact | Family; ASHA; Anganwadi worker | None required | None yet | Rural Karnataka first-trimester ANC 77.3% (NFHS-6) | Delay in first contact | S01, S08 |
-| J2 Register pregnancy | Registration and mother/MCP card (Karnataka) or RCH ID (Tamil Nadu) | ASHA; ANM/medical officer; VHN/UHN (TN) | PICME self-registration (TN only located) | Mother card is a stated condition for JSY/JSSK/Madilu (KA) | MCP card among registered pregnancies: KA 97.6%, Raichur 97.1% (NFHS-5, needs confirmation) | Late or missing registration blocks benefits | S08, S11, S12, S01, S02 |
-| J3 Antenatal care | Regular check-ups incl. PMSMA day | ANM; medical officer; ASHA | None located for booking | PMSMA free specialist check-up | 4+ ANC visits: rural KA 81.9% (NFHS-6); Raichur 67.5% (NFHS-5, needs confirmation) | Missed visits; distance; cost of travel | S04, S01, S02 |
-| J4 Risk identification and referral | Clinician-decided referral with clear destination, date and transport | Referring medical officer; ASHA accompaniment; 108 | TN call centres for high-risk mothers; no Karnataka maternal referral app located | JSSK covers referral transport (national design) | No district referral-completion data located | Referral not completed; unclear destination; no feedback | S04, S09, S08 |
-| J5 Delivery and benefits | Free delivery (JSSK) and cash assistance if eligible (JSY) | Hospital staff; ASHA; medical officer | No online claim located in KA | JSSK entitlements; JSY Rs 700/600; Madilu kit; Nagu Magu | Raichur institutional births 88.9%, OOP Rs 6,277 per public-facility delivery (NFHS-5, needs confirmation) | Out-of-pocket spending despite free-care design; eligibility/document confusion; payment not tracked | S08, S06, S02 |
-| J6 Postnatal and newborn care | Check-ups within 2 days and follow-up visits | ASHA home visits; ANM | None located | Drop-back transport; newborn JSSK entitlements | Mother PNC within 2 days: rural KA 93.2% (NFHS-6); Raichur 76.1% (NFHS-5, needs confirmation) | Missed follow-up after discharge | S04, S01, S02 |
-| J7 Benefit receipt and continuing follow-up | Confirm cash received; immunisation and later contacts | ASHA; ANM; Anganwadi | PICME tracking (TN); no KA JSY tracker located | JSY payment; PMMVY (central); MRMBS (TN) | No payment-timeliness data located | Unknown payment status; no grievance route | S06, S04, S10, S11 |
+| Step | What happens | Citizen digital access | Gap | Proposed change | Evidence | Sources |
+|---|---|---|---|---|---|---|
+| P1 Screening at home | ASHA visits; adults 30+ screened for 14 NCDs incl. diabetes and BP | None found; visit initiated by the health system | Eligibility rule only in a media report; no order or handbook | I1 publish order and rules; I2 screening slip | Verified (secondary) / Not found | S07;S08;S29;S30 |
+| P2 Recording and diagnosis | BP and glucose recorded; CHO or PHCO enters data in the NCD portal; diagnosis at AAM | None found; result may be told at the visit | Record held by staff only; patient gets no record | I2 slip with result and next date; I3 one identifier | Verified (official) for volumes; secondary for steps | S06;S08 |
+| P3 Free medicines at AAM | Treatment starts at the Ayushman Arogya Mandir; medicines free | None found | - | I1 published refill rule | Verified (secondary) | S08 |
+| P4 Routine follow-up | Progress monitored; interval, refill and referral rules not published | None found: no booking, refill or record view | Largest documentary gap: follow-up rules not published | I1 publish follow-up rules; I4 assisted-first follow-up channel | Not found | S08;S45 |
+| P5 Complication and referral | Referral to taluk or district hospital; 31 district and 347 CHC NCD clinics | None found | Referral criteria not published | I3 identifier on the referral slip | Verified (official) | S06 |
+| P6 Hospital treatment under AB-ArK | Aadhaar and PDS card; e-KYC; ArKID; cover up to Rs 5 lakh per family per year; private care needs referral and Aadhaar authentication | ArKID card only; no status or cover view | No citizen view of card, cover or claim; grievance status not visible | I5 citizen view of ArKID and cover; grievance receipt and time limit | Verified (official) / Not found | S01;S02;S04;S05 |
+| P7 Discharge and return to AAM | Patient returns to the AAM for continued care | None found | No published link between the two records | I3 discharge summary linked to the community record | Not found | S08;S44 |
 
-## Reading the map
-- **Offline first.** At every stage the located route is a person (ASHA, ANM, VHN/UHN, medical officer) or a phone number (108). Karnataka has no online benefit application or tracker that we could locate (E25), so assisted routes are the main route, not a fallback.
-- **Benefits sit at J5 and J7.** JSSK is used at the facility during delivery; JSY cash depends on eligibility papers prepared earlier (mother card, BPL card) and is paid afterwards.
-- **The app never decides clinical steps.** J4 (risk and referral) is clinician-led; the prototype only gives an administrative checklist after a referral has been advised.
+## Proposed pathway (group recommendations I1-I5)
+
+```mermaid
+%%{init: {'theme':'default','flowchart':{'htmlLabels':true,'wrappingWidth':420}}}%%
+flowchart TD
+%% Figure 9. Proposed diabetes follow-up pathway in Karnataka (future state, PROPOSAL - not implemented).
+%% Each change cites the recommendation (R) and the improvement (I) in the group brief. Nothing here is current practice.
+A["1 Screening at home by ASHA [S08 secondary]<br/><b>Change I2:</b> household receives a printed or SMS screening slip with result and next date (R6)"] --> B["2 Record in NCD portal by CHO [S06 official]<br/><b>Change I3:</b> one patient identifier recorded at screening (R7)"]
+B --> C["3 Diagnosis and free medicines at AAM [S08 secondary]<br/><b>Change I1:</b> published follow-up rule: review interval, refill rule, referral criteria (R1, R6)"]
+C --> D["4 Routine follow-up<br/><b>Change I4:</b> assisted channel first - ASHA, AAM, 104 phone; citizen view of next date and medicines where possible"]
+D --> E["5 Complication: referral to taluk or district hospital [S06 official]<br/><b>Change I3:</b> referral slip carries the same identifier"]
+E --> F["6 Hospitalisation under AB-ArK [S01, S02 official]<br/><b>Change I5:</b> citizen can check ArKID and remaining cover; grievance receipt and time limit (R3, R8)"]
+F --> G["7 Discharge and return to AAM<br/><b>Change I3:</b> discharge summary linked to the community record; AAM follow-up date set"]
+G --> C
+```
+
+Safety: the prototype never diagnoses, interprets readings or chooses a hospital. Emergency: 108.

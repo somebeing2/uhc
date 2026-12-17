@@ -1,38 +1,31 @@
-"""Two-benefit (JSSK, JSY) x three-state comparison with identical fields."""
+"""Helpers for the six-case comparison (two benefit types x three states, criteria C01-C15) from Kevin Joseph's matrix."""
 from __future__ import annotations
 import pandas as pd
 
-BENEFITS = ["JSSK", "JSY"]
+BENEFIT_TYPES = ["Hospitalisation assurance", "Community NCD programme"]
 STATES = ["Karnataka", "Kerala", "Tamil Nadu"]
-FIELD_LABELS = {
-    "intended_population": "Who it is for",
-    "entitlement_or_amount": "What you get",
-    "eligibility_conditions": "Conditions",
-    "documents": "Documents",
-    "offline_assisted_route": "In-person / assisted route",
-    "online_route": "Online route",
-    "transport_link": "Transport",
-    "status_tracking": "Status tracking",
-    "grievance_route": "Complaints / grievance",
-    "state_variation": "State variation",
-    "implementation_evidence": "Implementation evidence",
-}
+CASES = ["KA-A", "KL-A", "TN-A", "KA-B", "KL-B", "TN-B"]
+STATUSES = ["Verified (official)", "Verified (secondary)", "Unverified", "Not found", "Conflict"]
 
 
-def check_identical_fields(cmp: pd.DataFrame) -> bool:
-    sets = cmp.groupby(["benefit", "state"])["field"].apply(lambda s: tuple(sorted(s)))
-    return set(cmp["benefit"]) == set(BENEFITS) and set(cmp["state"]) == set(STATES) and sets.nunique() == 1 and len(sets) == 6
+def check_identical_criteria(cmp: pd.DataFrame) -> bool:
+    """Every case must have the same 15 criteria."""
+    sets = cmp.groupby("case_id")["criterion_id"].apply(lambda s: tuple(sorted(s)))
+    return len(set(sets)) == 1 and len(sets.iloc[0]) == 15 and set(sets.index) == set(CASES)
 
 
-def wide(cmp: pd.DataFrame, benefit: str, with_status: bool = True) -> pd.DataFrame:
-    """Fields as rows, states as columns, for one benefit."""
-    sub = cmp[cmp["benefit"] == benefit].copy()
+def wide(cmp: pd.DataFrame, benefit_type: str, with_status: bool = True) -> pd.DataFrame:
+    sub = cmp[cmp["benefit_type"] == benefit_type].copy()
     if with_status:
-        sub["value"] = sub["value"] + "  [" + sub["verification_status"] + "; " + sub["source_ids"].replace("", "no source") + "]"
-    out = sub.pivot(index="field", columns="state", values="value").reindex(list(FIELD_LABELS)).reindex(columns=STATES)
-    out.index = [FIELD_LABELS[i] for i in out.index]
-    return out
+        sub["cell"] = sub["finding"] + "  [" + sub["cell_status"] + "]"
+    else:
+        sub["cell"] = sub["finding"]
+    sub["col"] = sub["state"] + " - " + sub["scheme"]
+    w = sub.pivot_table(index=["criterion_id", "criterion"], columns="col", values="cell", aggfunc="first")
+    return w.reset_index()
 
 
 def status_counts(cmp: pd.DataFrame) -> pd.DataFrame:
-    return cmp.pivot_table(index=["benefit", "state"], columns="verification_status", values="field", aggfunc="count", fill_value=0)
+    t = pd.crosstab(cmp["case_id"], cmp["cell_status"]).reindex(index=CASES, columns=STATUSES, fill_value=0)
+    t.loc["All six"] = t.sum()
+    return t

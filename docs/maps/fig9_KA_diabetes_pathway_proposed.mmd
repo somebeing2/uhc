@@ -1,0 +1,11 @@
+%%{init: {'theme':'default','flowchart':{'htmlLabels':true,'wrappingWidth':420}}}%%
+flowchart TD
+%% Figure 9. Proposed diabetes follow-up pathway in Karnataka (future state, PROPOSAL - not implemented).
+%% Each change cites the recommendation (R) and the improvement (I) in the group brief. Nothing here is current practice.
+A["1 Screening at home by ASHA [S08 secondary]<br/><b>Change I2:</b> household receives a printed or SMS screening slip with result and next date (R6)"] --> B["2 Record in NCD portal by CHO [S06 official]<br/><b>Change I3:</b> one patient identifier recorded at screening (R7)"]
+B --> C["3 Diagnosis and free medicines at AAM [S08 secondary]<br/><b>Change I1:</b> published follow-up rule: review interval, refill rule, referral criteria (R1, R6)"]
+C --> D["4 Routine follow-up<br/><b>Change I4:</b> assisted channel first - ASHA, AAM, 104 phone; citizen view of next date and medicines where possible"]
+D --> E["5 Complication: referral to taluk or district hospital [S06 official]<br/><b>Change I3:</b> referral slip carries the same identifier"]
+E --> F["6 Hospitalisation under AB-ArK [S01, S02 official]<br/><b>Change I5:</b> citizen can check ArKID and remaining cover; grievance receipt and time limit (R3, R8)"]
+F --> G["7 Discharge and return to AAM<br/><b>Change I3:</b> discharge summary linked to the community record; AAM follow-up date set"]
+G --> C

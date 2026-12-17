@@ -1,45 +1,29 @@
-"""Builds data/indicators.csv: one canonical, de-duplicated indicator table.
-Inputs (cached on the box, not committed): NFHS-6 fact sheet text parsed from S01,
-and the NFHS-5 district/state CSV transcription (S02)."""
-import csv, json, pathlib, sys
+"""Writes data/indicators.csv: NFHS-6 (2023-24) adult blood sugar and blood pressure indicators for
+Karnataka, Kerala and Tamil Nadu, transcribed from the official State Fact Sheets (S46), with the NFHS-5 total
+printed in the same sheet. Values were read from the fact-sheet text on 17 Dec 2026 (sources_cache/nfhs6.txt,
+not committed); re-check against the PDF before publishing."""
+import csv, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CACHE = pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path("/workspace/uhc-project/sources_cache")
-H=["indicator_id","geography","geography_level","area","survey_round","reference_period","indicator_code","indicator_name","value","unit","source_id","verification_status","note"]
-NF6={28:("ANC_FIRST_TRI","Mothers who had an antenatal check-up in the first trimester"),
-     30:("ANC4","Mothers who had at least 4 antenatal care visits"),
-     34:("MCP_CARD","Registered pregnancies for which the mother received an MCP card"),
-     35:("INST_BIRTH","Institutional births"),
-     36:("INST_BIRTH_PUBLIC","Institutional births in public facility"),
-     41:("PNC_MOTHER_2D","Mothers who received postnatal care from a health personnel within 2 days of delivery"),
-     43:("PNC_CHILD_2D","Children who received postnatal care from a health personnel within 2 days of delivery"),
-     7:("HH_INSURANCE","Households with any usual member covered under a health insurance/financing scheme")}
-ST={"Karnataka":"Karnataka","Kerala":"Kerala","TamilNadu":"Tamil Nadu"}
-ABB={"Karnataka":"KA","Kerala":"KL","Tamil Nadu":"TN"}
-rows=[]
-data=json.load(open(CACHE/"nfhs6_parsed.json"))
-for key,state in ST.items():
-    for n,(code,name) in NF6.items():
-        label,vals=data[key][str(n)]
-        urban,rural,total,nf5=vals
-        for area,v,rnd,per in [("Total",total,"NFHS-6","2023-24"),("Rural",rural,"NFHS-6","2023-24"),("Total",nf5,"NFHS-5","2019-21")]:
-            note="NFHS-5 value as printed in the NFHS-6 fact sheet comparison column" if rnd=="NFHS-5" else "Last birth / births in 5 years before survey as defined in fact sheet"
-            rows.append([f"{ABB[state]}_{rnd.replace('-','')}_{area[0]}_{code}",state,"State",area,rnd,per,code,name,v,"percent","S01","Verified",note])
-# Raichur district NFHS-5 (secondary transcription, needs confirmation)
-RC={"12.":("HH_INSURANCE","percent"),"32.":("ANC_FIRST_TRI","percent"),"33.":("ANC4","percent"),"37.":("MCP_CARD","percent"),
-    "38.":("PNC_MOTHER_2D","percent"),"39.":("OOP_DELIVERY_PUBLIC","rupees"),"41.":("PNC_CHILD_2D","percent"),"42.":("INST_BIRTH","percent"),"43.":("INST_BIRTH_PUBLIC","percent")}
-NAMES={c:n for c,n in NF6.values()}; NAMES["OOP_DELIVERY_PUBLIC"]="Average out-of-pocket expenditure per delivery in a public health facility"
-with open(CACHE/"NFHS-5-Districts.csv",encoding="utf-8") as f:
-    for r in csv.DictReader(f):
-        if r["State"]=="Karnataka" and r["District"]=="Raichur":
-            k=r["Indicator"].split(" ")[0]
-            if k in RC:
-                code,unit=RC[k]
-                rows.append([f"RCR_NFHS5_T_{code}","Raichur (Karnataka)","District","Total","NFHS-5","2019-20",code,NAMES[code],r["NFHS-5"],unit,"S02","Needs confirmation","District value from secondary transcription; confirm against IIPS Raichur fact sheet"])
-with open(CACHE/"NFHS-5-States.csv",encoding="utf-8") as f:
-    for r in csv.DictReader(f):
-        if r["state"]=="Karnataka" and "out-of-pocket" in r["indicator"]:
-            rows.append(["KA_NFHS5_T_OOP_DELIVERY_PUBLIC","Karnataka","State","Total","NFHS-5","2019-20","OOP_DELIVERY_PUBLIC",NAMES["OOP_DELIVERY_PUBLIC"],r["nfhs5_total"],"rupees","S02","Needs confirmation","State value from secondary transcription; NFHS-6 equivalent not extracted"])
-ids=[r[0] for r in rows]; assert len(ids)==len(set(ids)), "duplicate ids"
+H = ["indicator_code","indicator_name","sex","geography","geography_level","survey_round","area","value","unit","source_ids","verification_status","notes"]
+NAMES = {
+ "SUGAR_W": ("Blood sugar high or very high (>140 mg/dl) or taking medicine - women 15+ (NFHS-6 ind. 80)", "Women"),
+ "SUGAR_M": ("Blood sugar high or very high (>140 mg/dl) or taking medicine - men 15+ (NFHS-6 ind. 83)", "Men"),
+ "BP_W": ("Elevated blood pressure or taking medicine - women 15+ (NFHS-6 ind. 86)", "Women"),
+ "BP_M": ("Elevated blood pressure or taking medicine - men 15+ (NFHS-6 ind. 89)", "Men"),
+}
+# (NFHS-6 urban, NFHS-6 rural, NFHS-6 total, NFHS-5 total) as printed in the fact sheet
+V = {
+ "Karnataka": {"SUGAR_W": (25.8, 20.0, 22.3, 14.0), "SUGAR_M": (29.7, 23.9, 26.1, 15.6), "BP_W": (27.8, 23.3, 25.1, 25.0), "BP_M": (32.4, 25.7, 28.2, 26.9)},
+ "Kerala":    {"SUGAR_W": (29.5, 28.2, 28.9, 24.8), "SUGAR_M": (33.5, 30.4, 31.9, 27.0), "BP_W": (31.9, 31.9, 31.9, 30.9), "BP_M": (37.2, 36.1, 36.6, 32.8)},
+ "Tamil Nadu":{"SUGAR_W": (27.9, 23.0, 25.2, 20.7), "SUGAR_M": (28.4, 25.3, 26.7, 22.1), "BP_W": (27.1, 22.0, 24.2, 24.8), "BP_M": (29.6, 27.0, 28.2, 30.2)},
+}
+rows = []
+for st, d in V.items():
+    for code, (u, r, t, t5) in d.items():
+        nm, sex = NAMES[code]
+        for rnd, area, val in [("NFHS-6","Urban",u),("NFHS-6","Rural",r),("NFHS-6","Total",t),("NFHS-5","Total",t5)]:
+            note = "NFHS-5 value as printed in the NFHS-6 fact sheet" if rnd == "NFHS-5" else ""
+            rows.append([code, nm, sex, st, "State", rnd, area, val, "percent", "S46", "Verified", note])
 with open(ROOT/"data"/"indicators.csv","w",newline="",encoding="utf-8") as f:
-    w=csv.writer(f); w.writerow(H); w.writerows(rows)
-print(len(rows),"indicator rows")
+    w = csv.writer(f); w.writerow(H); w.writerows(rows)
+print("indicators.csv", len(rows))

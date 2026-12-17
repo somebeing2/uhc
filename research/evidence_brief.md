@@ -1,4 +1,4 @@
-> **Note (17 Dec 2026, Kevin Joseph):** This is Athul Krishna V K's starter brief, kept unchanged below for the record. Some figures here came from the starter data files, which had inconsistent indicator values; the verified figures and the final analysis are in report/Group_A_Final_Report.md and data/indicators.csv.
+> **Note (added 17 Dec 2026 by the AI assistant, Grok Bot, on Kevin Joseph's behalf):** This is Athul Krishna V K's starter brief on maternal and newborn care, kept unchanged below for the record. The group package has since moved to the Karnataka diabetes follow-up pathway (research/decision_log.csv, DEC12); the current analysis is in report/Group_A_Final_Report.md. Some figures below came from starter data files with inconsistent indicator values; verified figures are in data/indicators.csv.
 
 # UHC Access-Improvement Package
 ## Research brief – Maternal and Newborn Healthcare

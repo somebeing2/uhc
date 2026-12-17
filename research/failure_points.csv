@@ -1,0 +1,6 @@
+id,pathway_step,failure_point,evidence,sources,status
+FP1,P1 Screening at home,Who is covered and how to ask for a visit is not officially published,Age 30+ and 14 conditions only in a news report and a social media post; no order on the Commissionerate listing,S07;S08;S45,Verified (secondary) / Not found
+FP2,P2 Recording and diagnosis,The patient receives no record of the screening result or next date,CHO enters data in the NCD portal; no printed or digital record for the patient described,S06;S08,Not found
+FP3,P4 Routine follow-up,"Follow-up interval, medicine refill rule and referral criteria are not published","Sources say progress is monitored and medicines are free at the AAM, but give no rules",S08;S45,Not found
+FP4,"P5-P7 Referral, hospital, discharge",No link between the community record and the AB-ArK hospital episode; discharge handover to the AAM not described,AB-ArK uses Aadhaar and the ArKID; screening needs no identity; no source describes the link,S01;S08,Not found
+FP5,P6 Hospital treatment,"Citizen cannot check card, remaining cover or claim; grievance status not visible","Hospital login only on the AB-ArK portal; state iPGRS is general, no scheme-specific route",S01;S35,Not found

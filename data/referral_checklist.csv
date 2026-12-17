@@ -1,7 +1,7 @@
-step_id,step,why,source_ids
-C1,Keep the referral slip or note given by the health worker or doctor,The receiving facility needs it; the app never chooses the facility,S04
-C2,"Ask staff to write the name of the receiving facility, the date and whom to meet",Avoids going to the wrong place,S04
-C3,Ask how you will travel: 108 in emergencies; JSSK free transport for referral in public facilities,Transport is part of JSSK design,S04;S08;S09
-C4,Carry your mother/MCP card (KA) or RCH ID (TN) and all reports,Continuity of records and benefits,S08;S12
-C5,Tell your ASHA or VHN/UHN about the referral so they can accompany or follow up,Extended PMSMA supports ASHA-accompanied visits for high-risk women,S04;S12
-C6,"After the visit, keep discharge papers and next dates and share them with your ASHA",Closes the loop for follow-up,S04
+step,what_to_do,why,source_ids,verification_status
+K1,A doctor or health worker decides whether you need hospital care. This app does not.,Safety rule of the prototype,-,Safety rule
+K2,Carry your Aadhaar card and PDS (food) card to the public health institution.,Documents shown for AB-ArK enrolment,S05,Verified (official)
+K3,Staff check your identity with Aadhaar e-KYC and issue or check your ArKID (Rs 10 at a public health institution).,AB-ArK enrolment step,S01;S02,Verified (official)
+K4,Treatment at an empanelled private hospital needs a referral from the public institution and Aadhaar authentication. Emergencies can go direct.,AB-ArK referral rule,S01;S05,Verified (official)
+K5,For help call the SAST helpline 1800 425 8330 or Arogya Mitra 1800 425 2646.,Assisted route,S04,Verified (official)
+K6,"After discharge, go back to your Ayushman Arogya Mandir and ask staff how your follow-up will be arranged.",No published rule says how the hospital informs the AAM,S08,Not found (rule); suggestion only

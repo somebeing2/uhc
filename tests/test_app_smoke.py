@@ -15,5 +15,12 @@ def test_every_page_renders_without_exception():
 def test_find_help_boundary_message():
     at = AppTest.from_file("app.py", default_timeout=60).run()
     at.radio[0].set_value("Find help").run()
-    at.text_input[0].input("which hospital should I go to").run()
+    at.text_input[0].input("is my sugar level dangerous, which hospital should I go to").run()
     assert any("needs a health worker" in e.value for e in at.error)
+
+
+def test_proposed_journey_view_renders():
+    at = AppTest.from_file("app.py", default_timeout=60).run()
+    at.radio[0].set_value("Patient journey").run()
+    at.radio[1].set_value("Proposed (group recommendations)").run()
+    assert not at.exception

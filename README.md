@@ -1,48 +1,42 @@
-# Group A - Inclusive UHC and Digital Access (South Region Internship)
+# Group A - Inclusive UHC and Digital Access: diabetes follow-up navigator (Karnataka)
 
-Maternal and newborn care navigation for a rural Karnataka setting (**Raichur district**), with a structured comparison of **two benefits - JSSK and JSY - across Karnataka, Kerala and Tamil Nadu**.
+UNDP South Region Internship, Group A. Branch `kevin-project`, 17 December 2026.
 
-**Research question.** How can a person in a defined Karnataka setting move from recognising a maternal or newborn health need to receiving appropriate care, accessing relevant benefits, completing referrals and continuing follow-up, while receiving support when digital access is difficult?
+**Question.** How does a person in Karnataka move from screening for diabetes to care, benefits, referral and follow-up, including when digital access is difficult? Comparators: Kerala and Tamil Nadu.
 
-- Working repository: https://github.com/somebeing2/uhc (branch `kevin-project`)
-- Upstream starter (read-only): https://github.com/AthulKrishnaVK/uhc
-- Status date: 17 December 2026
+**What this repository holds**
+- A Streamlit prototype (`app.py` + `modules/`) that turns verified public information into plain-language navigation: find help, current and proposed journey, referral checklist, six-case benefit comparison, offline-first help routes, NFHS-6 indicators, and sources.
+- The research tables behind the group brief (`research/`), the content tables the app reads (`data/`), the brief and pathway assessment sources (`report/`), editable workflow maps (`docs/maps/*.mmd`), and the build scripts (`scripts/`).
+
+**Who did what (honest attribution).** Athul Krishna V K built the starter app and UI style. Kevin Joseph (member; interim project coordinator while the assigned leader, Sathyanarayana V, was unavailable) did the individual six-case comparison with AI assistance and directed this package. The restructuring, the code, the content tables, the brief drafts and the test runs in this branch were produced by an AI assistant (Grok Bot) on Kevin Joseph's behalf; Kevin Joseph is reviewing them. Athul and Sathyanarayana have not yet reviewed their entries in `research/contribution_record.csv`.
 
 ## Safety boundary
-The prototype gives information about services and benefits only. **It does not diagnose, judge how serious a problem is, or choose a hospital.** Users are told to follow their ASHA, ANM, nurse or doctor and to call 108 in an emergency (108 verified for all three states: S08, S16, S09). Questions that ask for a clinical judgement trigger a boundary message (`modules/safety.py`).
+The prototype is a navigation aid, not a medical tool. It never diagnoses, interprets sugar or BP readings, suggests medicines or doses, or chooses a hospital. Clinical questions get a boundary message pointing to the ASHA, CHO or doctor; emergencies point to 108. It has **not been tested with real users**; all testing is synthetic (`research/testing_log.md`).
 
-## Setup
+## Run
 ```bash
-git clone https://github.com/somebeing2/uhc.git
-cd uhc
-git checkout kevin-project
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app.py               # opens http://localhost:8501
-python -m pytest -q                # 19 tests: data, modules, headless app
+streamlit run app.py
+python -m pytest -q                       # 20 tests
+python scripts/run_synthetic_tests.py     # rewrites research/testing_log.md
 ```
-Tested on Python 3.13.5 with the pinned versions in `requirements.txt`.
 
-To rebuild the report DOCX/PDF, slides and journey-map figure: `pip install -r requirements-docs.txt`, then follow `docs/technical_handover.md`.
+## Rebuild the data and documents
+```bash
+python scripts/extract_individual.py <individual-workbooks-folder>   # evidence matrix, comparison, data feed
+python scripts/build_sources.py && python scripts/build_indicators.py <cache>
+python scripts/build_content.py && python scripts/build_research.py && python scripts/build_improvements.py
+pip install -r requirements-docs.txt
+python scripts/build_figures.py           # renders docs/maps/*.mmd to PNG (needs mermaid-cli)
+python scripts/build_report.py <out-dir>  # group brief + pathway assessment DOCX
+python scripts/build_slides.py <out-dir> <screenshot.png>
+python scripts/build_manifest.py
+```
+PDFs: `soffice --headless --convert-to pdf <file>`.
 
-## Repository layout
-| Path | Contents |
-|---|---|
-| `app.py` | Streamlit UI (8 pages) |
-| `modules/` | Tested logic: data loading, search, journey, referral checklist, benefit comparison, help routes, safety |
-| `data/` | Prototype tables (10 navigation records, comparison, help routes, pathway, indicators, etc.). `data/synthetic/` holds the old demo facilities, labelled SYNTHETIC and not used by the app |
-| `research/` | Source register, evidence matrix, information gaps, decision log, contribution record, testing log, comparison (wide), starter evidence brief |
-| `docs/` | Data dictionary, journey map, failure points, technical handover |
-| `report/` | Consolidated report (Markdown source; DOCX/PDF are generated) |
-| `presentation/` | Six-slide deck (Markdown source; PPTX is generated) |
-| `scripts/` | Generators for data tables, research files, testing log, report, slides and figures |
-| `tests/` | pytest suite |
+## Status of the evidence (17 December 2026)
+- Six-case matrix: 90 cells - 62 Verified (official), 16 Verified (secondary), 4 Unverified, 3 Not found, 5 Conflict; 155 evidence rows.
+- Merged source register: 51 sources - 42 Verified, 6 Needs confirmation, 3 Not located.
+- Navigation records: 8 (DF-01 to DF-06 from the verified group data feed, plus NR-07 and NR-08).
 
-See `FILE_MANIFEST.md` for every file and `docs/data_dictionary.md` for every column.
-
-## Evidence rules used
-Official sources first (NFHS fact sheets, PIB/parliamentary answers, state health department and NHM portals). Each source has a publisher, URL, date accessed (17 Dec 2026) and a status: **Verified**, **Needs confirmation** or **Not located**. Programme design (what a guideline says) is kept separate from implementation (what surveys and administrative data show). No facilities, amounts, contacts, interviews or test results were invented.
-
-## Contributions
-See `research/contribution_record.csv`. Athul Krishna V K wrote the starter prototype. Kevin Joseph (interim coordinator) completed this package, including work originally assigned to the team leader Sathyanarayana V, who was unavailable. Kevin used an AI assistant for drafting, source retrieval and coding.
+See `FILE_MANIFEST.md` for every file and `docs/technical_handover.md` for maintenance.

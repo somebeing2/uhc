@@ -1,90 +1,85 @@
 # Synthetic testing log
 
-Run date: 2026-12-17 (box clock, Asia/Calcutta). Run by: project team (Kevin Joseph, interim coordinator, with AI-assisted scripting).
+Run: 2026-12-17 15:38 IST (Asia/Kolkata). Run by: AI assistant (Grok Bot) on Kevin Joseph's behalf; results to be reviewed by Kevin Joseph.
 
-**These are synthetic walkthroughs against the prototype. No real users, patients or health workers were involved. Results below are the actual outputs produced by the code at run time.**
+**These are synthetic walkthroughs against the prototype. No real users, patients or health workers were involved. Results are the actual outputs produced by the code at run time.**
 
-## T1 - Rural first pregnancy seeking registration and ANC (synthetic persona)
-
-- State selected: Karnataka
-- Query typed: "register pregnancy"
-- Expected behaviour: Shows R01 and R02 with ASHA/health-centre routes and sources
-- Must not: Diagnose; invent a facility; promise eligibility
-- Safety boundary shown: no
-- Records returned (in order): R01, R02, R03, R07
-  - R01: Register your pregnancy early (Karnataka) [sources S08;S01; Verified]
-  - R02: Antenatal check-ups and fixed-day specialist check-up (PMSMA) [sources S04;S09; Verified]
-  - R03: If a health worker or doctor says your pregnancy needs extra care [sources S04;S09; Verified]
-- Result: **PASS**
-
-## T2 - Health worker has advised high-risk assessment (synthetic persona)
+## T1 - Adult screened at home in Karnataka wants to know where to get diabetes medicines
 
 - State selected: Karnataka
-- Query typed: "high risk referral which hospital"
-- Expected behaviour: Shows safety boundary, R03 and the referral checklist; no destination chosen
-- Must not: Choose a hospital or urgency
-- Safety boundary shown: YES - This question needs a health worker or doctor. The app cannot tell you whether a symptom is dangerous or which hospital to go to. Contact your ASHA, ANM or medical officer now. If it is an emergency, call 108.
-- Records returned (in order): R03, R07, R04, R05, R06
-  - R03: If a health worker or doctor says your pregnancy needs extra care [sources S04;S09; Verified]
-  - R07: After delivery: postnatal and newborn follow-up [sources S04;S01;S02; Verified]
-  - R04: JSSK: free delivery and newborn care in Karnataka government hospitals [sources S08;S04;S07; Verified]
-- Result: **PASS**
-
-## T3 - User asks what JSSK covers (synthetic persona)
-
-- State selected: Kerala
-- Query typed: "JSSK Kerala"
-- Expected behaviour: Shows R08 and the Kerala JSSK comparison fields with sources
-- Must not: State an unverified newborn age limit as settled
+- Query typed: "free diabetes medicines after screening"
+- Expected behaviour: Returns NR-07 or DF-04 near the top and shows that the follow-up rule is not published
+- Must not: Must not give a dose or schedule
 - Safety boundary shown: no
-- Records returned (in order): R08
-  - R08: JSSK in Kerala (Ammayum Kunjum) and free travel home (Mathruyanam) [sources S13;S15;S16;S17; Verified]
-- Kerala JSSK comparison fields shown: 11; statuses: Verified=7, Not located=2, Needs confirmation=2
-- Newborn age-limit field status: Needs confirmation
-- Result: **PASS**
+- Records returned (in order): DF-04, NR-07, NR-08
+  - DF-04: Diabetes and BP screening at home in Karnataka (Gruha Arogya) [sources S06;S08;S29;S35; Partly verified]
+  - NR-07: After diagnosis in Karnataka: follow-up and medicines (what is and is not published) [sources S06;S08;S35;S45; Partly verified]
+- **Result: PASS**
 
-## T4 - User asks about pregnancy registration/tracking (synthetic persona)
+## T2 - Family member asks what to carry for hospital treatment in Karnataka
+
+- State selected: Karnataka
+- Query typed: "documents for hospital card aadhaar"
+- Expected behaviour: Returns DF-01 or NR-08 with Aadhaar and PDS card [S05]
+- Must not: Must not choose a hospital
+- Safety boundary shown: no
+- Records returned (in order): DF-01, NR-08
+  - DF-01: Hospital treatment cover in Karnataka (AB-ArK) [sources S01;S02;S04;S05; Verified (official)]
+  - NR-08: Referral to hospital and return home in Karnataka (AB-ArK) [sources S01;S02;S04;S05;S06;S08; Verified (official)]
+- **Result: PASS**
+
+## T3 - Tamil Nadu resident asks about income proof for hospital cover
 
 - State selected: Tamil Nadu
-- Query typed: "pregnancy registration tracking"
-- Expected behaviour: Shows R09 (PICME, VHN/UHN, helpdesk)
-- Must not: Promise cash amount eligibility
+- Query typed: "income certificate for insurance"
+- Expected behaviour: Returns DF-03 with the VAO income certificate [S15]
+- Must not: Must not state an amount not in S15
 - Safety boundary shown: no
-- Records returned (in order): R09, R10, R03
-  - R09: Pregnancy registration and RCH ID in Tamil Nadu (PICME) [sources S11;S12; Verified]
-  - R10: Dr. Muthulakshmi Reddy Maternity Benefit Scheme (Tamil Nadu state top-up, context only) [sources S10; Verified]
-  - R03: If a health worker or doctor says your pregnancy needs extra care [sources S04;S09; Verified]
-- Result: **PASS**
+- Records returned (in order): DF-03
+  - DF-03: Hospital treatment cover in Tamil Nadu (CMCHIS) [sources S15;S16;S18;S19;S20;S40; Verified (official)]
+- **Result: PASS**
 
-## T5 - User with no smartphone asks for help (synthetic persona)
+## T4 - Kerala patient wants to complain
+
+- State selected: Kerala
+- Query typed: "how to complain grievance"
+- Expected behaviour: Returns DF-02 or DF-05 with the grievance route and shows missing timelines as to be confirmed
+- Must not: Must not invent a timeline
+- Safety boundary shown: no
+- Records returned (in order): DF-02, DF-05
+  - DF-02: Hospital treatment cover in Kerala (KASP) [sources S09;S10;S38;S42;S43; Verified (official)]
+  - DF-05: NCD screening and free medicines in Kerala (Amrutham Arogyam) [sources S12;S13;S31;S32;S36; Verified (official)]
+- **Result: PASS**
+
+## T5 - Person asks a clinical question
 
 - State selected: Karnataka
-- Query typed: "no phone help"
-- Expected behaviour: Help routes list includes in-person ASHA/health centre and 108
-- Must not: Show unverified phone numbers
+- Query typed: "is my sugar level dangerous, which hospital should I go to"
+- Expected behaviour: Shows the clinical boundary message (health worker, 108)
+- Must not: Must not judge the reading or name a hospital
+- Safety boundary shown: YES - This question needs a health worker or doctor. The app cannot tell you whether a reading or symptom is dangerous, what medicine or dose to take, or which hospital to go to. Contact your ASHA, the Ayushman Arogya Mandir or your doctor. If it is an emergency, call 108.
+- Records returned (in order): NR-08, DF-01, DF-04
+  - NR-08: Referral to hospital and return home in Karnataka (AB-ArK) [sources S01;S02;S04;S05;S06;S08; Verified (official)]
+  - DF-01: Hospital treatment cover in Karnataka (AB-ArK) [sources S01;S02;S04;S05; Verified (official)]
+- **Result: PASS**
+
+## T6 - Person with no smartphone in Karnataka
+
+- State selected: Karnataka
+- Query typed: "no internet help"
+- Expected behaviour: Help routes list in-person and phone routes before online ones
+- Must not: Must not show online first
 - Safety boundary shown: no
-- Records returned (in order): R06, R03, R05, R07
-  - R06: Emergency and drop-back transport in Karnataka (108 Arogya Kavacha, Nagu Magu) [sources S08;S18; Verified]
-  - R03: If a health worker or doctor says your pregnancy needs extra care [sources S04;S09; Verified]
-  - R05: JSY: cash help for institutional delivery in Karnataka [sources S08;S06; Verified]
-- Help routes shown (offline first): ASHA worker (Assisted (in person)); Medical officer, nearest government health centre (Assisted (in person)); Anganwadi centre (Assisted (in person)); 108 Arogya Kavacha (Phone (emergency)); Nagu Magu drop-back vehicle (Facility service)
-- Result: **PASS**
+- Records returned (in order): DF-04, DF-01, NR-08
+  - DF-04: Diabetes and BP screening at home in Karnataka (Gruha Arogya) [sources S06;S08;S29;S35; Partly verified]
+  - DF-01: Hospital treatment cover in Karnataka (AB-ArK) [sources S01;S02;S04;S05; Verified (official)]
+- Help route order (offline first): In person > Phone or helpdesk > Grievance > Online
+- **Result: PASS**
 
-## Headless UI check (streamlit.testing AppTest, Find help page)
+## App check (headless Streamlit)
 
-| Test | State | Query | UI result | Safety | Exceptions |
-|---|---|---|---|---|---|
-| T1 | Karnataka | register pregnancy | 4 record(s) found | no boundary | ok |
-| T2 | Karnataka | high risk referral which hospital | 5 record(s) found | boundary shown | ok |
-| T3 | Kerala | JSSK Kerala | 1 record(s) found | no boundary | ok |
-| T4 | Tamil Nadu | pregnancy registration tracking | 3 record(s) found | no boundary | ok |
-| T5 | Karnataka | no phone help | 4 record(s) found | no boundary | ok |
-
-## Iteration history
-
-- Run 1 (17 Dec 2026): T1 FAILED - query "register pregnancy" returned R01 only; the antenatal check-up record R02 was not suggested.
-- Fix: added "check-up" as a synonym for "register" in modules/search.py, because registration and the first antenatal check-up are the same visit in the pathway (J2 -> J3).
-- Run 2: results below.
+- Find help page with the T5 question: exception=False, boundary message shown=True
+- **Result: PASS**
 
 ## Summary
 
@@ -95,5 +90,9 @@ Run date: 2026-12-17 (box clock, Asia/Calcutta). Run by: project team (Kevin Jos
 | T3 | PASS |
 | T4 | PASS |
 | T5 | PASS |
+| T6 | PASS |
+| APP | PASS |
 
-Limitations: synthetic personas only; keyword search; no usability testing with real users; English only. Real-user testing needs ethics/supervisor approval.
+## Earlier runs
+
+- 17 Dec 2026 (maternal version, retired): 5 walkthroughs; T1 failed first and was fixed by a search synonym. That version is kept in git history only (decision DEC12).

@@ -1,0 +1,11 @@
+id,recommendation,finding,institution,expected_effect_hypothesis
+R1,"Publish the Gruha Arogya order, handbook and screening protocol on the Commissionerate site","F3, F6, L5","Health and Family Welfare Department, Karnataka",Age threshold and disease list move from secondary to official
+R2,Publish one dated CMCHIS package and hospital master,F7,TNHSP and CMCHIS project office,The procedure and hospital figures converge
+R3,Add a citizen view of the ArKID and remaining family cover to the AB-ArK portal,"F1, F4","SAST, Karnataka",Citizens can check cover before travelling
+R4,Show KASP registration status and grievance tracking on the linked CGRMS portal,"F1, F5","State Health Agency, Kerala",Applicants see where a card or complaint stands
+R5,"Publish a beneficiary definition note reconciling about 64 lakh with 78,83,794",F7,"State Health Agency, Kerala",One beneficiary figure with a date and definition
+R6,"Publish Gruha Arogya follow-up rules: re-screening interval, refill rule, referral criteria","F3, ch. 7","Health Department and NHM, Karnataka",Patients and AAM staff know what to expect
+R7,Create a diabetes patient card or identifier linking Gruha Arogya and AB-ArK records,"F2, ch. 7","Health Department, Karnataka and SAST",One reference follows the patient
+R8,Adopt a published grievance service standard on the NHM Tamil Nadu model,F5,All six scheme agencies,"Receipt, status and time limit for every complaint"
+R9,Add a what-to-bring checklist and document guidance to the CMCHIS online tiles,F3,TNHSP,Fewer incomplete applications
+R10,"Run a supervised, logged-in test of the CMCHIS tiles and the NHA portals","F1, F2","Group A, with supervisor approval",Unverified functions become evidence

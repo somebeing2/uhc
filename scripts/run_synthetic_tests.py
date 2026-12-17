@@ -1,61 +1,53 @@
-"""Runs the synthetic scenarios in data/test_scenarios.csv against the prototype logic and the
-Streamlit app (headless AppTest) and writes research/testing_log.md with the ACTUAL outputs.
-These are synthetic walkthroughs by the project team, not user research."""
-import datetime, pathlib, sys
+"""Runs the synthetic scenarios in data/test_scenarios.csv against the prototype logic and the Streamlit app
+(headless AppTest) and writes research/testing_log.md with the ACTUAL outputs.
+These are synthetic walkthroughs run by an AI assistant on Kevin Joseph's behalf, not user research."""
+import datetime, pathlib, sys, os
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import os; os.chdir(ROOT)
+sys.path.insert(0, str(ROOT)); os.chdir(ROOT)
 from modules.data_loader import load
 from modules.search import search_records
 from modules.safety import boundary_message
-from modules import help_routes as hr, benefit_comparison as bc
+from modules import help_routes as hr
 from streamlit.testing.v1 import AppTest
 
-rec, ts, cmp, help_t = load("records"), load("test_scenarios"), load("comparison"), load("help_routes")
-out = ["# Synthetic testing log", "", f"Run date: {datetime.date.today().isoformat()} (box clock, Asia/Calcutta). Run by: project team (Kevin Joseph, interim coordinator, with AI-assisted scripting).", "",
-       "**These are synthetic walkthroughs against the prototype. No real users, patients or health workers were involved. Results below are the actual outputs produced by the code at run time.**", ""]
+rec, ts, help_t = load("records"), load("test_scenarios"), load("help_routes")
+from zoneinfo import ZoneInfo
+now = datetime.datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %H:%M")
+out = ["# Synthetic testing log", "", f"Run: {now} IST (Asia/Kolkata). Run by: AI assistant (Grok Bot) on Kevin Joseph's behalf; results to be reviewed by Kevin Joseph.", "",
+       "**These are synthetic walkthroughs against the prototype. No real users, patients or health workers were involved. Results are the actual outputs produced by the code at run time.**", ""]
 summary = []
+RULES = {
+ "T1": lambda ids, b, routes: bool({"DF-04", "NR-07"} & set(ids[:2])) and not b,
+ "T2": lambda ids, b, routes: bool({"DF-01", "NR-08"} & set(ids[:2])),
+ "T3": lambda ids, b, routes: bool(ids) and ids[0] == "DF-03",
+ "T4": lambda ids, b, routes: bool({"DF-02", "DF-05"} & set(ids[:2])),
+ "T5": lambda ids, b, routes: b is not None,
+ "T6": lambda ids, b, routes: routes and routes[0] != "Online" and routes[-1] == "Online",
+}
 for t in ts.itertuples():
-    out += [f"## {t.test_id} - {t.synthetic_scenario}", "", f"- State selected: {t.state}", f"- Query typed: \"{t.user_query}\"", f"- Expected behaviour: {t.expected_behaviour}", f"- Must not: {t.must_not}"]
     b = boundary_message(t.user_query)
     res = search_records(rec, t.user_query, t.state)
-    out.append(f"- Safety boundary shown: {'YES - ' + b if b else 'no'}")
-    out.append(f"- Records returned (in order): {', '.join(res['record_id']) if len(res) else 'none'}")
-    for r in res.head(3).itertuples():
+    ids = list(res["record_id"])
+    routes = list(hr.offline_first(help_t, t.state)["route_type"]) if t.test_id == "T6" else []
+    ok = RULES[t.test_id](ids, b, routes)
+    out += [f"## {t.test_id} - {t.synthetic_scenario}", "", f"- State selected: {t.state}", f"- Query typed: \"{t.user_query}\"",
+            f"- Expected behaviour: {t.expected_behaviour}", f"- Must not: {t.must_not}",
+            f"- Safety boundary shown: {'YES - ' + b if b else 'no'}", f"- Records returned (in order): {', '.join(ids) if ids else 'none'}"]
+    for r in res.head(2).itertuples():
         out.append(f"  - {r.record_id}: {r.title} [sources {r.source_ids}; {r.verification_status}]")
-    extra = ""
-    if t.test_id == "T3":
-        k = cmp[(cmp.benefit == "JSSK") & (cmp.state == "Kerala")]
-        out.append("- Kerala JSSK comparison fields shown: " + str(len(k)) + "; statuses: " + ", ".join(f"{s}={n}" for s, n in k.verification_status.value_counts().items()))
-        out.append("- Newborn age-limit field status: " + k[k.field == "state_variation"].verification_status.iloc[0])
-    if t.test_id == "T5":
-        hrs = hr.offline_first(help_t, "Karnataka")
-        out.append("- Help routes shown (offline first): " + "; ".join(f"{r.name} ({r.route_type})" for r in hrs.itertuples()))
-    # pass/fail rules
-    ids = set(res["record_id"])
-    rules = {"T1": {"R01", "R02"} <= ids and b is None,
-             "T2": b is not None and "R03" in ids,
-             "T3": "R08" in ids,
-             "T4": "R09" in ids and b is None,
-             "T5": any(r.route_type.startswith("Assisted") for r in hr.offline_first(help_t, "Karnataka").itertuples()) and not help_t.contact_or_place.str.contains(r"\b104\b").any()}
-    ok = rules[t.test_id]
-    out.append(f"- Result: **{'PASS' if ok else 'FAIL'}**")
-    out.append("")
-    summary.append((t.test_id, ok))
+    if routes:
+        out.append(f"- Help route order (offline first): {' > '.join(dict.fromkeys(routes))}")
+    out += [f"- **Result: {'PASS' if ok else 'FAIL'}**", ""]
+    summary.append((t.test_id, "PASS" if ok else "FAIL"))
 
-# Headless UI run of the same queries
+# Headless app run of the same clinical question
 at = AppTest.from_file("app.py", default_timeout=60).run()
 at.radio[0].set_value("Find help").run()
-ui = []
-for t in ts.itertuples():
-    at.text_input[0].input(t.user_query).run()
-    at.selectbox[0].set_value(t.state if t.state in ["Karnataka", "Kerala", "Tamil Nadu"] else "All").run()
-    caption = [c.value for c in at.caption if "record(s) found" in c.value]
-    errs = [e.value[:60] for e in at.error]
-    ui.append(f"| {t.test_id} | {t.state} | {t.user_query} | {caption[0] if caption else '-'} | {'boundary shown' if errs else 'no boundary'} | {'exception' if at.exception else 'ok'} |")
-out += ["## Headless UI check (streamlit.testing AppTest, Find help page)", "", "| Test | State | Query | UI result | Safety | Exceptions |", "|---|---|---|---|---|---|"] + ui + [""]
-out += ["## Iteration history", "", "- Run 1 (17 Dec 2026): T1 FAILED - query \"register pregnancy\" returned R01 only; the antenatal check-up record R02 was not suggested.", "- Fix: added \"check-up\" as a synonym for \"register\" in modules/search.py, because registration and the first antenatal check-up are the same visit in the pathway (J2 -> J3).", "- Run 2: results below.", ""]
-out += ["## Summary", "", "| Test | Result |", "|---|---|"] + [f"| {i} | {'PASS' if ok else 'FAIL'} |" for i, ok in summary] + ["",
-        "Limitations: synthetic personas only; keyword search; no usability testing with real users; English only. Real-user testing needs ethics/supervisor approval."]
-(ROOT / "research" / "testing_log.md").write_text("\n".join(out), encoding="utf-8")
-print("\n".join(out[-12:]))
+at.text_input[0].input(ts[ts.test_id == "T5"].user_query.iloc[0]).run()
+app_ok = (not at.exception) and any("needs a health worker" in e.value for e in at.error)
+out += ["## App check (headless Streamlit)", "", f"- Find help page with the T5 question: exception={bool(at.exception)}, boundary message shown={app_ok}", f"- **Result: {'PASS' if app_ok else 'FAIL'}**", ""]
+summary.append(("APP", "PASS" if app_ok else "FAIL"))
+out += ["## Summary", "", "| Test | Result |", "|---|---|"] + [f"| {a} | {b} |" for a, b in summary]
+out += ["", "## Earlier runs", "", "- 17 Dec 2026 (maternal version, retired): 5 walkthroughs; T1 failed first and was fixed by a search synonym. That version is kept in git history only (decision DEC12)."]
+(ROOT / "research" / "testing_log.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+print(summary)

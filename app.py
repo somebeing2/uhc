@@ -1,8 +1,8 @@
-"""Group A - Inclusive UHC and Digital Access: maternal and newborn navigation prototype.
+"""Group A - Inclusive UHC and Digital Access: Karnataka diabetes follow-up navigation prototype.
 
-Starter UI and styling by Athul Krishna V K (16 Dec 2026). Restructured on 17 Dec 2026 by
-Kevin Joseph (interim coordinator) to use verified, source-linked data and the tested modules/.
-Run:  streamlit run app.py
+Starter UI and styling by Athul Krishna V K (16 Dec 2026). Restructured on 17 Dec 2026 by an AI assistant (Grok Bot) on behalf of Kevin Joseph
+(interim coordinator) to use the verified, source-linked records from his individual six-case comparison
+(DF-01 to DF-06) and the Karnataka diabetes follow-up pathway. Run:  streamlit run app.py
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from modules.data_loader import load, resolve_sources
 from modules.safety import SAFETY_TEXT, boundary_message
 from modules.search import search_records
 
-st.set_page_config(page_title="Maternal & Newborn Care Navigator (prototype)", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Diabetes Follow-up and Benefits Navigator (prototype)", layout="wide", initial_sidebar_state="collapsed")
 
 st.markdown(
     """
@@ -40,6 +40,7 @@ div[role="radiogroup"] label:focus-within {outline: 3px solid #1D4ED8; outline-o
 )
 
 
+
 @st.cache_data
 def data():
     return {k: load(k) for k in ["records", "comparison", "help_routes", "pathway", "referral_checklist", "facility_types", "indicators", "sources", "test_scenarios"]}
@@ -52,119 +53,121 @@ SRC = D["sources"]
 def sources_block(ids: str) -> None:
     rows = resolve_sources(ids, SRC)
     if rows.empty:
-        st.caption("Source: none located (see Sources page and information gaps).")
+        st.caption("Source: none located (see the Sources page).")
         return
     for r in rows.itertuples():
         link = f"[{r.title}]({r.url})" if r.url else r.title
-        st.markdown(f"- {link}, {r.publisher} ({r.publication_date}). Status: **{r.verification_status}**. Accessed {r.date_accessed}.")
+        st.markdown(f"- {r.source_id}: {link}, {r.publisher}. Status: **{r.verification_status}**. Accessed {r.date_accessed}.")
 
 
 def record_card(r) -> None:
     with st.container(border=True):
         st.markdown(f"### {r.title}")
-        st.markdown(f"**State:** {r.state}  |  **Journey stage:** {r.journey_stage}  |  **Status:** {r.verification_status}")
+        st.markdown(f"**State:** {r.state}  |  **Benefit type:** {r.benefit_type}  |  **Journey stage:** {r.journey_stage}  |  **Status:** {r.verification_status} (checked {r.date_verified})")
         st.write(r.plain_language_summary)
         st.markdown(f"**What you can do:** {r.what_you_can_do}")
         c1, c2 = st.columns(2)
-        c1.markdown(f"**In person / phone help:** {r.offline_assisted_route}")
+        c1.markdown(f"**Who is eligible:** {r.who_is_eligible}")
+        c2.markdown(f"**Documents:** {r.documents_needed}")
+        c1.markdown(f"**In person / assisted:** {r.offline_assisted_route}")
         c2.markdown(f"**Online:** {r.online_route}")
-        st.markdown(f"**Papers to ask about:** {r.documents_to_ask_about}")
-        st.info(r.safety_note)
+        st.markdown(f"**Complaints:** {r.grievance_route}")
+        st.warning(f"Not yet confirmed: {r.fields_to_be_confirmed}")
         with st.expander("Sources for this record"):
             sources_block(r.source_ids)
+            st.markdown(f"Official page: {r.official_url}")
 
 
-st.title("Maternal & Newborn Care Navigator")
-st.markdown('<p class="muted">Prototype for a rural Karnataka setting (Raichur district) with comparison to Kerala and Tamil Nadu. Group A, South Region Internship. Not an official government service.</p>', unsafe_allow_html=True)
-st.markdown(f'<div class="notice" role="note"><strong>Safety:</strong> {SAFETY_TEXT}</div>', unsafe_allow_html=True)
+st.title("Diabetes follow-up and health benefits navigator")
+st.markdown("<p class='muted'>Prototype by Group A, South Region Internship. Karnataka diabetes follow-up pathway, with comparisons from Kerala and Tamil Nadu. Information checked 4 to 17 December 2026.</p>", unsafe_allow_html=True)
+st.markdown(f"<div class='notice'>{SAFETY_TEXT}</div>", unsafe_allow_html=True)
 
 PAGES = ["Overview", "Find help", "Patient journey", "Referral checklist", "Benefit comparison", "Get help (online and offline)", "Indicators", "Sources and method"]
-page = st.radio("Choose a page", PAGES, horizontal=True)
-st.divider()
+page = st.radio("Section", PAGES, horizontal=True, label_visibility="collapsed")
 
 if page == "Overview":
     st.header("What this prototype does")
-    st.markdown(
-        "- Explains, in plain language, the steps from finding out about a pregnancy to care after birth.\n"
-        "- Shows two benefits side by side in three states: **JSSK** (free delivery and newborn care) and **JSY** (cash help for institutional delivery).\n"
-        "- Lists in-person, phone and online help, so people without a smartphone are not left out.\n"
-        "- Links every record to an official or clearly labelled source with its verification status."
-    )
-    st.header("What it does not do")
-    st.markdown("- It does not diagnose, rate risk, or choose a hospital.\n- It does not list named facilities: no verified facility directory was available, so only facility *types* are shown.\n- It does not confirm anyone's eligibility. Staff decide eligibility.")
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Navigation records", len(D["records"]))
-    c2.metric("Benefits compared", f"{D['comparison']['benefit'].nunique()} x {D['comparison']['state'].nunique()} states")
-    c3.metric("Sources in register", len(SRC))
+    st.markdown("""
+- Helps a person in Karnataka who has been screened for diabetes or high blood pressure find the next step: free medicines at the Ayushman Arogya Mandir, follow-up, referral and hospital cover under AB-ArK.
+- Shows the same information for Kerala and Tamil Nadu so the group can compare (six cases, 15 criteria).
+- Puts in-person and phone help first, for people who cannot use the internet.
+- Every record links to its official source and shows what is **not** yet confirmed.
+- It never diagnoses, reads test results, gives doses or chooses a hospital.
+""")
+    c = st.columns(4)
+    c[0].metric("Navigation records", len(D["records"]))
+    c[1].metric("Comparison cells", len(D["comparison"]))
+    c[2].metric("Sources in register", len(SRC))
+    c[3].metric("Pathway steps", len(D["pathway"]))
 
 elif page == "Find help":
     st.header("Find help")
-    q = st.text_input("Type what you need (for example: register pregnancy, free delivery, cash, ambulance)")
-    state = st.selectbox("State", ["All", "Karnataka", "Kerala", "Tamil Nadu"])
+    state = st.selectbox("State", ["All", "Karnataka", "Kerala", "Tamil Nadu"], index=1)
+    q = st.text_input("What do you need? (for example: free diabetes medicines, documents for hospital card, complaint)")
     msg = boundary_message(q)
     if msg:
         st.error(msg)
     res = search_records(D["records"], q, state)
-    st.caption(f"{len(res)} record(s) found")
+    st.caption(f"{len(res)} record(s)")
     for r in res.itertuples():
         record_card(r)
 
 elif page == "Patient journey":
-    st.header("The maternal and newborn journey")
-    st.caption("One-page map: each stage, who helps in person, the digital route and the benefit touchpoint.")
-    st.graphviz_chart(pj.dot(D["pathway"]))
-    with st.expander("Mermaid source (for the report)"):
-        st.code(pj.mermaid(D["pathway"]), language="text")
-    st.dataframe(D["pathway"].drop(columns=["source_ids"]), hide_index=True, use_container_width=True)
-    choice = st.selectbox("See records for a stage", pj.stages(D["pathway"]))
-    for r in pj.records_for_stage(D["records"], choice.split(" ")[0]).itertuples():
+    st.header("Karnataka diabetes follow-up pathway")
+    view = st.radio("View", ["Current (what sources show today)", "Proposed (group recommendations)"], horizontal=True)
+    proposed = view.startswith("Proposed")
+    st.graphviz_chart(pj.dot(D["pathway"], proposed=proposed))
+    if proposed:
+        st.info("Proposed changes I1 to I5 are recommendations for the responsible institutions. None is in place today.")
+    st.dataframe(D["pathway"], hide_index=True, use_container_width=True)
+    stage = st.selectbox("Show records for a step", pj.stages(D["pathway"]))
+    for r in pj.records_for_stage(D["records"], stage.split()[0]).itertuples():
         record_card(r)
+    with st.expander("Mermaid source"):
+        st.code(pj.mermaid(D["pathway"]), language="text")
 
 elif page == "Referral checklist":
-    st.header("Referral checklist (after a health worker has advised referral)")
-    advised = st.radio("Has a health worker or doctor advised you to go to another facility?", ["Yes", "No / not sure"], horizontal=True)
-    g = rg.guidance(D["referral_checklist"], advised == "Yes")
-    st.info(g["scope"])
-    if g["message"]:
-        st.warning(g["message"])
-    for s in g["steps"]:
-        st.checkbox(s, key=s)
-    st.subheader("Facility types (no named facilities)")
+    st.header("After a doctor refers you for hospital care (Karnataka, AB-ArK)")
+    referred = st.checkbox("A doctor or health worker has told me to go to a hospital")
+    msg, steps = rg.guidance(D["referral_checklist"], referred)
+    st.info(msg)
+    for s in steps:
+        st.markdown(f"- {s}")
+    st.subheader("Types of facility in the pathway (no facility is named or chosen)")
     st.dataframe(D["facility_types"], hide_index=True, use_container_width=True)
 
 elif page == "Benefit comparison":
-    st.header("JSSK and JSY in Karnataka, Kerala and Tamil Nadu")
-    st.caption("Same eleven fields for each benefit and state. Brackets show verification status and source IDs. 'Not located' means no official source was found on 17 Dec 2026.")
-    b = st.radio("Benefit", bc.BENEFITS, horizontal=True, format_func=lambda x: {"JSSK": "JSSK - free delivery and newborn care", "JSY": "JSY - cash help for institutional delivery"}[x])
-    st.dataframe(bc.wide(D["comparison"], b), use_container_width=True, height=560)
-    st.subheader("Verification status counts")
+    st.header("Six-case comparison: two benefit types in three states")
+    st.caption("From Kevin Joseph's comparison matrix (155 evidence rows, 45 sources, rechecked 17 Dec 2026). Each cell: finding [source; status].")
+    bt = st.radio("Benefit type", bc.BENEFIT_TYPES, horizontal=True)
+    st.dataframe(bc.wide(D["comparison"], bt), hide_index=True, use_container_width=True)
+    st.subheader("Cell status by case")
     st.dataframe(bc.status_counts(D["comparison"]), use_container_width=True)
 
 elif page == "Get help (online and offline)":
     st.header("Ways to get help")
     state = st.selectbox("State", ["Karnataka", "Kerala", "Tamil Nadu"])
-    low_digital = st.checkbox("I do not have a smartphone or internet (show in-person and phone help first)", value=True)
-    df = hr.offline_first(D["help_routes"], state) if low_digital else hr.routes(D["help_routes"], state)
+    low = st.checkbox("I have little or no internet access", value=True)
+    df = hr.offline_first(D["help_routes"], state) if low else hr.routes(D["help_routes"], state)
     st.dataframe(df.drop(columns=["route_id"]), hide_index=True, use_container_width=True)
-    st.caption("Only contacts found in an official source are shown. Karnataka 104 is not shown because its official page could not be verified.")
+    st.caption("Only routes stated in an official or tagged source are shown. 'Not found' means the route was searched for and not found.")
 
 elif page == "Indicators":
-    st.header("Survey indicators (NFHS)")
+    st.header("Diabetes and blood pressure in the three states (NFHS-6, 2023-24)")
     ind = D["indicators"].copy()
     ind["value_num"] = pd.to_numeric(ind["value"], errors="coerce")
-    pct = ind[(ind["unit"] == "percent") & (ind["survey_round"] == "NFHS-6") & (ind["area"] == "Total")]
-    code = st.selectbox("Indicator", sorted(pct["indicator_name"].unique()))
-    fig = px.bar(pct[pct["indicator_name"] == code], x="geography", y="value_num", text="value", labels={"value_num": "%", "geography": "State"}, title=f"{code} (NFHS-6, 2023-24)")
+    name = st.selectbox("Indicator", sorted(ind["indicator_name"].unique()))
+    sub = ind[(ind["indicator_name"] == name) & (ind["survey_round"] == "NFHS-6")]
+    fig = px.bar(sub, x="geography", y="value_num", color="area", barmode="group", text="value", labels={"value_num": "%", "geography": "State"})
     st.plotly_chart(fig, use_container_width=True)
-    st.subheader("Raichur district baseline (NFHS-5, needs confirmation)")
-    st.dataframe(ind[ind["geography_level"] == "District"][["indicator_name", "value", "unit", "survey_round", "verification_status"]], hide_index=True, use_container_width=True)
+    st.caption("Source: S46, NFHS-6 State Fact Sheets (Verified). NFHS-5 totals are shown in the full table.")
     with st.expander("Full indicator table"):
         st.dataframe(ind.drop(columns=["value_num"]), hide_index=True, use_container_width=True)
 
 elif page == "Sources and method":
     st.header("Sources and method")
-    st.markdown("Every record cites IDs from the source register. Status: **Verified** (opened and checked on 17 Dec 2026), **Needs confirmation** (secondary, outdated or not fully opened), **Not located** (no official source found).")
+    st.markdown("One merged source register (S01-S45 from Kevin Joseph's individual register; S46-S51 group additions). Status: **Verified** (official page opened), **Needs confirmation** (secondary or partly opened), **Not located** (not opened).")
     st.dataframe(SRC["verification_status"].value_counts().rename("count"), use_container_width=True)
-    st.dataframe(SRC[["source_id", "title", "publisher", "publication_date", "verification_status", "url"]], hide_index=True, use_container_width=True)
+    st.dataframe(SRC[["source_id", "title", "publisher", "verification_status", "date_accessed", "url"]], hide_index=True, use_container_width=True)
     st.subheader("Synthetic test scenarios")
     st.dataframe(D["test_scenarios"], hide_index=True, use_container_width=True)

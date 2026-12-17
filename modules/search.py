@@ -3,26 +3,19 @@ from __future__ import annotations
 import re
 import pandas as pd
 
-SEARCH_FIELDS = ["title", "plain_language_summary", "what_you_can_do", "journey_stage", "offline_assisted_route", "online_route", "state"]
+SEARCH_FIELDS = ["title", "plain_language_summary", "what_you_can_do", "journey_stage", "offline_assisted_route", "online_route",
+                 "state", "benefit", "documents_needed", "grievance_route", "who_is_eligible", "how_to_apply"]
 SYNONYMS = {
-    "register": ["registration", "rch", "mother card", "picme", "check-up"],  # registration and first check-up go together (R01 -> R02)
-    "registration": ["register", "rch", "picme"],
-    "tracking": ["picme", "rch", "track"],
-    "anc": ["antenatal", "check-up", "pmsma"],
-    "checkup": ["antenatal", "check-up", "pmsma"],
-    "cash": ["jsy", "rs", "maternity benefit"],
-    "money": ["jsy", "cash", "maternity benefit"],
-    "free": ["jssk"],
-    "ambulance": ["108", "transport", "vehicle"],
-    "transport": ["108", "vehicle", "drop-back", "mathruyanam", "nagu magu"],
-    "referral": ["referral", "extra care", "high-risk"],
-    "high": ["high-risk", "extra care"],
-    "risk": ["high-risk", "extra care"],
-    "after": ["postnatal", "follow-up"],
-    "newborn": ["postnatal", "newborn"],
-    "phone": ["108", "1056", "helpdesk"],
+    "diabetes": ["ncd", "screening", "gruha arogya", "glucose"], "sugar": ["diabetes", "ncd", "glucose"], "bp": ["blood pressure", "hypertension", "ncd"],
+    "medicines": ["medicine", "drug", "free medicines"], "medicine": ["medicines", "drug"], "tablets": ["medicines"], "refill": ["medicines", "follow-up"],
+    "hospital": ["hospitalisation", "hospital treatment", "empanelled"], "insurance": ["assurance", "hospital treatment", "cover"],
+    "card": ["arkid", "id card", "ration card"], "documents": ["aadhaar", "ration card", "pds", "income certificate"],
+    "complain": ["grievance", "complaint", "helpline"], "complaint": ["grievance", "helpline"], "grievance": ["complaint", "helpline"],
+    "help": ["helpline", "104", "1056"], "phone": ["helpline", "104", "1056"], "referral": ["referral", "taluk", "district hospital"],
+    "follow": ["follow-up"], "followup": ["follow-up"], "screening": ["screened", "screen"], "income": ["income certificate", "income"],
+    "internet": ["in person", "kiosk", "helpline"], "online": ["portal", "online"],
 }
-STOP = {"the", "a", "an", "is", "what", "how", "my", "i", "to", "do", "does", "for", "in", "of", "about", "and", "which", "can", "me", "no"}
+STOP = {"the", "a", "an", "is", "what", "how", "my", "i", "to", "do", "does", "for", "in", "of", "about", "and", "which", "can", "me", "no", "after", "get", "where"}
 
 
 def _terms(query: str) -> list[str]:
@@ -34,11 +27,10 @@ def _terms(query: str) -> list[str]:
 
 
 def search_records(records: pd.DataFrame, query: str = "", state: str = "All") -> pd.DataFrame:
-    """Return matching records with a simple hit score. State 'All' keeps everything;
-    a specific state also keeps records marked 'All three states'."""
+    """Return matching records with a simple hit score. State 'All' keeps everything."""
     df = records.copy()
     if state and state != "All":
-        df = df[(df["state"] == state) | (df["state"] == "All three states")]
+        df = df[df["state"] == state]
     terms = _terms(query)
     if not terms:
         return df.assign(score=0)

@@ -1,438 +1,496 @@
-# Inclusive UHC and Digital Access: Maternal and Newborn Care Navigation in Rural Karnataka
+# Inclusive UHC and Digital Access: Diabetes Follow-up and Health Benefits in Karnataka, with Comparisons from Kerala and Tamil Nadu
 
-**Group A - South Region Internship | Consolidated report**
+Group A - South Region Internship | Consolidated brief (UHC access-improvement package)
 
-Prepared by: Kevin Joseph (interim project coordinator) on behalf of Group A (Sathyanarayana V - assigned team leader, unavailable; Kevin Joseph; Athul Krishna V K)
+Group members: Sathyanarayana V (assigned team leader, unavailable during this work), Kevin Joseph (member; interim project coordinator), Athul Krishna V K (prototype lead)
 
-Date: 17 December 2026 | Repository: https://github.com/somebeing2/uhc (branch kevin-project)
+Internship period: [[Internship period - Kevin to fill]] | Supervisor: [[Supervisor name - Kevin to fill]]
 
-Status: draft for supervisor review. Items marked "Needs confirmation" or "Not located" are listed in Annex D and Section 12.
+Version: final draft for supervisor review, 17 December 2026 | Draft review: 18 December 2026 | Final submission due: 23 December 2026
 
+Repository: https://github.com/somebeing2/uhc (branch kevin-project)
 
+Preparation note: this brief and the package it describes were prepared by an AI assistant (Grok Bot) on behalf of Kevin Joseph, who set the direction, chose the schemes and criteria for his individual work, and is responsible for checking and submitting it. Every figure traces to a source ID in Annex A. Nothing was tested with real users.
 
 ## 1. Executive summary
 
-This report asks how a woman in a defined rural Karnataka setting can move from recognising a pregnancy or newborn health need to receiving appropriate care, using the benefits she is entitled to, completing referrals and continuing follow-up - including when she has little or no digital access. We chose **maternal and newborn care through government services** as the pathway and **rural Raichur district** as the setting, and we compared **two benefits - Janani Shishu Suraksha Karyakram (JSSK) and Janani Suraksha Yojana (JSY) - across Karnataka, Kerala and Tamil Nadu** using the same eleven fields for each.
+**Question.** How can a person in a defined Karnataka setting move from recognising a health need to receiving care, using the benefits they are entitled to, completing referrals and continuing follow-up, including when digital access is difficult? Following the group task ("Use one care pathway in Karnataka as the main case. Examine access, referrals, benefit coverage and follow-up. Draw selected comparisons with Kerala and Tamil Nadu. Demonstrate a simple navigation tool."), this brief uses **diabetes follow-up** as the pathway, the example named in the leader's task.
 
-All evidence was gathered from sources opened on 17 December 2026 and recorded in a source register of 24 entries with a verification status for each (Verified, Needs confirmation, Not located). We kept programme design (what guidelines and portals say) separate from implementation (what surveys and administrative data show).
+**Why diabetes.** NFHS-6 (2023-24) finds that 22.3% of women and 26.1% of men aged 15 and above in Karnataka have high blood sugar or take medicine for it, up from 14.0% and 15.6% in NFHS-5; Kerala (28.9% and 31.9%) and Tamil Nadu (25.2% and 26.7%) are similar or higher (S46). Karnataka's NCD portal recorded 2,44,53,431 diabetes screenings and 19,76,704 diabetes diagnoses in 2024-25 (S06).
 
-**Key findings.**
+**Setting and benefits.** The setting is public primary care in Karnataka delivered through Ayushman Arogya Mandirs (AAMs), with household screening under Gruha Arogya Yojane, first launched in Kolar (S30). Two benefit types meet in this pathway and are compared across the three states, giving six cases: hospitalisation assurance (AB-ArK, KASP, CMCHIS) and community NCD programmes (Gruha Arogya, Amrutham Arogyam, Makkalai Thedi Maruthuvam). The comparison is Kevin Joseph's individual output: 15 identical criteria, 155 evidence rows and 45 public sources, rechecked on 17 December 2026.
 
-1. **Coverage in Karnataka is high at state level but uneven.** NFHS-6 (2023-24) reports 98.3% institutional births and 93.2% of mothers receiving postnatal care within two days in rural Karnataka, yet only 77.3% of rural mothers had a first-trimester check-up. In NFHS-5 (2019-20), Raichur was among the four weakest of 30 districts on institutional births (88.9%), early postnatal care (76.1%), out-of-pocket spending per public-facility delivery (Rs 6,277) and household insurance coverage (17.8%). These district values come from a secondary transcription and need confirmation against the official fact sheet.
-2. **JSSK design is similar across the three states, but state detail differs.** Karnataka's official portal lists free normal and caesarean delivery, medicines, tests, meals for 2 days (normal) or 7 days (caesarean) and a free vehicle home. Kerala's JSSK page adds meals for 3 days after normal delivery, an outpatient fee waiver and care to 42 days, but states newborn coverage to 30 days rather than the national "sick infants up to one year". Tamil Nadu runs a dedicated JSSK-102 drop-back fleet.
-3. **JSY is a small, conditional cash benefit with the same national amounts in all three states** (Rs 700 rural, Rs 600 urban, Rs 500 home delivery for BPL/SC/ST women in High Performing States). Rules on age and documents differ between sources, and we could not locate a payment-tracking route in any state. Tamil Nadu adds a much larger state scheme (Dr. Muthulakshmi Reddy Maternity Benefit Scheme, Rs 18,000 for a first pregnancy).
-4. **Digital access is uneven.** Tamil Nadu offers online self-registration for an RCH ID through PICME with a helpdesk; Kerala has the DISHA 1056 helpline. For Karnataka we found no online application or tracker for JSSK or JSY - the official route is the ASHA worker or the nearest health centre medical officer. Assisted routes are therefore the main route, not a fallback.
-5. **Five failure points** stand out: late registration, referrals not completed, out-of-pocket spending despite free care, unclear JSY documents and payment status, and missed postnatal follow-up.
+**Main findings.**
 
-**What we built.** A Streamlit prototype with 10 source-linked navigation records, a structured JSSK/JSY three-state comparison, a journey view, an administrative referral checklist, an offline-first help list and an indicators page. It never diagnoses or chooses a facility. Nineteen automated tests and five synthetic walkthroughs pass.
+1. A citizen can read about every scheme, but cannot transact online. No case offers a verified route to enrol, check status or see a record without help (F1).
+2. The community programmes are digital on the staff side only: ASHAs, CHOs and Women Health Volunteers enter data into the NCD portal, the Shaili app and the MTM portal; the citizen sees none of it (F2).
+3. In Karnataka the diabetes pathway is documented at both ends and not in the middle. Screening and hospital treatment are described; the follow-up interval, refill rule, referral criteria and the link between the community record and the AB-ArK hospital episode are not published (S08, S45; not found).
+4. Gruha Arogya's eligibility rule (age 30 and above, 14 conditions) rests on a news report and a departmental social media post; no government order was located (S07, S08; secondary).
+5. Official figures conflict inside schemes: CMCHIS gives 2,168 hospitals on its list on 17 December 2026 against 1,700 on its Salient Features page; KASP gives 547 hospitals on its home page against 597 in the Economic Review (S25, S40, S09, S31; conflict).
 
-**Main recommendations.** Confirm district data and conflicting rules with NHM Karnataka; publish JSSK entitlements and a grievance route at facilities in Kannada; give women a way to check JSY payment status through ASHAs or SMS; strengthen closed-loop referral and discharge-to-ASHA handover; and test the prototype with real users only after supervisor and ethics approval.
+**Five prioritised improvements** (section 8), each with a responsible institution: (1) publish the Gruha Arogya order, handbook and follow-up rules; (2) one patient identifier that links the community record to the AB-ArK hospital episode; (3) a patient-held screening and follow-up slip; (4) an assisted-first follow-up channel; (5) a citizen view of AB-ArK card and cover with a grievance receipt and time limit.
 
-## 2. Introduction and research question
+**Prototype.** A Streamlit navigation tool with 8 source-linked records (DF-01 to DF-06 from Kevin Joseph's verified data feed, plus two Karnataka pathway records), current and proposed journey views, an administrative referral checklist, offline-first help routes and a data template. It never diagnoses, reads test results, gives doses or chooses a hospital. 20 automated tests and 6 synthetic walkthroughs passed on 17 December 2026.
 
-Universal health coverage means people can use the services they need without financial hardship. For pregnant women and newborns in India, the public system offers free care and cash support through national programmes delivered by states. The question for this project is practical: can a woman actually find and use these services and benefits, step by step, and what support exists when she cannot use a smartphone or the internet?
+**Evidence status.** Matrix cells: 62 Verified (official), 16 Verified (secondary), 4 Unverified, 3 Not found, 5 Conflict (90 cells). Merged source register: 42 Verified, 6 Needs confirmation, 3 Not located (51 sources).
 
-**Main research question.** How can a person in a defined Karnataka setting move from recognising a maternal or newborn health need to receiving appropriate care, accessing relevant benefits, completing referrals and continuing follow-up, while receiving support when digital access is difficult?
+## 2. Introduction, question and scope
 
-**Sub-questions.**
+The South Region Internship asks Group A for a "UHC access-improvement package: evidence brief; patient-journey map; benefit comparison; source-linked prototype; prioritised recommendations", submitted as "one 15- 20page consolidated brief, practical annexes, proper referencing a six-slide presentation and a contribution record" (task sheet, Group Projects rows 3 and 7). Each member has an individual task that feeds the package: the leader's pathway assessment with current and proposed journey maps and five prioritised improvements (row 5), Kevin Joseph's comparison of two health benefits across the three states (row 6), and Athul Krishna V K's navigation prototype (row 7).
 
-- What are the steps of the maternal and newborn pathway in the setting, and who helps at each step?
-- What do JSSK and JSY offer in Karnataka, Kerala and Tamil Nadu, and how do their rules and access routes differ?
-- Where does the pathway break down, according to available evidence?
-- What online and assisted routes exist, and how can a simple tool point people to them safely?
+The brief answers four sub-questions for the Karnataka diabetes pathway:
 
-**Team and roles.** Sathyanarayana V was assigned as team leader (UHC service access and continuity) but was unavailable during this work. Kevin Joseph acted as interim coordinator (digital access to benefits) and completed the package, including the pathway and continuity sections originally assigned to the leader. Athul Krishna V K built the starter prototype. Section 15 and Annex F give the contribution record.
+1. What does each step of the pathway look like, and who helps at each step?
+2. Where do people fall out of the pathway or lose information (failure points)?
+3. How do the benefits that pay for care compare across Karnataka, Kerala and Tamil Nadu, especially on eligibility, documents, application channels, assistance and grievance routes?
+4. What would make the pathway easier to complete, especially for people with little digital access?
 
-## 3. Scope, setting and pathway
+**Scope.** This is a desk review of public sources. It describes programme design (what rules and portals say) and, where published, programme outputs (screening volumes, coverage). It does not measure clinical outcomes, satisfaction or medicine availability, and no interview, survey or facility visit was carried out. The prototype is a demonstration built on public information; it is not a clinical tool.
 
-**Pathway.** Maternal and newborn care through government services: recognising a pregnancy or newborn need, registration, antenatal care, risk identification and referral, delivery and benefits, postnatal and newborn care, and benefit receipt with continuing follow-up (stages J1-J7).
+## 3. Setting, pathway and benefits
 
-**Setting: rural Raichur district, Karnataka (provisional, decision DEC02).** We first used a state-level setting (earlier decision on the main branch) and then compared Karnataka districts using NFHS-5 district indicators. Raichur ranks among the four weakest of 30 districts on four indicators that matter for this pathway:
+**Pathway (decision DEC12).** The group originally drafted a maternal and newborn pathway in Raichur, comparing JSSK and JSY. On 17 December 2026 that draft was retired, and is kept only in git history, because the task sheet names diabetes follow-up as the example pathway and Kevin Joseph's accepted individual topic already traces the Karnataka diabetes pathway with a full evidence base. Using one evidence base for the individual and group outputs avoids two competing comparisons.
 
-| Indicator (NFHS-5, 2019-20) | Raichur | Karnataka | Raichur rank among KA districts |
-|---|---|---|---|
-| Institutional births | 88.9 % | 97.0 % | 2nd lowest of 30 (lowest: Kalaburagi 88.7%) |
-| Mothers who received postnatal care from a health personnel within 2 days of delivery | 76.1 % | 87.4 % | 3rd lowest of 30 |
-| Average out-of-pocket expenditure per delivery in a public health facility | 6277.0 Rs | 4954.0 Rs | 4th highest of 30 |
-| Households with any usual member covered under a health insurance/financing scheme | 17.8 % | 31.8 % | 3rd lowest of 30 |
+**Setting (DEC13).** Public primary care in Karnataka through AAMs, with household screening by ASHAs and Community Health Officers (CHOs) under Gruha Arogya Yojane. The programme was launched in Kolar and set to expand across the state (S30); a news report dates the pilot to 24 October 2024 and the statewide launch to 2 June 2025 (S08; secondary). No district-level NCD data were used, so the setting is defined by the programme route rather than by a district.
 
-Sources: S02 (Raichur, Needs confirmation); Karnataka from S01 NFHS-5 column (Verified) and S02 for out-of-pocket (Needs confirmation).
-
-Kalaburagi and Yadgir were close alternatives. Because the district values come from a machine-readable transcription of the official fact sheets (S02) rather than the official PDF, the choice is **provisional and needs supervisor confirmation** (gap G01). As a cross-check, the Karnataka state totals in the same transcription match the NFHS-5 column printed in the official NFHS-6 fact sheet (for example, 4+ ANC visits 70.9%, institutional births 97.0%, public-facility births 64.8%).
-
-**Benefits compared (decisions DEC03-DEC04).** Exactly two: **JSSK** (free delivery and newborn care in public facilities, an in-kind entitlement) and **JSY** (conditional cash assistance for institutional delivery). Both operate in all three states and sit directly on the delivery step. Tamil Nadu's Dr. Muthulakshmi Reddy Maternity Benefit Scheme and the central PMMVY are recorded as context in the "state variation" field rather than as a third benefit, because a state-only scheme cannot be compared across three states with identical fields.
-
-**Out of scope.** Clinical protocols, private-sector care, named facility directories (no verified list was available), and real-user research.
+**Two benefits, six cases (DEC14).** The pathway crosses two benefit types. Community NCD programmes screen, diagnose and supply medicines; hospitalisation assurance schemes pay when complications need hospital care. Each state runs its own scheme of each type, so the comparison has six cases: KA-A AB-ArK, KL-A KASP, TN-A CMCHIS, KA-B Gruha Arogya Yojane, KL-B Amrutham Arogyam and TN-B Makkalai Thedi Maruthuvam (MTM). The three community programmes are not like-for-like: they differ in target age, delivery model and documentation. The comparison therefore describes what each scheme offers a citizen, not which state is more advanced.
 
 ## 4. Methods and evidence rules
 
-**Approach.** Desk review of official sources, structured extraction into CSV tables, and a prototype built on those tables. All sources were opened on 17 December 2026.
+**Sources.** Public sources only: scheme portals, government orders, departmental annual reports, state economic surveys and reviews, and the NFHS-6 State Fact Sheets. Secondary sources (news reports, a social media post, a non-official explainer) are used only where no official source was found, and every such statement is labelled.
 
-**Source hierarchy.** (1) Official surveys - NFHS-6 India and State Fact Sheets (IIPS, May 2026); (2) parliamentary answers and PIB releases from the Ministry of Health and Family Welfare; (3) state government and NHM portals and budget documents for Karnataka, Kerala and Tamil Nadu; (4) international reports (WHO); (5) news reports, used only as context and labelled.
+**Five-status evidence taxonomy** (individual matrix): Verified (official); Verified (secondary); Unverified (stated, but the working status could not be observed); Not found (searched for in named pages and not found, which does not mean it does not exist); Conflict (official sources disagree; both figures are shown). A matrix cell takes the status of its evidence rows in this order: Conflict, then Unverified, then Not found (only if no row is verified), then Verified (secondary) if any row is secondary, otherwise Verified (official). The script that builds the prototype recomputes the cell statuses from the 155 evidence rows and reproduces the published counts exactly.
 
-**Verification status.** *Verified* - opened and the claim found in the source. *Needs confirmation* - secondary source, outdated page, conflicting statement, or a page we could not open fully. *Not located* - no official source found. Every record, comparison cell and indicator carries one of these.
+**Merged source register (DEC15).** S01-S45 keep their IDs from Kevin Joseph's individual register. S46-S51 are group-level additions: NFHS-6, the 108 emergency service pages for each state, the WHO record on Karnataka's online referral system, and the Karnataka 104 page, which did not load. The group uses three levels: Verified (official page opened), Needs confirmation (secondary or only partly opened), and Not located (not opened).
 
-**Design versus implementation.** Each evidence item is labelled as programme design (rules and entitlements) or implementation (survey outcomes, administrative counts, spending). We do not treat a rule on a portal as proof that it is delivered.
+**Rechecks.** Sources were read on 3 and 4 December 2026. On 17 December 2026 the AI assistant re-opened the pages behind the open conflicts:
 
-**What we did not do.** We did not invent facilities, eligibility rules, amounts, contacts, interviews or test results. Where a fact was not found, the cell says so. The national NHM portal (nhm.gov.in) did not respond during the session, so national design is cited from PIB and Lok Sabha answers (S04-S07) and the NHM pages are logged as Needs confirmation (S20-S22).
+- CMCHIS: home, About, Salient Features, hospital list, procedure list, grievance and Government Orders pages.
+- KASP: home, statistics and Malayalam scheme page.
 
-**Data handling.** The starter repository had two indicator files with conflicting values (for example Kerala 4+ ANC 78.6% versus 81.3% in the fact sheet). We rebuilt a single indicator table directly from the NFHS-6 fact-sheet PDF (decision DEC06).
+It also searched again for a Gruha Arogya order. Two figures changed and are updated throughout: KASP hospitals 547 (was 546) and CMCHIS hospitals 2,168 (was 2,157). The Monday-to-Saturday helpline hours previously shown on CMCHIS pages were no longer displayed; closing that conflict is proposed after a browser check. The text of G.O.(Ms) No. 560 (CMCHIS income limit) could not be read: Tamil OCR was installed, but the PDF was not reachable by a text fetch. The figure therefore rests on the order's listing title and the eligibility page (S28, S15). Fourteen of the 23 open verification items were not re-opened on 17 December; their 4 December outcome stands.
 
-**Use of AI.** Kevin Joseph used an AI assistant to retrieve and read sources, draft text and write code. All figures in this report trace to a source in Annex A; the team remains responsible for checking them.
+**Observation-only rule.** No portal was used with a login and no form was submitted. A tile or portal that was visible but not tested is marked Unverified.
 
-## 5. Findings: programme design versus implementation
+**Use of AI.** An AI assistant (Grok Bot) retrieved and read the sources, drafted the matrix, report, maps, this brief and the code, and ran the tests, working on Kevin Joseph's instructions. Kevin set the scope, schemes and criteria and is responsible for checking and submitting the work. The individual claims audit lists all 74 statistics, dates and rules with a suggested status prefilled by the assistant; the column for Kevin's own check is deliberately left blank for him to complete.
 
-### 5.1 State outcomes (implementation)
+## 5. Evidence brief
 
-| Indicator (%) | Karnataka | Kerala | Tamil Nadu |
+### 5.1 The burden: diabetes and blood pressure in the three states
+
+| Indicator (%), adults 15+ | Karnataka | Kerala | Tamil Nadu |
 |---|---|---|---|
-| ANC in first trimester | 82.4 (rural 77.3; NFHS-5 71.0) | 85.5 (rural 85.0; NFHS-5 93.6) | 71.2 (rural 71.7; NFHS-5 77.4) |
-| 4+ ANC visits | 84.5 (rural 81.9; NFHS-5 70.9) | 88.6 (rural 88.7; NFHS-5 81.3) | 87.6 (rural 88.6; NFHS-5 90.6) |
-| MCP card (registered pregnancies) | 97.6 (rural 99.4; NFHS-5 97.6) | 94.1 (rural 95.3; NFHS-5 91.3) | 99.1 (rural 99.7; NFHS-5 98.8) |
-| Institutional births | 98.7 (rural 98.3; NFHS-5 97.0) | 99.7 (rural 99.8; NFHS-5 99.8) | 99.7 (rural 99.6; NFHS-5 99.6) |
-| Births in public facility | 58.1 (rural 68.4; NFHS-5 64.8) | 34.3 (rural 36.0; NFHS-5 34.1) | 63.6 (rural 70.2; NFHS-5 66.9) |
-| Mother PNC within 2 days | 93.6 (rural 93.2; NFHS-5 87.4) | 94.0 (rural 94.2; NFHS-5 93.3) | 90.5 (rural 91.0; NFHS-5 93.2) |
-| Child PNC within 2 days | 93.2 (rural 93.8; NFHS-5 85.5) | 93.5 (rural 93.1; NFHS-5 91.2) | 92.7 (rural 93.5; NFHS-5 94.9) |
-| Household health insurance | 63.3 (rural 68.1; NFHS-5 31.8) | 57.1 (rural 57.9; NFHS-5 57.8) | 61.1 (rural 64.7; NFHS-5 66.5) |
+| Blood sugar high or very high (>140 mg/dl) or taking medicine - women 15+ | 22.3 (urban 25.8, rural 20.0; NFHS-5 14.0) | 28.9 (urban 29.5, rural 28.2; NFHS-5 24.8) | 25.2 (urban 27.9, rural 23.0; NFHS-5 20.7) |
+| Blood sugar high or very high (>140 mg/dl) or taking medicine - men 15+ | 26.1 (urban 29.7, rural 23.9; NFHS-5 15.6) | 31.9 (urban 33.5, rural 30.4; NFHS-5 27.0) | 26.7 (urban 28.4, rural 25.3; NFHS-5 22.1) |
+| Elevated blood pressure or taking medicine - women 15+ | 25.1 (urban 27.8, rural 23.3; NFHS-5 25.0) | 31.9 (urban 31.9, rural 31.9; NFHS-5 30.9) | 24.2 (urban 27.1, rural 22.0; NFHS-5 24.8) |
+| Elevated blood pressure or taking medicine - men 15+ | 28.2 (urban 32.4, rural 25.7; NFHS-5 26.9) | 36.6 (urban 37.2, rural 36.1; NFHS-5 32.8) | 28.2 (urban 29.6, rural 27.0; NFHS-5 30.2) |
 
-Source: S01, NFHS-6 State Fact Sheets 2023-24 (Verified). Values: NFHS-6 total (rural; NFHS-5 total as printed in the NFHS-6 sheet).
+Table 1. Source: S46, NFHS-6 State Fact Sheets 2023-24 (Verified); indicators 80, 83, 86 and 89. NFHS-5 totals as printed in the NFHS-6 sheets.
 
-Three patterns matter for the pathway. First, nearly all births are institutional in all three states, but the share in public facilities differs widely - 58.1% in Karnataka (68.4% rural), 34.3% in Kerala and 63.6% in Tamil Nadu - which affects how many women JSSK can reach. Second, early antenatal care is the weakest step: nearly one in five Karnataka mothers and more than one in four Tamil Nadu mothers missed a first-trimester check-up. Third, Karnataka improved sharply between NFHS-5 and NFHS-6 on 4+ ANC visits (70.9% to 84.5%) and early postnatal care (87.4% to 93.6%), so district baselines from NFHS-5 may overstate current gaps.
+Three points matter for the pathway. First, high blood sugar is common among adults in all three states, and the NFHS-6 shares are well above the NFHS-5 values printed in the same fact sheets (Karnataka women 22.3% against 14.0%; men 26.1% against 15.6%). Second, urban shares are higher than rural shares in Karnataka (women 25.8% urban, 20.0% rural), but the rural share is still about one in five. Third, about a quarter of Karnataka adults have elevated blood pressure or take medicine for it (women 25.1%, men 28.2%), so a diabetes pathway in practice serves many people with both conditions.
 
-### 5.2 Programme design (what the rules say)
+### 5.2 What the programmes say they do
 
-Nationally, JSSK entitles every pregnant woman delivering in a public health institution to free delivery including caesarean section, with free drugs, consumables, diet, diagnostics, transport and blood, and similar entitlements for sick infants up to one year (S04, PIB, 7 August 2026). JSY is a conditional cash transfer promoting institutional delivery (S05). In High Performing States - which include Karnataka, Kerala and Tamil Nadu because they are not on the Low Performing States list - JSY pays Rs 700 in rural and Rs 600 in urban areas to BPL/SC/ST women delivering in government or accredited private facilities, regardless of age and number of children, and Rs 500 for a BPL home delivery (S06, Lok Sabha answer, 4 April 2025). Other national supports on the pathway are PMSMA (a free specialist check-up on the 9th of every month), Extended PMSMA for high-risk women with extra ASHA-accompanied visits, SUMAN (assured, respectful no-cost care) and ASHA incentives for detecting postpartum danger signs (S04).
+**Karnataka community programme (Gruha Arogya Yojane).**
 
-### 5.3 Where design and implementation diverge
+- What is officially confirmed: the programme exists and its volumes are published. The Economic Survey 2025-26 reports 62,37,026 people screened between August and December 2025, with 3,65,193 hypertension and 2,63,970 diabetes cases identified (S29). Karnataka has 31 district NCD clinics and 347 CHC NCD clinics, and its NCD portal recorded 2,44,47,965 hypertension and 2,44,53,431 diabetes screenings in 2024-25 (S06).
+- What rests on secondary sources: the target group (everyone aged 30 and above, with anaemia screening for ages 19 to 29) and the 14 conditions come from a news report (S08), partly echoed by a departmental social media post (S07).
+- What was not found: a government order (none on the Commissionerate's order listing, S45), an application or document requirement, a citizen channel and a scheme-specific grievance route (S08; not found).
 
-- **Free care, but spending persists.** Despite JSSK, NFHS-5 recorded average out-of-pocket spending of Rs 4,954 per public-facility delivery in Karnataka and Rs 6,277 in Raichur (S02, needs confirmation). Our evidence does not show what the money was spent on.
-- **Universal entitlement, but means-test papers listed.** Karnataka's portal lists a BPL card among documents for JSSK, which nationally has no income test (S08 vs S04). This may be a portal summary error or a local practice; it needs confirmation (G03).
-- **Reach is large in absolute terms.** In 2024-25, JSSK benefited 5,10,341 pregnant women and 69,750 sick infants in Karnataka, 4,76,211 and 25,662 in Kerala, and 13,68,660 and 74,477 in Tamil Nadu (S07). These are counts, not coverage rates.
-- **Conflicting rules over time.** Kerala's JSY page (2020) requires BPL women to be aged 19 or over; the 2025 national statement says "regardless of age" (S14 vs S06).
+**Karnataka hospitalisation assurance (AB-ArK).** AB-ArK is an integrated scheme in assurance mode under G.O. HFW 69 CGE 2018 dated 15 November 2018 (S02).
 
-## 6. Journey map and detailed pathway
+- Eligibility: households eligible under the National Food Security Act, including SECC and RSBY households. Other patients pay 30% co-payment up to Rs 1.5 lakh (S02).
+- Cover: up to Rs 5 lakh per family per year across 1,650 packages, of which 1,614 are itemised on the page (S02).
+- Enrolment: a citizen shows Aadhaar and a PDS card at a public health institution (S05). Staff run e-KYC and issue the ArKID for Rs 10 at the institution, or Rs 35 at a Common Service Centre (S01, S02).
+- Referral: referral to an empanelled private hospital requires Aadhaar authentication (S01).
+- Help: the SAST helpline 1800 425 8330 and Arogya Mitra 1800 425 2646 (S04).
+- Not found: a citizen page to check the card, the remaining cover or a claim (S01).
 
-Figure 1 is the one-page journey map. Each stage shows what the person needs, who helps in person, the digital route, the benefit touchpoint and the main failure risk. The Mermaid source and the detailed table are in docs/journey_map.md.
+**Kerala.**
 
-![Figure 1. Journey map](../docs/journey_map.svg)
+- KASP (run by the State Health Agency since 1 July 2020, S37):
+  - Eligibility and enrolment: covers households on the 2018-19 RSBY/CHIS lists, SECC 2011 weaker sections and families with a central letter. New registration outside these lists has not started (S10, S38). Cards are issued at kiosks in empanelled hospitals against Aadhaar and a ration card (S38).
+  - Help: helpline 1056 and the SHA phone 0471-4063121 (S09).
+  - Conflict: its beneficiary figures disagree (about 64 lakh on the scheme pages against 78,83,794 on the statistics counter, S42, S09; conflict).
+- Amrutham Arogyam: screens everyone above 30 across 5,415 sub-centres (S31) and gives free medicines, including insulin, up to PHC level (S12). Its main programme note dates from January 2020 (S12). Staff record data in the eHealth NCD module, and ASHAs use the Shaili app (S13, S31).
 
-*Figure 1. One-page journey map for rural Raichur (generated from data/pathway.csv).*
+**Tamil Nadu.**
 
-| Stage | Name | Who helps in person | Digital route | Benefit touchpoint | Evidence | Sources |
+- CMCHIS (launched in July 2009, S16):
+  - Eligibility and documents: families with annual income below Rs 1,20,000 and a ration card listing every member. They need an income certificate from the Village Administrative Officer and Aadhaar for all members, and apply at the District Collector's Office (S15). This is the heaviest document set in the comparison.
+  - Online and grievance: six online tiles are visible but untested (S16), and the Grievance Portal reads "Coming Soon" (S18).
+- MTM (G.O. 340 of 2021 and G.O. 29 of 2024, S21, S22):
+  - Screening and medicines: screens adults 18 and above for 10 conditions and delivers medicines at the doorstep to registered patients aged 45 and above or with poor mobility (S21).
+  - Records: Women Health Volunteers enter visits in the MTM portal daily (S21, S22).
+  - Coverage gap: an evaluation found hypertension coverage of 61.5% in urban areas against 82.9% in rural areas (S24).
+  - Grievance: NHM Tamil Nadu's grievance guideline sets resolution within 7 days at facility level, escalating to district and then state level (S34).
+
+## 6. Patient-journey map: current state
+
+Figure 1 traces the Karnataka pathway from household screening to hospital treatment and return. For each step, the table that follows shows who helps in person, what the citizen can do digitally and what staff record digitally.
+
+![Figure 1. Current Karnataka diabetes follow-up pathway (constructed from the evidence matrix; each step carries its source ID and status).](docs/maps/fig8_KA_diabetes_pathway_current.png)
+
+| Step | Name | Who helps in person | Citizen digital access | Staff digital access | Evidence status | Sources |
 |---|---|---|---|---|---|---|
-| J1 | Recognise pregnancy or newborn need | Family; ASHA; Anganwadi worker | None required | None yet | Rural Karnataka first-trimester ANC 77.3% (NFHS-6) | S01;S08 |
-| J2 | Register pregnancy | ASHA; ANM/medical officer; VHN/UHN (TN) | PICME self-registration (TN only located) | Mother card is a stated condition for JSY/JSSK/Madilu (KA) | MCP card among registered pregnancies: KA 97.6%, Raichur 97.1% (NFHS-5, needs confirmation) | S08;S11;S12;S01;S02 |
-| J3 | Antenatal care | ANM; medical officer; ASHA | None located for booking | PMSMA free specialist check-up | 4+ ANC visits: rural KA 81.9% (NFHS-6); Raichur 67.5% (NFHS-5, needs confirmation) | S04;S01;S02 |
-| J4 | Risk identification and referral | Referring medical officer; ASHA accompaniment; 108 | TN call centres for high-risk mothers; no Karnataka maternal referral app located | JSSK covers referral transport (national design) | No district referral-completion data located | S04;S09;S08 |
-| J5 | Delivery and benefits | Hospital staff; ASHA; medical officer | No online claim located in KA | JSSK entitlements; JSY Rs 700/600; Madilu kit; Nagu Magu | Raichur institutional births 88.9%, OOP Rs 6,277 per public-facility delivery (NFHS-5, needs confirmation) | S08;S06;S02 |
-| J6 | Postnatal and newborn care | ASHA home visits; ANM | None located | Drop-back transport; newborn JSSK entitlements | Mother PNC within 2 days: rural KA 93.2% (NFHS-6); Raichur 76.1% (NFHS-5, needs confirmation) | S04;S01;S02 |
-| J7 | Benefit receipt and continuing follow-up | ASHA; ANM; Anganwadi | PICME tracking (TN); no KA JSY tracker located | JSY payment; PMMVY (central); MRMBS (TN) | No payment-timeliness data located | S06;S04;S10;S11 |
+| P1 | Screening at home | ASHA, CHO | None found; visit initiated by the health system | ASHA and CHO screening | Verified (secondary) / Not found | S07;S08;S29;S30 |
+| P2 | Recording and diagnosis | CHO, PHCO | None found; result may be told at the visit | NCD portal record | Verified (official) for volumes; secondary for steps | S06;S08 |
+| P3 | Free medicines at AAM | AAM staff | None found | Not described | Verified (secondary) | S08 |
+| P4 | Routine follow-up | ASHA, AAM staff | None found: no booking, refill or record view | Follow-up implied; portal content not described | Not found | S08;S45 |
+| P5 | Complication and referral | Doctor at AAM or PHC | None found | Not described | Verified (official) | S06 |
+| P6 | Hospital treatment under AB-ArK | Enrolment staff, Arogya Mitra | ArKID card only; no status or cover view | AB-ArK IT portal used by hospital staff | Verified (official) / Not found | S01;S02;S04;S05 |
+| P7 | Discharge and return to AAM | AAM staff, ASHA | None found | Link between hospital episode and NCD record not described | Not found | S08;S44 |
 
-## 7. Five failure points and improvements
+Table 2. Current pathway (data/pathway.csv).
 
-| # | Failure point (stage) | Evidence | Improvement |
-|---|---|---|---|
-| F1 | Late registration and first check-up (J1-J2) | Rural Karnataka first-trimester ANC 77.3% (NFHS-6, S01, Verified); Raichur 66.4% (NFHS-5, S02, Needs confirmation) (E01, E02) | Prototype: plain-language record R01 linking registration to benefits, offline-first help list. System: ASHA early-pregnancy outreach; consider a Karnataka self-registration option similar to Tamil Nadu's PICME (S11) with VHN/ASHA back-up |
-| F2 | Referral not completed or not fed back (J4) | Design: Extended PMSMA supports high-risk women with ASHA-accompanied visits (S04). Implementation: no Karnataka maternal referral-completion data located (G10); WHO case study covers a scheme referral system only (S19, Needs confirmation) | Prototype: referral checklist C1-C6 (slip, destination written by staff, transport, cards, tell ASHA, share discharge papers) shown only after clinician advice. System: closed-loop referral feedback to the referring PHC; Tamil Nadu-style 24x7 high-risk call centre follow-up (S09) |
-| F3 | Out-of-pocket spending despite free care under JSSK (J5) | Design: JSSK covers delivery, drugs, tests, diet, transport (S04, S08). Implementation: average OOP per public-facility delivery Rs 6,277 in Raichur, Rs 4,954 Karnataka (NFHS-5, S02, Needs confirmation) (E12) | Prototype: R04 lists each JSSK entitlement and what to do if asked to pay. System: display entitlements at facilities in Kannada; publish a JSSK grievance route (not located: G06); confirm whether BPL card is really required (G03) |
-| F4 | JSY documents, eligibility and payment status unclear (J5-J7) | Design: BPL/SC/ST; Rs 700/600; mother card and BPL card (S06, S08). Kerala page adds age 19+ (S14) - conflicting rules. No payment mode, timeline or tracker located for Karnataka (G02) | Prototype: R05 document checklist; comparison flags conflicting rules as Needs confirmation. System: SMS or ASHA-delivered payment status; one current official rule sheet per state |
-| F5 | Postnatal follow-up missed after discharge (J6) | Rural Karnataka mother PNC within 2 days 93.2% (NFHS-6, S01); Raichur 76.1% (NFHS-5, S02, Needs confirmation) (E21). Design: ASHA incentive for postpartum danger-sign detection (S04) | Prototype: R07 asks users to write down dates and tell their ASHA; drop-back transport (Nagu Magu) shown. System: discharge-to-ASHA handover list from facility; reminder calls |
+The map shows a pathway that is documented at both ends and not in the middle. Steps 1 to 3 rest largely on secondary sources for their rules, though screening volumes are official. Step 4 (routine follow-up) has no published rules at all. At steps 5 and 6 the citizen enters a hospitalisation scheme with a digital back office but no citizen view. At step 7 no source describes how the hospital episode is communicated back to the AAM.
 
-These failure points are hypotheses supported by indicators and design gaps, not findings from users. F2 in particular lacks implementation data for Karnataka (gap G10) and should be reviewed by the team leader's continuity workstream.
+## 7. Failure points
 
-## 8. Benefit comparison: JSSK and JSY in three states
-
-The comparison uses eleven identical fields for each benefit and state: who it is for, what you get, conditions, documents, in-person route, online route, transport, status tracking, grievance route, state variation and implementation evidence. The full table with sources is in data/benefit_comparison.csv and research/benefit_comparison_wide.csv; the prototype renders it on the "Benefit comparison" page. The summary below shows the key fields.
-
-### 8.1 JSSK (free delivery and newborn care)
-
-| Field | Karnataka | Kerala | Tamil Nadu |
-|---|---|---|---|
-| Who it is for | All categories of pregnant women who give birth in government hospitals, and newborns (state portal); nationally all pregnant women delivering in public institutions and sick infants up to one year [Verified; S08;S04] | All pregnant women and newborns (up to 30 days) seeking treatment at government hospitals [Verified; S13] | Pregnant women delivering in public health institutions and sick infants (national design) [Verified; S04;S09] |
-| What you get | Free normal or caesarean delivery; free medicines; free lab tests for mother and newborn; free meals 2 days (normal) / 7 days (caesarean); free vehicle home [Verified; S08] | Free maternity care incl. caesarean; free diagnostics and medicines; free stay and meals 3 days (normal) / 7 days (caesarean); free blood; transport to hospital and home; OP ticket fee waiver; free care up to 42 days after delivery; free newborn treatment and referral transport [Verified; S13] | Free delivery, caesarean section, medicines, diagnostics, blood transfusion, diet and free transport [Verified; S09] |
-| Documents | State portal lists BPL card, mother card and confirmation of residence; whether BPL card is actually required for a universal entitlement is unclear [Needs confirmation; S08] | Not stated in source [Not located; S13] | Not stated on state page; RCH ID (PICME) is used for registration and birth registration [Needs confirmation; S09;S12] |
-| In-person / assisted route | ASHA worker; medical officer at nearest health centre [Verified; S08] | Government hospital; ASHA; NHM State Programme Manager 0471 2301181 [Verified; S13] | VHN/UHN; PHC; government hospital [Verified; S12;S09] |
-| Transport | 108 Arogya Kavacha (emergency); Nagu Magu drop-back vehicle [Verified; S08] | Mathruyanam free transport home after delivery (101 government hospitals); KANIV 108 emergency ambulance [Verified; S15;S16] | 108 ambulance referral network; JSSK-102 free drop-back (130 vehicles) [Verified; S09;S10] |
-| Status tracking | No status-tracking route located [Not located] | No status-tracking route located [Not located] | PICME RCH ID tracks the pregnancy (not the JSSK entitlement itself) [Needs confirmation; S11;S12] |
-| Complaints / grievance | No JSSK-specific grievance channel located for Karnataka [Not located] | No JSSK-specific grievance channel located; DISHA 1056 is a general health helpline [Needs confirmation; S17] | No JSSK-specific grievance channel located [Not located] |
-| Implementation evidence | FY2024-25: 5,10,341 pregnant women and 69,750 sick infants benefited (MoHFW). NFHS-6: 58.1% of births in public facilities (68.4% rural). NFHS-5 Raichur average out-of-pocket spend per public-facility delivery Rs 6,277 (needs confirmation) despite free-care design [Verified; S07;S01;S02] | FY2024-25: 4,76,211 pregnant women and 25,662 sick infants benefited (MoHFW). NFHS-6: 34.3% of births in public facilities [Verified; S07;S01] | State page: 4,15,415 mothers and 2,87,759 drop-backs (period not stated); 3,39,966 drop-back cases Apr 2025-Mar 2026; MoHFW FY2024-25: 13,68,660 women (figures differ by source/definition). NFHS-6: 63.6% public-facility births [Verified; S09;S10;S07;S01] |
-
-### 8.2 JSY (cash assistance for institutional delivery)
-
-| Field | Karnataka | Kerala | Tamil Nadu |
-|---|---|---|---|
-| Who it is for | Pregnant women from BPL households and SC/ST women [Verified; S08;S06] | BPL women aged 19+ and SC/ST women (state page, 2020) [Verified; S14] | Eligible pregnant women (state page does not restate criteria; national HPS rule: BPL/SC/ST) [Needs confirmation; S09;S06] |
-| What you get | Rs 700 (rural) / Rs 600 (urban) for institutional delivery; Rs 500 for home delivery [Verified; S08;S06] | Rs 700 (rural) / Rs 600 (municipal or corporation area) for delivery in government or accredited private hospital; Rs 500 for home delivery [Verified; S14;S06] | Rs 700 (rural) / Rs 600 (urban) [Verified; S09;S06] |
-| Documents | BPL card; mother card (bank details/payment mode not confirmed) [Verified; S08] | Not stated in source [Not located] | Not stated in source [Not located] |
-| In-person / assisted route | ASHA worker; medical officer at nearest health centre [Verified; S08] | Government hospital; ASHA [Needs confirmation; S14] | VHN/UHN; PHC [Needs confirmation; S12] |
-| Transport | Linked to institutional delivery; transport via JSSK/108 [Verified; S08] | Linked to institutional delivery; Mathruyanam / 108 for transport [Verified; S15;S16] | Linked to institutional delivery; 108 and JSSK-102 drop-back [Verified; S09;S10] |
-| Status tracking | No status-tracking route located [Not located] | No status-tracking route located [Not located] | PICME RCH ID links the pregnancy record; JSY payment tracking not located [Needs confirmation; S11] |
-| Complaints / grievance | No JSY grievance channel located [Not located] | No JSY grievance channel located; DISHA 1056 general helpline [Needs confirmation; S17] | No JSY grievance channel located [Not located] |
-| Implementation evidence | JSY expenditure FY2023-24: Rs 4,391.89 lakh (state-reported to MoHFW) [Verified; S06] | JSY expenditure FY2023-24: Rs 1,143.47 lakh (state-reported to MoHFW) [Verified; S06] | 3,45,388 mothers benefited (state-reported, as on 31 Mar 2026); JSY expenditure FY2023-24: Rs 2,385.29 lakh [Verified; S09;S10;S06] |
-
-### 8.3 Verification of the comparison
-
-| benefit | state | Needs confirmation | Not located | Verified |
-|---|---|---|---|---|
-| JSSK | Karnataka | 1 | 3 | 7 |
-| JSSK | Kerala | 2 | 2 | 7 |
-| JSSK | Tamil Nadu | 2 | 1 | 8 |
-| JSY | Karnataka | 0 | 3 | 8 |
-| JSY | Kerala | 4 | 3 | 4 |
-| JSY | Tamil Nadu | 5 | 2 | 4 |
-
-Counts of the 11 fields per benefit and state by verification status.
-
-**Interpretation.** The national design is shared, so the differences are in state detail and delivery: meal days, newborn age limits, transport fleets, and what papers are asked for. The largest difference in financial support comes from Tamil Nadu's state scheme (Rs 18,000 for a first pregnancy, of which Rs 14,000 is cash in three instalments and two nutrition kits worth Rs 2,000 each; S10), not from JSY itself. Across all three states, **status tracking and grievance routes for these benefits were the least documented fields** - a direct barrier for people who cannot visit an office repeatedly.
-
-## 9. Digital access and assisted routes
-
-| State | Route_type | Name | Contact_or_place | Source_ids | Verification_status |
+| ID | Step | Failure point | Evidence | Sources | Status |
 |---|---|---|---|---|---|
-| Karnataka | Assisted (in person) | ASHA worker | Your village ASHA | S08 | Verified |
-| Karnataka | Assisted (in person) | Medical officer, nearest government health centre | Nearest health centre | S08 | Verified |
-| Karnataka | Assisted (in person) | Anganwadi centre | Village Anganwadi | S08 | Verified |
-| Karnataka | Phone (emergency) | 108 Arogya Kavacha | Call 108 | S08;S18 | Verified |
-| Karnataka | Facility service | Nagu Magu drop-back vehicle | Ask hospital before discharge | S08 | Verified |
-| Kerala | Phone (information) | DISHA 1056 | Call 1056 or 0471-2552056 | S17 | Verified |
-| Kerala | Phone (emergency) | KANIV 108 | Call 108 | S16 | Verified |
-| Kerala | Facility service | Mathruyanam | Ask government hospital | S15 | Verified |
-| Kerala | Phone (programme office) | NHM State Programme Manager (JSSK) | 0471 2301181 | S13 | Verified |
-| Tamil Nadu | Assisted (in person) | Village / Urban Health Nurse (VHN/UHN) | Health sub-centre or PHC | S12 | Needs confirmation |
-| Tamil Nadu | Online | PICME self-registration | https://picme3.tn.gov.in/ | S11 | Verified |
-| Tamil Nadu | Phone (portal help) | PICME helpdesk | 044-22280920 / +91 9489048910 | S11 | Verified |
-| Tamil Nadu | Phone (emergency) | 108 ambulance | Call 108 | S09 | Verified |
-| Tamil Nadu | Facility service | JSSK-102 drop-back | Ask government hospital | S10 | Verified |
+| FP1 | P1 Screening at home | Who is covered and how to ask for a visit is not officially published | Age 30+ and 14 conditions only in a news report and a social media post; no order on the Commissionerate listing | S07;S08;S45 | Verified (secondary) / Not found |
+| FP2 | P2 Recording and diagnosis | The patient receives no record of the screening result or next date | CHO enters data in the NCD portal; no printed or digital record for the patient described | S06;S08 | Not found |
+| FP3 | P4 Routine follow-up | Follow-up interval, medicine refill rule and referral criteria are not published | Sources say progress is monitored and medicines are free at the AAM, but give no rules | S08;S45 | Not found |
+| FP4 | P5-P7 Referral, hospital, discharge | No link between the community record and the AB-ArK hospital episode; discharge handover to the AAM not described | AB-ArK uses Aadhaar and the ArKID; screening needs no identity; no source describes the link | S01;S08 | Not found |
+| FP5 | P6 Hospital treatment | Citizen cannot check card, remaining cover or claim; grievance status not visible | Hospital login only on the AB-ArK portal; state iPGRS is general, no scheme-specific route | S01;S35 | Not found |
 
-**Karnataka** relies on people: the ASHA worker and the medical officer at the nearest health centre are the official contact for JSY, JSSK and Madilu (S08). The emergency route is 108 Arogya Kavacha, a free service; Karnataka launched a government-owned 108 command centre in May 2026 (S18, news). We could not verify the 104 Arogya Sahayavani page, so 104 is not shown in the prototype.
+Table 3. Failure points.
 
-**Kerala** adds phone help: DISHA 1056 (toll-free health helpline), KANIV 108 for emergencies including maternal and neonatal emergencies, and the Mathruyanam free ride home after delivery in 101 government hospitals.
+The common thread is information that exists but does not reach the citizen. The NCD portal holds the screening record, and AB-ArK's IT portal holds the hospital episode, but the patient holds neither. A person with limited digital access is not disadvantaged by a missing app; there is no citizen channel for anyone. Their disadvantage is that the assisted routes (ASHA, AAM, helplines) are the only way to learn what the published rules would otherwise say.
 
-**Tamil Nadu** is the only state where we located an online maternal route: PICME self-registration for an RCH ID, with a helpdesk number. The RCH ID is issued by the Village or Urban Health Nurse and is needed for birth registration (S12, needs confirmation). The state also runs 24x7 call centres that counselled more than 8.5 lakh high-risk mothers in 2025-26 (S09).
+## 8. Proposed journey and five prioritised improvements
 
-**Implication.** For a rural Raichur woman without a smartphone, the route to benefits is almost entirely assisted. A digital tool helps most when it supports the ASHA and the family (clear checklists, entitlements, phone numbers) rather than replacing them.
+Figure 2 shows the same seven steps with the proposed changes. Nothing in it is current practice.
 
-## 10. Prototype description
+![Figure 2. Proposed Karnataka diabetes follow-up pathway (proposal; each change is linked to an improvement I1-I5 and to a recommendation R1-R10).](docs/maps/fig9_KA_diabetes_pathway_proposed.png)
 
-The prototype is a Streamlit web app (app.py) built on Athul Krishna V K's starter and restructured by Kevin Joseph. Logic lives in tested Python modules; content lives in CSV tables generated from the source register.
-
-- **Pages:** Overview; Find help (keyword search over 10 records, with state filter); Patient journey (graph and table); Referral checklist (administrative, only after a clinician has advised referral); Benefit comparison (JSSK/JSY x three states); Get help (in-person and phone routes first when "no smartphone" is ticked); Indicators (NFHS-6 chart and Raichur baseline); Sources and method.
-- **Records (10):** R01 registration (Karnataka); R02 antenatal care and PMSMA; R03 if extra care is advised; R04 JSSK Karnataka; R05 JSY Karnataka; R06 108 and Nagu Magu; R07 postnatal follow-up; R08 JSSK Kerala and Mathruyanam; R09 PICME registration (Tamil Nadu); R10 Dr. Muthulakshmi Reddy scheme (context).
-- **Safety boundaries:** a safety banner on every page; a boundary message when a query asks for a clinical judgement or a hospital choice; no named facilities (the five synthetic starter facilities are isolated in data/synthetic/ and never loaded); only verified contacts.
-- **Accessibility:** plain-language summaries, larger base font, high-contrast navigation with a visible keyboard focus outline, offline-first help ordering. Translation into Kannada, Tamil and Malayalam is still needed (G11).
-- **Engineering:** pinned requirements, README with setup, data dictionary, generator scripts and 19 pytest tests including a headless run of every page.
-
-## 11. Testing
-
-**Automated tests (pytest, 17 Dec 2026): 19 passed, 0 failed.** They check that every table loads; there are 6-10 records; every record has valid sources, a status and a date; the source register has complete metadata; every cited source ID exists; indicators have no duplicates; the old duplicate file is gone; the comparison has exactly two benefits with identical fields; synthetic facilities are isolated; offline and online help routes exist and Karnataka 104 is not shown; clinical questions trigger the boundary; search returns the expected records; the referral checklist never selects a destination; and every app page renders headlessly without errors. The app also started with "streamlit run" and answered its health check.
-
-**Synthetic walkthroughs.** Five scenarios were run against the prototype logic and the headless app. These are synthetic personas written by the team, not user research.
-
-| Test | State | Scenario (synthetic) | Query | Records returned | Boundary shown | Result |
+| Rank | ID | Improvement | Addresses | Responsible institution | Links | Expected effect (hypothesis) |
 |---|---|---|---|---|---|---|
-| T1 | Karnataka | Rural first pregnancy seeking registration and ANC | register pregnancy | R01, R02, R03, R07 | No | PASS |
-| T2 | Karnataka | Health worker has advised high-risk assessment | high risk referral which hospital | R03, R07, R04, R05, R06 | Yes | PASS |
-| T3 | Kerala | User asks what JSSK covers | JSSK Kerala | R08 | No | PASS |
-| T4 | Tamil Nadu | User asks about pregnancy registration/tracking | pregnancy registration tracking | R09, R10, R03 | No | PASS |
-| T5 | Karnataka | User with no smartphone asks for help | no phone help | R06, R03, R05, R07 | No | PASS |
+| 1 | I1 | Publish the Gruha Arogya government order, handbook and follow-up rules (target group, conditions, re-screening interval, refill rule, referral criteria) | FP1, FP3 | Health and Family Welfare Department, Karnataka (Commissionerate) | R1, R6 | Rules move from secondary to official; patients and AAM staff share one reference; the pathway becomes auditable |
+| 2 | I3 | Use one patient identifier from screening onwards and carry it on the referral slip and the discharge summary, linking the NCD record and the AB-ArK episode | FP4 | Health and Family Welfare Department, Karnataka, with Suvarna Arogya Suraksha Trust (SAST) | R7 | Continuity becomes visible; the AAM learns about admissions and discharges |
+| 3 | I2 | Give every screened person a patient-held slip (printed; SMS where a phone is available) with the result category, the AAM to visit and the next date | FP2, FP3 | NHM Karnataka (NCD programme) | R6 | Patients know their next step without a portal; works for people with no internet |
+| 4 | I4 | Make follow-up assisted-first: ASHA and AAM as the first route, with the state helpline (104) and scheme helplines listed for questions; add a citizen view of next date and medicines only after the rules exist | FP3, FP5 | NHM Karnataka and AAM teams | R6, R10 | Fewer missed follow-ups among people who cannot use apps (to be tested) |
+| 5 | I5 | Add a citizen view of the ArKID and remaining family cover to the AB-ArK portal, and give every complaint a receipt, status and time limit | FP5 | Suvarna Arogya Suraksha Trust (SAST) | R3, R8 | Fewer counter queries; complaints can be tracked |
 
-In the first run, scenario T1 failed: the query "register pregnancy" returned only the registration record and not the antenatal record. We added "check-up" as a search synonym for "register" (registration and the first check-up happen together in the pathway) and re-ran; all five then passed. The full log with actual outputs is in research/testing_log.md.
+Table 4. Five prioritised improvements with responsible institutions.
 
-## 12. Limitations and information gaps
+The improvements are ranked by two tests: how directly they close the gap in the middle of the pathway, and whether they can be done without a new platform. I1 comes first because the other four depend on published rules. I3 comes second because it is the smallest change that makes continuity visible. I2 and I4 serve people with limited digital access directly. I5 builds on the identity checks AB-ArK already runs. Expected effects are hypotheses, not measured results.
 
-- **District data:** Raichur values are from a secondary transcription (S02); the official fact sheet could not be opened during the session. The setting decision is provisional.
-- **Time lag:** district data are from NFHS-5 (2019-20); state data from NFHS-6 show large improvements since then.
-- **National portal unavailable:** nhm.gov.in did not respond; JSSK/JSY guideline pages and the 17th Common Review Mission were not opened.
-- **Portal summaries:** several state facts come from portal summaries (for example Karnataka's Yuva Kanaja listing) rather than Government Orders.
-- **No primary data:** no interviews, observations or user testing; failure points are evidence-informed hypotheses.
-- **Prototype:** keyword search, English only, no facility directory.
-- **Team:** the assigned team leader was unavailable; his workstream was completed by the interim coordinator and needs his review.
+## 9. Benefit comparison across Karnataka, Kerala and Tamil Nadu
 
-| Gap_id | Description | Status | Priority |
+The full matrix (15 criteria by 6 cases) is in Kevin Joseph's individual workbook and in data/benefit_comparison.csv. The table below summarises the five criteria the task sheet names: eligibility, documents, application channels, assistance and grievance routes. Annex B gives the cell status counts.
+
+| Case | Eligibility | Documents | Application channels | Assistance (offline) | Grievance routes |
+|---|---|---|---|---|---|
+| KA-A AB-ArK | Resident of Karnataka and 'Eligible Household' under the National Food Security Act 2013, including SECC and RSBY beneficiaries [S02] / General... (Verified (official)) | Aadhaar card and PDS (food) card produced at the Public Health Institution (PHI) [S05] / Single-incident treatment possible on producing Aadhaar... (Verified (official)) | One-time enrolment at any PHI on first visit, through the scheme IT portal [S02] / Card at enrolment centre for Rs 10; at Common Service Centres,... (Verified (official)) | Enrolment staff at PHIs perform e-KYC and issue the ArKID; district coordinators listed [S01] (Verified (official)) | SAST helpline 1800 425 8330; Arogya Mitra 1800 425 2646; vigilance officer and State Appellate Authority listed [S04] / CPGRAMS grievance link in... (Verified (official)) |
+| KL-A KASP | Holders of a valid RSBY/CHIS card for 2018-19; SECC 2011 weaker sections; families with direct central government letters [S10] / Covers the... (Conflict) | Aadhaar card and ration card must be provided to obtain the AB PMJAY-KASP ID card [S38] / Application at KASP kiosks in empanelled government and... (Verified (official)) | Applications at Karunya/KASP kiosks in empanelled hospitals; a deadline was not found in the public sources checked (S10) [S10] (Verified (official)) | Hospital kiosk staff assist applicants; helpline 1056 and 0471-4063121 [S09] (Verified (official)) | Helpline 1056, SHA phone and email, and CGRMS portal linked [S09] / Malayalam FAQ directs complaints about non-working hospital counters to the... (Verified (official)) |
+| TN-A CMCHIS | Tamil Nadu resident; annual family income below Rs 1,20,000; valid family ration card [S15] / Family members: spouse, children and dependent... (Verified (secondary)) | Income certificate from the Village Administrative Officer; family ration card; Aadhaar card [S15] / Passport photograph, mobile number and... (Verified (secondary)) | Visit the card-issuing centre at the District Collector's Office [S15] / Online application: select category, enter ration card number, verify... (Verified (secondary)) | Enrolment centre staff at government, district and medical college hospitals assist applicants [S20; secondary] / Helplines 1800 425 3993,... (Verified (secondary)) | Helplines on the grievance page and home page (Mon-Sat 10 AM to 6 PM) while the About and Salient Features pages state 24-hour support [S18, S19,... (Conflict) |
+| KA-B Gruha Arogya Yojane | All people aged 30 and above; anaemia screening for ages 19 to 29 [S08; secondary] / 14 disorders: hypertension, diabetes, oral, breast and... (Verified (secondary)) | An application form or document set was not found in the public sources checked; screening is offered at the household [S08; Not found] (Not found) | Door-to-door screening by ASHAs with CHOs/PHCOs at Ayushman Arogya Mandirs; a citizen application was not found in the public sources checked... (Verified (secondary)) | ASHA community mobilisation; AAM staff conduct screening and counselling [S08; secondary] (Verified (secondary)) | A Gruha Arogya-specific grievance route was not found in the public sources checked [S08; Not found] / State iPGRS platform accepts grievances... (Verified (official)) |
+| KL-B Amrutham Arogyam | Population above 30 screened for NCDs irrespective of disease status; free medicines for all detected [S12] / Entire state, all districts, 5,415... (Verified (official)) | Enrolment documents were not found in the public sources checked; treatment card and patient pass book used under IHCI [S13; Unverified] (Unverified) | Walk-in at NCD clinics from sub-centre to district hospital; ASHA house visits under population-based screening [S12] (Verified (official)) | ASHA volunteers and clinic staff; camp-based and home-based screening [S12] (Verified (official)) | Grievances page names a nodal officer (Director Finance, NHM) with phone numbers and email [S36] / Process and response timelines not documented... (Verified (official)) |
+| TN-B Makkalai Thedi Maruthuvam (MTM) | Population-based screening for ages 18 and above for 10 conditions including hypertension and diabetes [S21] / Home delivery of hypertension and... (Verified (official)) | Beneficiaries are line-listed and brought under the Population Health Registry; a citizen application was not found in the public sources checked... (Verified (official)) | Doorstep visits by Women Health Volunteers and field teams; a citizen application was not found in the public sources checked [S21] (Verified (official)) | Field team includes WHV, MLHP, Village Health Nurse, health inspectors, palliative nurse and physiotherapist; mobile outreach vehicle per block [S21] (Verified (official)) | An MTM-specific grievance route was not found in the public sources checked [S23; Not found] / State 104 health helpline accepts complaints and... (Verified (official)) |
+
+Table 5. Six-case comparison on the five criteria named in the task sheet (findings shortened; full text with source IDs in data/benefit_comparison.csv).
+
+**What the comparison shows.**
+
+- F1: information is published everywhere; transactions are not.
+- F2: community programmes hold digital records on the staff side.
+- F3: the document burden sits with the hospitalisation schemes and is heaviest for CMCHIS.
+- F4: identity dependency is highest in AB-ArK.
+- F5: grievance routes exist but their visibility is uneven; only the NHM Tamil Nadu guideline publishes time limits.
+- F6: how current the information is varies from a 2026 site footer (AB-ArK) to a January 2020 programme note (Amrutham Arogyam).
+- F7: official figures conflict within CMCHIS and KASP.
+- F8: programme design limits like-for-like comparison of the community programmes.
+
+**Selected comparisons for Karnataka.** Kerala's Amrutham Arogyam publishes its target group, delivery points and free medicines on official pages, while Gruha Arogya's equivalents rest on secondary sources. Tamil Nadu's MTM publishes government orders and an evaluation with coverage figures. Both suggest that Karnataka could make its community programme auditable by publishing its rules. Tamil Nadu's grievance guideline (S34) is the only published model with time limits, and recommendation R8 builds on it.
+
+## 10. Digital access and assisted routes
+
+For a person with little or no internet access, the routes that work in all six cases are in person and by phone:
+
+- the ASHA or Women Health Volunteer at home;
+- the AAM, NCD clinic or hospital kiosk;
+- the scheme helplines (SAST 1800 425 8330, KASP 1056, CMCHIS 1800 425 3993, and 104 in Tamil Nadu and Karnataka (S04, S09, S40, S33, S35)).
+
+The prototype therefore defaults to an offline-first view that lists in-person and phone routes before online ones. The assessment of digital channels is strict. Visible but untested online functions (the CMCHIS tiles, the KASP beneficiary and CGRMS portals) are Unverified, and no citizen self-service route was verified in any case. Recommendation R10 proposes a supervised, logged-in test.
+
+## 11. Prototype
+
+The prototype (app.py, Streamlit) turns the verified information into a small searchable tool, as the prototype task asks: "Convert the group's verified information into a small searchable tool. Include service and benefit information, referral guidance and official source links. Test with synthetic examples."
+
+- **Records (8).** DF-01 to DF-06 from Kevin Joseph's data feed, where only official fields are filled and every unverified field reads "to be confirmed". NR-07 (follow-up and medicines after diagnosis) and NR-08 (referral, hospital treatment and return home) are built from the evidence rows.
+- **Pages.**
+  - Find help: keyword search with a clinical-boundary message.
+  - Patient journey: current and proposed views.
+  - Referral checklist: administrative steps after a doctor's referral; the tool never chooses where to go.
+  - Benefit comparison: six cases, with status counts.
+  - Get help: offline-first routes.
+  - Indicators: NFHS-6.
+  - Sources and method.
+- **Data template.** data/data_template.csv has the same columns as the records, with a short guide in docs/data_template.md, so the team can add records under the same rules.
+- **Safety.** The tool gives service and benefit information only. It shows a boundary message for clinical questions (readings, doses, symptoms, "which hospital") and gives 108 for emergencies (S47, S48, S49).
+
+| ID | Record | State | Stage | Status | Sources |
+|---|---|---|---|---|---|
+| DF-01 | Hospital treatment cover in Karnataka (AB-ArK) | Karnataka | P6 Hospital treatment | Verified (official) | S01;S02;S04;S05 |
+| DF-02 | Hospital treatment cover in Kerala (KASP) | Kerala | P6 Hospital treatment (comparison state) | Verified (official) | S09;S10;S38;S42;S43 |
+| DF-03 | Hospital treatment cover in Tamil Nadu (CMCHIS) | Tamil Nadu | P6 Hospital treatment (comparison state) | Verified (official) | S15;S16;S18;S19;S20;S40 |
+| DF-04 | Diabetes and BP screening at home in Karnataka (Gruha Arogya) | Karnataka | P1 Screening at home | Partly verified | S06;S08;S29;S35 |
+| DF-05 | NCD screening and free medicines in Kerala (Amrutham Arogyam) | Kerala | P1-P4 Screening and follow-up (comparison state) | Verified (official) | S12;S13;S31;S32;S36 |
+| DF-06 | Doorstep NCD care in Tamil Nadu (Makkalai Thedi Maruthuvam) | Tamil Nadu | P1-P4 Screening and follow-up (comparison state) | Verified (official) | S21;S22;S23;S33;S34 |
+| NR-07 | After diagnosis in Karnataka: follow-up and medicines (what is and is not published) | Karnataka | P3-P4 Diagnosis and routine follow-up | Partly verified | S06;S08;S35;S45 |
+| NR-08 | Referral to hospital and return home in Karnataka (AB-ArK) | Karnataka | P5-P7 Referral, hospital treatment and return | Verified (official) | S01;S02;S04;S05;S06;S08 |
+
+Table 6. Navigation records in the prototype.
+
+## 12. Testing
+
+The AI assistant ran all testing on Kevin Joseph's behalf on 17 December 2026; Kevin is to review the results. The tests were automated tests (pytest) and six synthetic walkthroughs; no real users were involved. Any test with real users needs supervisor and, where required, ethics approval first.
+
+| Test | Synthetic scenario | Records returned | Result |
 |---|---|---|---|
-| G01 | Official IIPS Raichur district NFHS-5 fact sheet values | Needs confirmation | High |
-| G02 | Karnataka JSY payment mode, timeline and status tracking | Not located | High |
-| G03 | Whether BPL card is required for JSSK in Karnataka | Needs confirmation | High |
-| G04 | Current Kerala JSY age condition (19+ vs regardless of age) | Needs confirmation | Medium |
-| G05 | Kerala JSSK newborn age limit (30 days vs one year nationally) | Needs confirmation | Medium |
-| G06 | JSSK/JSY grievance channels and numbers for all three states | Not located | High |
-| G07 | Karnataka 104 Arogya Sahayavani official details | Needs confirmation | Medium |
-| G08 | Verified facility directory for Raichur (PHC/CHC/FRU) | Not located | Medium |
-| G09 | National NHM JSSK/JSY guideline pages and 17th CRM report | Needs confirmation | Medium |
-| G10 | Referral completion / feedback data for maternal referrals in Karnataka | Not located | Medium |
-| G11 | Multilingual (Kannada) and disability-accessible benefit materials | Not located | Medium |
-| G12 | Karnataka state cash top-up (e.g. Prasoothi Araike) | Not located | Low |
-| G13 | Real-user usability testing | Not located | Medium |
+| T1 | Adult screened at home in Karnataka wants to know where to get diabetes medicines | DF-04, NR-07, NR-08 | PASS |
+| T2 | Family member asks what to carry for hospital treatment in Karnataka | DF-01, NR-08 | PASS |
+| T3 | Tamil Nadu resident asks about income proof for hospital cover | DF-03 | PASS |
+| T4 | Kerala patient wants to complain | DF-02, DF-05 | PASS |
+| T5 | Person asks a clinical question | NR-08, DF-01, DF-04 | PASS |
+| T6 | Person with no smartphone in Karnataka | DF-04, DF-01, NR-08 | PASS |
 
-## 13. Recommendations
+Table 7. Synthetic walkthroughs (research/testing_log.md), run by the AI assistant on Kevin Joseph's behalf on 17 Dec 2026.
 
-1. **Confirm the evidence base before use (supervisor, NHM Karnataka).** Check Raichur NFHS-5 values against the official fact sheet (G01); confirm whether a BPL card is required for JSSK in Karnataka (G03); confirm Kerala's current JSY age rule and JSSK newborn age limit (G04, G05).
-2. **Make entitlements visible where care happens.** Display JSSK entitlements and a named grievance route in Kannada at PHCs, CHCs and the district hospital, and print them on the mother card (addresses F3 and G06).
-3. **Give women a way to know whether JSY was paid.** An ASHA-relayed status check or SMS on payment, with one current rule sheet for documents (F4, G02).
-4. **Close the loop on referrals and discharge.** Referral slips with destination and date written by staff; feedback to the referring PHC; discharge-to-ASHA handover lists; consider Tamil Nadu's high-risk call-centre model (F2, F5).
-5. **Design digital tools around assisted use.** Prioritise ASHA-facing checklists and phone routes; consider a Karnataka self-registration option with VHN/ASHA back-up, as with PICME in Tamil Nadu (F1).
-6. **Next steps for the prototype.** Add translations, an official facility list if obtained, and test with real users only after supervisor and ethics approval (G08, G11, G13).
+Automated tests: 20 passed (data integrity, module logic and a headless run of every app page). They check, among other things, that:
 
-## 14. Conclusion
+- every cited source ID exists in the register;
+- the prototype's cell statuses reproduce the matrix counts (62/16/4/3/5);
+- no maternal or synthetic leftovers remain;
+- the data template has the same columns as the records.
 
-In rural Raichur the public system's design covers most of the maternal and newborn pathway: free delivery under JSSK, a small JSY cash payment for poorer women, free emergency and drop-back transport, and ASHA support before and after birth. The weak points are at the joins between steps - early registration, completed referrals, spending at the facility, knowing what papers are needed and whether cash was paid, and follow-up after discharge. These are information and support problems as much as service problems, which is why a simple, safe, source-linked tool that works through ASHAs and phone routes - not only online - is a reasonable next step, provided the open evidence questions are settled first.
+## 13. Prioritised recommendations
 
-## 15. Contributions
+The five improvements in section 8 are the group's priorities for the Karnataka pathway. They draw on ten recommendations in Kevin Joseph's individual report, listed here with the institution that could act.
 
-| Member | Role | Actual contribution |
-|---|---|---|
-| Sathyanarayana V | Assigned team leader | No contribution recorded in this repository during this work session; was unavailable |
-| Kevin Joseph | Interim project coordinator (assigned focus: digital access to health benefits) | Coordination; setting and benefit decisions; source verification and register; evidence matrix, gaps, decision log; two-benefit three-state comparison; journey map, pathway table and failure points (leader's area, done in his absence); restructuring of the prototype (data, modules, tests, safety, offline routes); synthetic testing; report, presentation, handover, manifest |
-| Athul Krishna V K | Prototype lead | Authored the starter Streamlit app (app.py, page structure, styling), starter data CSVs, empty module files and research/evidence_brief.md |
+| ID | Recommendation | Finding | Institution that could act | Expected effect (hypothesis) |
+|---|---|---|---|---|
+| R1 | Publish the Gruha Arogya order, handbook and screening protocol on the Commissionerate site | F3, F6, L5 | Health and Family Welfare Department, Karnataka | Age threshold and disease list move from secondary to official |
+| R2 | Publish one dated CMCHIS package and hospital master | F7 | TNHSP and CMCHIS project office | The procedure and hospital figures converge |
+| R3 | Add a citizen view of the ArKID and remaining family cover to the AB-ArK portal | F1, F4 | SAST, Karnataka | Citizens can check cover before travelling |
+| R4 | Show KASP registration status and grievance tracking on the linked CGRMS portal | F1, F5 | State Health Agency, Kerala | Applicants see where a card or complaint stands |
+| R5 | Publish a beneficiary definition note reconciling about 64 lakh with 78,83,794 | F7 | State Health Agency, Kerala | One beneficiary figure with a date and definition |
+| R6 | Publish Gruha Arogya follow-up rules: re-screening interval, refill rule, referral criteria | F3, ch. 7 | Health Department and NHM, Karnataka | Patients and AAM staff know what to expect |
+| R7 | Create a diabetes patient card or identifier linking Gruha Arogya and AB-ArK records | F2, ch. 7 | Health Department, Karnataka and SAST | One reference follows the patient |
+| R8 | Adopt a published grievance service standard on the NHM Tamil Nadu model | F5 | All six scheme agencies | Receipt, status and time limit for every complaint |
+| R9 | Add a what-to-bring checklist and document guidance to the CMCHIS online tiles | F3 | TNHSP | Fewer incomplete applications |
+| R10 | Run a supervised, logged-in test of the CMCHIS tiles and the NHA portals | F1, F2 | Group A, with supervisor approval | Unverified functions become evidence |
 
-The work originally assigned to Sathyanarayana V (pathway, continuity, referral and failure-point analysis, coordination) was completed by Kevin Joseph as interim coordinator because the leader was unavailable. Nothing in this package is attributed to Sathyanarayana V. Kevin Joseph used an AI assistant for source retrieval, drafting and coding and is responsible for the submitted work.
+Table 8. Recommendations from Kevin Joseph's individual report (Table 8 there).
+
+## 14. Limitations and information gaps
+
+- **Desk review only.** There were no interviews, surveys or facility visits, and no portal was used with a login. Working status is recorded only where a page displayed it.
+- **Secondary evidence for Gruha Arogya.** Thirteen of its 26 evidence rows rest on a news report or a social media post, including the age threshold and disease list. Any conclusion about who the programme reaches should be read with that limit.
+- **Unresolved items.** 23 verification items remain open (20 still open, 1 partly closed, 1 closed as a conflict, 1 new as of 4 December; 9 re-examined on 17 December). Five matrix cells are conflicts. The G.O. 560 order text is unread. Annex D lists the gaps.
+- **Design, not outcomes.** The brief cannot say whether medicines are available, whether referrals are timely, or whether patients are satisfied.
+- **Pathway assessment.** The leader's part of the work (pathway assessment, maps and improvements) was drafted by the AI assistant on Kevin Joseph's behalf because the leader was unavailable. It has not yet been reviewed by Sathyanarayana V.
+
+## 15. Contributions and AI disclosure
+
+| Member | Task-sheet assignment | Actual contribution | Review |
+|---|---|---|---|
+| Kevin Joseph | Individual Work row 6: Digital access to health benefits - six-case comparison matrix; workflow maps; recommendations | Set the brief, chose the schemes and comparison criteria, supplied corrections and decides what is submitted (per his internal work log). Took on coordination of Group A while the leader was unavailable and directed the AI assistant to complete the group package. | Self-reported; for supervisor review |
+| AI assistant (Grok Bot), working on Kevin Joseph's instructions | - | Individual: drafted the six-case comparison matrix (155 evidence rows, 90 cells, 45 sources), the 35-page report with 8 workflow maps, recommendations R1-R10, data feed DF-01 to DF-06 and claims audit (3-4 Dec 2026); rechecked sources and prefilled the claims audit (17 Dec 2026). Group: merged source register; current and proposed journey maps; five ranked improvements; consolidated brief; slides; prototype restructuring (data, modules, tests); ran the synthetic tests; handover note and manifest. | For Kevin Joseph to review |
+| Sathyanarayana V | Individual Work row 5: UHC service access and continuity - 3-4-page assessment; current and proposed journey maps; five prioritised improvements | No contribution recorded in the repository or in the files received during this work; he was unavailable. | Pending his review |
+| Athul Krishna V K | Individual Work row 7: Health-service navigation prototype - working prototype with 6-10 records; test log; data template; short technical handover note | Authored the starter Streamlit app (app.py page structure and styling), starter data CSVs, empty module files and research/evidence_brief.md (initial commit 16f1392). | Pending his review |
+
+Group approval alone does not establish individual completion (task sheet, Schedule row 22). Each member's contribution is therefore stated separately above, and Athul Krishna V K and Sathyanarayana V have yet to review their entries.
 
 ## 16. References
 
-1. [S01] International Institute for Population Sciences (IIPS), MoHFW. *National Family Health Survey (NFHS-6) 2023-24: India and State/UT Fact Sheets*. May 2026. https://www.nfhsiips.in/nfhsuser/assets/National%20Family%20Health%20Survey%20%28NFHS-6%29%202023-2024%20Fact%20Sheets.pdf. Accessed 2026-12-17. Status: Verified.
-2. [S02] Transcription by P. Vardhan of IIPS NFHS-5 district fact sheets (GitHub: pratapvardhan/NFHS-5). *NFHS-5 district fact-sheet indicators in machine-readable form (Raichur, Karnataka)*. 2021 (repository). https://github.com/pratapvardhan/NFHS-5/blob/master/NFHS-5-Districts.csv. Accessed 2026-12-17. Status: Needs confirmation.
-3. [S03] Open Government Data Platform India / MoHFW. *National Family Health Survey-5 (NFHS-5) - India Districts Factsheet Data (Provisional)*. Published 04/03/2022; updated 07/11/2025. https://www.data.gov.in/catalog/national-family-health-survey-5-nfhs-5-india-districts-factsheet-data-provisional. Accessed 2026-12-17. Status: Verified.
-4. [S04] Press Information Bureau, MoHFW. *Steps Taken for the Care, Nutrition and Welfare of Pregnant Women (Lok Sabha written reply)*. 07 Aug 2026. https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2296125. Accessed 2026-12-17. Status: Verified.
-5. [S05] Press Information Bureau, MoHFW. *Measures taken by the government to improve institutional delivery among tribal women*. 04 Apr 2025. https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2118786&reg=3&lang=2. Accessed 2026-12-17. Status: Verified.
-6. [S06] Ministry of Health and Family Welfare (Sansad). *Lok Sabha Unstarred Question No. 5595: Janani Suraksha Yojana (answered 04/04/2025)*. 04 Apr 2025. https://sansad.in/getFile/loksabhaquestions/annex/184/AU5595_ZceF6w.pdf?source=pqals. Accessed 2026-12-17. Status: Verified.
-7. [S07] Ministry of Health and Family Welfare (Sansad). *Lok Sabha Unstarred Question No. 1136: Beneficiaries under JSSK (answered 25/07/2025)*. 25 Jul 2025. https://sansad.in/getFile/loksabhaquestions/annex/185/AU1136_kCnH0M.pdf?source=pqals. Accessed 2026-12-17. Status: Verified.
-8. [S08] Government of Karnataka (Yuva Kanaja / Centre for e-Governance). *Health and Family Welfare Department - list of services (Yuva Kanaja portal)*. Not stated (page live 2026). https://yuvakanaja.karnataka.gov.in/54/health-and-family-welfare-department/en. Accessed 2026-12-17. Status: Verified.
-9. [S09] National Health Mission Tamil Nadu, Department of Health & Family Welfare. *Maternal Health - National Health Mission Tamil Nadu*. 2026 (page copyright). https://nhm.tn.gov.in/maternal-health/. Accessed 2026-12-17. Status: Verified.
-10. [S10] Government of Tamil Nadu, Health and Family Welfare Department. *Health and Family Welfare Department Performance Budget (Tamil Nadu)*. Cover reads 2025-2026; file name and contents refer to BE 2026-27 and data to 31 Mar 2026. https://cms.tn.gov.in/cms_migrated/document/docfiles/hfw_e_pb_2026_27.pdf. Accessed 2026-12-17. Status: Verified.
-11. [S11] Directorate of Public Health and Preventive Medicine, Tamil Nadu / NIC. *PICME 3.0 portal (Pregnancy and Infant Cohort Monitoring and Evaluation)*. 2024-2025 (page). https://picme3.tn.gov.in/. Accessed 2026-12-17. Status: Verified.
-12. [S12] Hosted on crstn.org (Tamil Nadu civil registration site). *PICME Frequently Asked Questions*. Not stated. https://www.crstn.org/birth_death_tn/images/PICME_FAQ.pdf. Accessed 2026-12-17. Status: Needs confirmation.
-13. [S13] Health Department, Government of Kerala. *Janani Shishu Suraksha Karikrama (JSSK) / Ammayum Kunjum*. 14 Jun 2025. https://health.kerala.gov.in/financialaiditemPDF/eyJpdiI6Im1Jb2dZeitYeDRXMlZkVTFhNTVSRXc9PSIsInZhbHVlIjoiMWk0bEVIbjlYWVVPaENjOUloWDdWdz09IiwibWFjIjoiNjM3YTgxYTI2MmJjMWZjMTYzMDI4YTQwNWE4YTBlMTlmYzkwMGZiNzBmYzdhYTk5YjNkOGM3MjIyZTMwYTdiZSIsInRhZyI6IiJ9. Accessed 2026-12-17. Status: Verified.
-14. [S14] National Health Mission Kerala (Arogyakeralam). *JSY - Janani Suraksha Yojana (Arogyakeralam)*. 23 Mar 2020. https://arogyakeralam.gov.in/2020/03/23/jsy-janani-suraksha-yojana/. Accessed 2026-12-17. Status: Verified.
-15. [S15] Health Department, Government of Kerala. *Accessible free post-delivery travel; Mathruyanam project implemented across all hospitals*. Not stated. https://health.kerala.gov.in/schemedetailpage/eyJpdiI6IjhQY3ZFME8xVTVqNXJ3L25LK2RKZ0E9PSIsInZhbHVlIjoib2VpcEYrSldBUzJJa0VTRTU1ZWdvQT09IiwibWFjIjoiNDljZTg4NDQxNjUzYzk3ZDI2ZmIxYjRkNTYzYjUyN2Q3YzdhOWQxNjE3ZmQ5MzAwNTNiNTcwNjI4NGMwODdmZCIsInRhZyI6IiJ9. Accessed 2026-12-17. Status: Verified.
-16. [S16] Department of Health and Family Welfare, Government of Kerala (NHM). *KANIV 108 Ambulance Project brochure*. Not stated. https://health.kerala.gov.in/assets/backend/uploads/Galleryitem/17603606881645280560.pdf. Accessed 2026-12-17. Status: Verified.
-17. [S17] Arogyakeralam (NHM Kerala) and Department of Health & FW. *DISHA 1056 - Direct Intervention System for Health Awareness*. Not stated. https://disha1056.com/. Accessed 2026-12-17. Status: Verified.
-18. [S18] The Hindu. *Karnataka moves towards faster, reliable emergency care with launch of government-owned 108 command centre*. 25 May 2026. https://www.thehindu.com/news/national/karnataka/karnataka-moves-towards-faster-reliable-emergency-care-with-launch-of-government-owned-108-command-centre/article71020884.ece. Accessed 2026-12-17. Status: Verified.
-19. [S19] World Health Organization. *The Online Referral System in the state health insurance scheme of Karnataka, India: a digital tool to contribute to strategic purchasing*. 2025. https://iris.who.int/items/8d9804dc-a1b4-4fae-a87e-ef005a836823. Accessed 2026-12-17. Status: Needs confirmation.
-20. [S20] National Health Mission, MoHFW. *Janani Shishu Suraksha Karyakram (JSSK) page*. Not known. https://nhm.gov.in/index4.php?lang=1&level=0&linkid=487&lid=758. Accessed 2026-12-17. Status: Needs confirmation.
-21. [S21] National Health Mission, MoHFW. *Janani Suraksha Yojana page*. Not known. https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=841&lid=309. Accessed 2026-12-17. Status: Needs confirmation.
-22. [S22] National Health Mission, MoHFW. *17th Common Review Mission 2025 report*. 2025. https://nhm.gov.in/New-Update-2024-26/CRM/17th-CRM-2025.pdf. Accessed 2026-12-17. Status: Needs confirmation.
-23. [S23] National Health Mission Karnataka. *Arogya Sahayavani (104) page*. Not known. https://nhm.karnataka.gov.in/45/arogya-sahayavani-%28104%29/en. Accessed 2026-12-17. Status: Needs confirmation.
-24. [S24] Government of Karnataka (official source not found). *Karnataka Prasoothi Araike (state maternity assistance)*. -. (no official URL located). Accessed 2026-12-17. Status: Not located.
+Each entry ends with its source ID and its status in the merged register (research/source_register.csv).
 
+Government of Karnataka (Arogya Karnataka portal, NIC). (Last updated 01-10-2026 (site footer)). Arogya Karnataka Scheme - About Scheme. https://arogya.karnataka.gov.in/Forms/Aboutus.aspx (accessed 2026-12-04). [S01; Verified]
 
+Government of Karnataka. (n.d.). Health - Ayushman Bharat Arogya Karnataka (state portal page). https://karnataka.gov.in/new-page/health/en (accessed 2026-12-04). [S02; Verified]
+
+Suvarna Arogya Suraksha Trust, Government of Karnataka. (Undated (news items dated October 2026)). Suvarna Arogya Suraksha Trust (SAST) - home page. https://sast.karnataka.gov.in/sast/ (accessed 2026-12-04). [S03; Verified]
+
+Suvarna Arogya Suraksha Trust, Government of Karnataka. (n.d.). SAST - Contact Us. https://sast.karnataka.gov.in/sast/index.php/contact-us1 (accessed 2026-12-04). [S04; Verified]
+
+Bidar Institute of Medical Sciences, Government of Karnataka. (n.d.). Ayushman Bharat Arogya Karnataka Scheme (AB-ARK) - institute page. https://bimsbidar.karnataka.gov.in/info-2/Ayushman+Bharat+Arogya+Karnataka+Scheme+(AB-ARK)/en (accessed 2026-12-04). [S05; Verified]
+
+Commissionerate of Health and Family Welfare Services, Government of Karnataka. (April 2024 to January 2025). Health and Family Welfare Services Annual Report 2024-25. https://hfwcom.karnataka.gov.in/storage/pdf-files/AnnualreportJanuaryendEng2024-25.pdf (accessed 2026-12-04). [S06; Verified]
+
+DHFW Karnataka (official X account). (2025 (post date not displayed to the...). Department of Health and Family Welfare Karnataka - post on Gruha Arogya (14 NCDs). https://x.com/DHFWKA/status/1929524062197633481 (accessed 2026-12-04). [S07; Needs confirmation]
+
+Deccan Herald. (02-06-2025). Gruha Arogya Yojane expands in reach and scope, will cover 14 disorders across Karnataka. https://www.deccanherald.com/india/karnataka/gruha-arogya-yojane-expands-in-reach-and-scope-will-cover-14-disorders-across-karnataka-3568159 (accessed 2026-12-04). [S08; Needs confirmation]
+
+State Health Agency, Government of Kerala. (Banner dated 31-08-2026; accessed...). State Health Agency Kerala - home page (KASP). https://sha.kerala.gov.in/ (accessed 2026-12-17). [S09; Verified]
+
+Health Department, Government of Kerala (Kerala Health Portal). (15-06-2025). Karunya Arogya Suraksha Padhathi - scheme summary (Kerala Health Portal). https://health.kerala.gov.in/financialaiditemPDF/eyJpdiI6InVXQ2JsT1NpZldNTHV4L1ZvZG83Nnc9PSIsInZhbHVlIjoibDRpZ090ZDlibS9mOTYxT2RLSkp4dz09IiwibWFjIjoiNTNmNGViMzllNTk1NDA5ZDRmYWExZTEyZmI4ZDM3MDk0NzdhMzFmODRjZTc3MDE3ZTY3ZmMzNjg3ZjcwZmI3YiIsInRhZyI6IiJ9 (accessed 2026-12-04). [S10; Verified]
+
+State Health Agency, Government of Kerala. (Up to October 2026). Beneficiary Enrollment statistics (district-wise). https://sha.kerala.gov.in/?page_id=3022&lang=en (accessed 2026-12-17). [S11; Verified]
+
+Directorate of Health Services, Government of Kerala. (January 2020). Non Communicable Diseases Control Program (Amrutham Arogyam) - programme note. https://dhs.kerala.gov.in/wp-content/uploads/2021/01/NCD_-English-note-Latest-January-2020.pdf (accessed 2026-12-04). [S12; Verified]
+
+Health and Family Welfare Department, Government of Kerala. (30-06-2020 (document date)). Non Communicable Disease Prevention and Control - bulletin. https://dhs.kerala.gov.in/wp-content/uploads/2021/01/NCD-BULLETIN-latest-January-2021.pdf (accessed 2026-12-04). [S13; Verified]
+
+Arogyakeralam (National Health Mission Kerala). (23-03-2020). NCD - Non Communicable Diseases Control Programme (Arogyakeralam). https://arogyakeralam.gov.in/2020/03/23/ncd-non-communicable-diseases-control-programme/ (accessed 2026-12-04). [S14; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (Undated (cites G.O. dated 16-12-2021)). Eligibility Requirements for CMCHIS. https://www.cmchistn.com/eligibility (accessed 2026-12-04). [S15; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (News items dated 25-09-2026 and...). CMCHIS - home page. https://www.cmchistn.com/ (accessed 2026-12-17). [S16; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (n.d.). CMCHIS - How to Enroll. https://www.cmchistn.com/enrollment/how-to-enroll (accessed 2026-12-04). [S17; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (n.d.). CMCHIS - Grievance Portal. https://www.cmchistn.com/administrators/grievance (accessed 2026-12-17). [S18; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (n.d.). CMCHIS - About. https://www.cmchistn.com/about (accessed 2026-12-17). [S19; Verified]
+
+Vikaspedia (Government of India platform). (n.d.). Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS) of Tamil Nadu. https://schemes.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-tamil-nadu/chief-minister-s-comprehensive-health-insurance-scheme-cmchis-of-tamil-nadu?lgn=en (accessed 2026-12-04). [S20; Needs confirmation]
+
+Health and Family Welfare Department, Government of Tamil Nadu. (03-08-2021). G.O.(Ms) No. 340 - Implementation of Makkalai Thedi Maruthuvam. https://cms.tn.gov.in/cms_migrated/document/GO/hfw_e_340_2021.pdf (accessed 2026-12-04). [S21; Verified]
+
+Health and Family Welfare Department, Government of Tamil Nadu. (02-02-2024). G.O.(Ms) No. 29 - Strengthening Makkalai Thedi Maruthuvam. https://tnhsp.org/images/GO/TNHSRP/MTM-Go(Ms)No29Date02.02.240.pdf (accessed 2026-12-04). [S22; Verified]
+
+National Health Mission, Tamil Nadu. (n.d.). Makkalai Thedi Maruthuvam (MTM) - programme page. https://nhm.tn.gov.in/makkalaithedimaruthuvam-mtm/ (accessed 2026-12-04). [S23; Verified]
+
+State Planning Commission, Government of Tamil Nadu. (2023). Evaluation of Non-Communicable Disease Cascade Care under Makkalai Thedi Maruthuvam. https://spc.tn.gov.in/wp-content/uploads/M_T_M.pdf (accessed 2026-12-04). [S24; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (n.d.). CMCHIS Empanelled Hospital List. https://www.cmchistn.com/empanelment/hospital-list (accessed 2026-12-17). [S25; Verified]
+
+National Health Authority, Government of India. (n.d.). PM-JAY Beneficiary Portal - Check Eligibility. https://beneficiary.nha.gov.in/check-eligibility (accessed 2026-12-04). [S26; Not located]
+
+Suvarna Arogya Suraksha Trust, Government of Karnataka. (n.d.). AB PMJAY - CM's ArK Scheme (package and coverage page). https://sast.karnataka.gov.in/sast/scheme-ab-ark (accessed 2026-12-04). [S27; Not located]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (Listing dated 03-12-2026; orders...). CMCHIS - Government Orders (listing, 84 orders). https://www.cmchistn.com/administrators/government-orders (accessed 2026-12-17). [S28; Verified]
+
+Planning Department, Government of Karnataka. (2025-26, data up to December 2025). Karnataka Economic Survey 2025-26 (Executive Summary). https://planning.karnataka.gov.in/uploads/media_to_upload1772862925.pdf (accessed 2026-12-04). [S29; Verified]
+
+Department of Economics and Statistics, Government of Karnataka. (2024-25, data up to December 2024). Economic Survey of Karnataka (state finance department / DES). https://des.karnataka.gov.in/uploads/media_to_upload1756798837.pdf (accessed 2026-12-04). [S30; Verified]
+
+Kerala State Planning Board, Government of Kerala. (2025-26, Shaili data as on 12-10-2025). Economic Review 2025 - Health chapter. https://spb.kerala.gov.in/economic-review/ER2025/62.php?pid=62 (accessed 2026-12-04). [S31; Verified]
+
+Kerala Health Portal, Government of Kerala. (Population based survey 2024-2025;...). Non Communicable Disease - public data dashboard. https://health.kerala.gov.in/non_communicable_disease (accessed 2026-12-04). [S32; Needs confirmation]
+
+Tamil Nadu Health Systems Project (TNHSP), Government of Tamil Nadu. (Launched 30-12-2013; page undated). 104 Health Helpline. https://tnhsp.org/pages/view/Helpline_HealthHelpline (accessed 2026-12-04). [S33; Verified]
+
+National Health Mission, Tamil Nadu. (2026 upload; guideline document undated). Guidelines for Establishing Grievance Redressal and Health Help Line. https://nhm.tn.gov.in/wp-content/uploads/2026/Guidelines/Grievance%20Redressal/Grievance%20Redressal.pdf (accessed 2026-12-04). [S34; Verified]
+
+Praja Seve Department, Government of Karnataka. (Live counters on 03-12-2026). Praja Seve - Integrated Public Grievance Redressal System (iPGRS). https://ipgrs.karnataka.gov.in/ (accessed 2026-12-04). [S35; Verified]
+
+Arogyakeralam (National Health Mission Kerala). (n.d.). Grievances. https://arogyakeralam.gov.in/grievances/ (accessed 2026-12-04). [S36; Verified]
+
+State Health Agency, Government of Kerala. (n.d.). Karunya Arogya Suraksha Padhathi (KASP) - scheme page. https://sha.kerala.gov.in/?page_id=110 (accessed 2026-12-04). [S37; Verified]
+
+State Health Agency, Government of Kerala. (n.d.). State Health Agency Kerala - FAQ. https://sha.kerala.gov.in/?page_id=742 (accessed 2026-12-04). [S38; Verified]
+
+State Health Agency, Government of Kerala. (Listing includes orders to 2023). State Health Agency Kerala - Government Orders (listing). https://sha.kerala.gov.in/?page_id=161&lang=en (accessed 2026-12-04). [S39; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (n.d.). CMCHIS - Salient Features. https://www.cmchistn.com/salient-features (accessed 2026-12-17). [S40; Verified]
+
+Chief Minister's Comprehensive Health Insurance Scheme, Government of Tamil Nadu. (n.d.). CMCHIS - Procedure List. https://www.cmchistn.com/administrators/procedure-list (accessed 2026-12-17). [S41; Verified]
+
+State Health Agency, Government of Kerala. (n.d.). Karunya Arogya Suraksha Padhathi - scheme page in Malayalam (page 1077). https://sha.kerala.gov.in/?page_id=1077 (accessed 2026-12-17). [S42; Verified]
+
+State Health Agency, Government of Kerala. (n.d.). State Health Agency Kerala - FAQ in Malayalam (page 1129). https://sha.kerala.gov.in/?page_id=1129 (accessed 2026-12-04). [S43; Verified]
+
+Suvarna Arogya Suraksha Trust, Government of Karnataka. (09-09-2026). Benefit Package of Ayushman Bharat - Arogya Karnataka Scheme for Government Hospitals (as on 09-09-2026). https://sast.karnataka.gov.in/sast/files/details/AB-ArK-Benefit-Package-Government.pdf (accessed 2026-12-04). [S44; Needs confirmation]
+
+Commissionerate of Health and Family Welfare Services, Government of Karnataka. (Listing includes orders from 2004 to...). Commissionerate of Health and Family Welfare Services - Government Orders and Circulars. https://hfwcom.karnataka.gov.in/info-4/Govt++Orders+and+Circulars/en (accessed 2026-12-04). [S45; Verified]
+
+International Institute for Population Sciences (IIPS), MoHFW. (2025). National Family Health Survey (NFHS-6) 2023-24: India and State/UT Fact Sheets. https://www.nfhsiips.in/nfhsuser/assets/National%20Family%20Health%20Survey%20%28NFHS-6%29%202023-24%20India%20and%20State-UT%20Fact%20Sheets.pdf (accessed 2026-12-17). [S46; Verified]
+
+Government of Karnataka. (n.d.). Health and Family Welfare Department - list of services (Yuva Kanaja portal). https://yuvakanaja.karnataka.gov.in/54/health-and-family-welfare-department/en (accessed 2026-12-17). [S47; Verified]
+
+Department of Health and Family Welfare, Government of Kerala. (2025). KANIV 108 Ambulance Project brochure. https://health.kerala.gov.in/assets/backend/uploads/Galleryitem/17603606881645280560.pdf (accessed 2026-12-17). [S48; Verified]
+
+National Health Mission, Tamil Nadu. (n.d.). Maternal Health - National Health Mission Tamil Nadu. https://nhm.tn.gov.in/maternal-health/ (accessed 2026-12-17). [S49; Verified]
+
+World Health Organization (IRIS). (n.d.). The Online Referral System in the state health insurance scheme of Karnataka (WHO IRIS record). https://iris.who.int/items/8d9804dc-a1b4-4fae-a87e-ef005a836823 (accessed 2026-12-17). [S50; Needs confirmation]
+
+National Health Mission Karnataka. (n.d.). Arogya Sahayavani (104) page. https://nhm.karnataka.gov.in/45/arogya-sahayavani-%28104%29/en (accessed 2026-12-17). [S51; Not located]
+
+\pagebreak
 
 ## Annex A. Source register summary
 
-| Source_id | Title | Evidence_type | Verification_status |
+| Part of register | Needs confirmation | Not located | Verified |
 |---|---|---|---|
-| S01 | National Family Health Survey (NFHS-6) 2023-24: India and State/UT Fact Sheets | Implementation (population survey outcome) | Verified |
-| S02 | NFHS-5 district fact-sheet indicators in machine-readable form (Raichur, Karnataka) | Implementation (population survey outcome) | Needs confirmation |
-| S03 | National Family Health Survey-5 (NFHS-5) - India Districts Factsheet Data (Provisional) | Reference | Verified |
-| S04 | Steps Taken for the Care, Nutrition and Welfare of Pregnant Women (Lok Sabha written reply) | Programme design | Verified |
-| S05 | Measures taken by the government to improve institutional delivery among tribal women | Programme design | Verified |
-| S06 | Lok Sabha Unstarred Question No. 5595: Janani Suraksha Yojana (answered 04/04/2025) | Design (rules) and implementation (expenditure) | Verified |
-| S07 | Lok Sabha Unstarred Question No. 1136: Beneficiaries under JSSK (answered 25/07/2025) | Implementation (administrative data) | Verified |
-| S08 | Health and Family Welfare Department - list of services (Yuva Kanaja portal) | Programme design (state) | Verified |
-| S09 | Maternal Health - National Health Mission Tamil Nadu | Design and implementation (state reported) | Verified |
-| S10 | Health and Family Welfare Department Performance Budget (Tamil Nadu) | Design (state) and implementation | Verified |
-| S11 | PICME 3.0 portal (Pregnancy and Infant Cohort Monitoring and Evaluation) | Programme design (digital route) | Verified |
-| S12 | PICME Frequently Asked Questions | Programme design | Needs confirmation |
-| S13 | Janani Shishu Suraksha Karikrama (JSSK) / Ammayum Kunjum | Programme design (state) | Verified |
-| S14 | JSY - Janani Suraksha Yojana (Arogyakeralam) | Programme design (state) | Verified |
-| S15 | Accessible free post-delivery travel; Mathruyanam project implemented across all hospitals | Implementation (state reported) | Verified |
-| S16 | KANIV 108 Ambulance Project brochure | Programme design (state) | Verified |
-| S17 | DISHA 1056 - Direct Intervention System for Health Awareness | Programme design (state) | Verified |
-| S18 | Karnataka moves towards faster, reliable emergency care with launch of government-owned 108 command centre | Implementation (news) | Verified |
-| S19 | The Online Referral System in the state health insurance scheme of Karnataka, India: a digital tool to contribute to strategic purchasing | Implementation (case study) | Needs confirmation |
-| S20 | Janani Shishu Suraksha Karyakram (JSSK) page | Programme design | Needs confirmation |
-| S21 | Janani Suraksha Yojana page | Programme design | Needs confirmation |
-| S22 | 17th Common Review Mission 2025 report | Implementation | Needs confirmation |
-| S23 | Arogya Sahayavani (104) page | Programme design | Needs confirmation |
-| S24 | Karnataka Prasoothi Araike (state maternity assistance) | - | Not located |
+| Group additions (S46-S51) | 1 | 1 | 4 |
+| Individual register (S01-S45) | 5 | 2 | 38 |
 
-Totals: Verified 16, Needs confirmation 7, Not located 1 (of 24).
+Total 51 sources: Verified 42, Needs confirmation 6, Not located 3. Full register with URLs, dates and notes: research/source_register.csv; full references in section 16.
 
-The full register with sections used, claims supported and limitations is research/source_register.csv.
+## Annex B. Comparison matrix: cell status by case
 
-## Annex B. Evidence matrix
+| Case | Verified (official) | Verified (secondary) | Unverified | Not found | Conflict |
+|---|---|---|---|---|---|
+| KA-A | 14 | 0 | 1 | 0 | 0 |
+| KL-A | 12 | 0 | 1 | 0 | 2 |
+| TN-A | 6 | 5 | 1 | 0 | 3 |
+| KA-B | 2 | 11 | 0 | 2 | 0 |
+| KL-B | 13 | 0 | 1 | 1 | 0 |
+| TN-B | 15 | 0 | 0 | 0 | 0 |
+| All six | 62 | 16 | 4 | 3 | 5 |
 
-| Evidence_id | Pathway_stage | State_or_level | Finding_or_value | Evidence_type | Source_ids | Verification_status |
-|---|---|---|---|---|---|---|
-| E01 | J1-J2 Registration | Karnataka (rural) | 77.3% rural, 82.4% total (NFHS-6, 2023-24); 71.0% total in NFHS-5 | Implementation | S01 | Verified |
-| E02 | J1-J2 Registration | Raichur district | 66.4% (NFHS-5, 2019-20) | Implementation | S02 | Needs confirmation |
-| E03 | J2 Registration | Karnataka | 97.6% (NFHS-6); Raichur 97.1% (NFHS-5) | Implementation | S01;S02 | Verified |
-| E04 | J3 ANC | Karnataka (rural) | 81.9% rural / 84.5% total (NFHS-6); Raichur 67.5% (NFHS-5) | Implementation | S01;S02 | Verified |
-| E05 | J3 ANC | National | Fixed-day assured ANC; Extended PMSMA for high-risk women with ASHA visits | Programme design | S04 | Verified |
-| E06 | J3 ANC | Tamil Nadu | 9th and 24th of every month | Programme design | S09 | Verified |
-| E07 | J4 Referral | Tamil Nadu | State war room; 24x7 State/District/PHC call centres; >8.5 lakh mothers counselled (2025-26) | Programme design / implementation | S09 | Verified |
-| E08 | J4 Referral | Karnataka | Online Referral System exists within state health assurance scheme (not maternity-specific) | Implementation | S19 | Needs confirmation |
-| E09 | J5 Delivery | Karnataka (rural) | 98.3% institutional, 68.4% in public facility (rural, NFHS-6) | Implementation | S01 | Verified |
-| E10 | J5 Delivery | Raichur district | 88.9% (NFHS-5) vs state 97.0% | Implementation | S02;S01 | Needs confirmation |
-| E11 | J5 Benefits | Karnataka | Free normal/caesarean delivery, medicines, lab tests, meals 2/7 days, drop-back vehicle | Programme design | S08;S04 | Verified |
-| E12 | J5 Benefits | Raichur / Karnataka | Raichur Rs 6,277; Karnataka Rs 4,954 (NFHS-5) | Implementation | S02 | Needs confirmation |
-| E13 | J5 Benefits | National HPS | Rs 700 rural / Rs 600 urban, BPL/SC/ST, govt or accredited private; Rs 500 home delivery (BPL) | Programme design | S06 | Verified |
-| E14 | J5 Benefits | Karnataka | Rs 700/600/500; mother card; BPL card | Programme design | S08 | Verified |
-| E15 | J5 Benefits | Kerala | BPL aged 19+ and SC/ST; Rs 700/600/500 | Programme design | S14 | Verified |
-| E16 | J5 Benefits | Kerala | Meals 3/7 days; OP fee waiver; care to 42 days; newborns to 30 days | Programme design | S13 | Verified |
-| E17 | J5 Benefits | Tamil Nadu | MRMBS Rs 18,000 (Rs 14,000 cash + 2 kits) co-branded with PMMVY 2.0 | Programme design | S10 | Verified |
-| E18 | J5 Benefits | Three states | KA 5,10,341 women / 69,750 infants; KL 4,76,211 / 25,662; TN 13,68,660 / 74,477 | Implementation | S07 | Verified |
-| E19 | J5 Benefits | Three states | KA 4,391.89; KL 1,143.47; TN 2,385.29 | Implementation | S06 | Verified |
-| E20 | J5 Transport | Three states | KA 108 Arogya Kavacha + Nagu Magu; KL KANIV 108 + Mathruyanam; TN 108 + JSSK-102 | Programme design | S08;S16;S15;S09;S10 | Verified |
-| E21 | J6 Postnatal | Karnataka (rural) | 93.2% rural (NFHS-6); Raichur 76.1% (NFHS-5) | Implementation | S01;S02 | Verified |
-| E22 | J6 Postnatal | National | Optimizing Postnatal Care | Programme design | S04 | Verified |
-| E23 | Digital access | Tamil Nadu | PICME self-registration for RCH ID; helpdesk phone; RCH ID issued by VHN/UHN | Programme design | S11;S12 | Verified |
-| E24 | Digital access | Kerala | DISHA 1056 toll-free | Programme design | S17 | Verified |
-| E25 | Digital access | Karnataka | No online JSY/JSSK application or tracker located; access via ASHA / health centre | Programme design | S08 | Not located |
-| E26 | Financial protection | Karnataka | 63.3% total (NFHS-6) vs 31.8% (NFHS-5); Raichur 17.8% (NFHS-5) | Implementation | S01;S02 | Verified |
+## Annex C. Decision log (current decisions)
 
-## Annex C. Decision log
-
-| Decision_id | Decision | Status | Needs_supervisor_confirmation |
+| ID | Decision | Status | Supervisor confirmation |
 |---|---|---|---|
-| DEC01 | Primary pathway: maternal and newborn care in government services | Confirmed | No |
-| DEC02 | Karnataka setting: rural Raichur district | Provisional | Yes - district values are secondary transcriptions (G01) |
-| DEC03 | Benefit 1: JSSK (free delivery and newborn care) | Confirmed | No |
-| DEC04 | Benefit 2: JSY (conditional cash for institutional delivery); TN Dr. Muthulakshmi Reddy scheme and PMMVY recorded as state/central context in the 'state_variation' field, not as a third benefit | Confirmed | No |
-| DEC05 | Use NFHS-6 (2023-24, released May 2026) as the main indicator source; keep NFHS-5 only as comparison and for district baseline | Confirmed | No |
-| DEC06 | Merge data/indicators.csv and data/state_indicators.csv into one canonical data/indicators.csv | Confirmed | No |
-| DEC07 | Remove synthetic facilities from the app; keep them only in data/synthetic/ labelled SYNTHETIC; show facility types instead | Confirmed | No |
-| DEC08 | Implement modules (search, patient_journey, referral_guidance, benefit_comparison) plus new data_loader, safety, help_routes | Confirmed | No |
-| DEC09 | Show only contacts found in official sources; exclude Karnataka 104 | Confirmed | No |
-| DEC10 | Work on branch kevin-project in somebeing2/uhc; do not modify upstream AthulKrishnaVK/uhc; do not merge to main | Confirmed | No |
-| DEC11 | Contributions recorded honestly: leader's assigned work completed by interim coordinator; AI assistance disclosed | Confirmed | Yes - supervisor to note leader unavailability |
+| DEC12 | Retire the maternal and newborn pathway (Raichur; JSSK and JSY) and rebuild the group package on the Karnataka diabetes follow-up pathway | Confirmed | Yes - supervisor to note at the 18 Dec review |
+| DEC13 | Defined Karnataka setting: public primary care through Ayushman Arogya Mandirs with Gruha Arogya household screening, as piloted in Kolar and extended statewide | Proposed - Kevin to confirm | Yes |
+| DEC14 | Two benefits = two benefit types (hospitalisation assurance; community NCD programme), one scheme per state, giving six cases | Proposed - Kevin to confirm | Yes - one-line confirmation that this reading of 'two selected health benefits' is acceptable |
+| DEC15 | One merged source register: keep S01-S45 IDs from the individual register; add S46-S51 for group-only sources | Proposed - Kevin to confirm | No |
+| DEC16 | Prototype records = DF-01 to DF-06 plus two pathway records (NR-07, NR-08) | Proposed - Kevin to confirm | No |
+| DEC17 | Leader-row content (assessment, current and proposed maps, five improvements) prepared by Kevin Joseph as interim coordinator, inside the brief and as a standalone note | Proposed - Kevin to confirm | Yes - whether it counts towards the leader's individual output is for the supervisor |
+| DEC18 | AI assistance disclosed in every output; claims audit author column left for Kevin to initial | Proposed - Kevin to confirm | No |
 
-## Annex D. Indicator table (Raichur and Karnataka rural)
+Decisions DEC01-DEC11 (maternal draft) are kept in research/decision_log.csv as superseded.
 
-| Geography | Area | Survey_round | Indicator_name | Value | Unit | Source_id | Verification_status |
-|---|---|---|---|---|---|---|---|
-| Karnataka | Rural | NFHS-6 | Mothers who had an antenatal check-up in the first trimester | 77.3 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Mothers who had at least 4 antenatal care visits | 81.9 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Registered pregnancies for which the mother received an MCP card | 99.4 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Institutional births | 98.3 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Institutional births in public facility | 68.4 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Mothers who received postnatal care from a health personnel within 2 days of delivery | 93.2 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Children who received postnatal care from a health personnel within 2 days of delivery | 93.8 | percent | S01 | Verified |
-| Karnataka | Rural | NFHS-6 | Households with any usual member covered under a health insurance/financing scheme | 68.1 | percent | S01 | Verified |
-| Raichur (Karnataka) | Total | NFHS-5 | Households with any usual member covered under a health insurance/financing scheme | 17.8 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Mothers who had an antenatal check-up in the first trimester | 66.4 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Mothers who had at least 4 antenatal care visits | 67.5 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Registered pregnancies for which the mother received an MCP card | 97.1 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Mothers who received postnatal care from a health personnel within 2 days of delivery | 76.1 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Average out-of-pocket expenditure per delivery in a public health facility | 6277.0 | rupees | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Children who received postnatal care from a health personnel within 2 days of delivery | 73.3 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Institutional births | 88.9 | percent | S02 | Needs confirmation |
-| Raichur (Karnataka) | Total | NFHS-5 | Institutional births in public facility | 64.4 | percent | S02 | Needs confirmation |
+## Annex D. Information gaps (open)
 
-## Annex E. Navigation records in the prototype
-
-| Record_id | Title | State | Source_ids | Verification_status |
+| ID | Case / area | Gap | Status | Priority |
 |---|---|---|---|---|
-| R01 | Register your pregnancy early (Karnataka) | Karnataka | S08;S01 | Verified |
-| R02 | Antenatal check-ups and fixed-day specialist check-up (PMSMA) | All three states | S04;S09 | Verified |
-| R03 | If a health worker or doctor says your pregnancy needs extra care | All three states | S04;S09 | Verified |
-| R04 | JSSK: free delivery and newborn care in Karnataka government hospitals | Karnataka | S08;S04;S07 | Verified |
-| R05 | JSY: cash help for institutional delivery in Karnataka | Karnataka | S08;S06 | Verified |
-| R06 | Emergency and drop-back transport in Karnataka (108 Arogya Kavacha, Nagu Magu) | Karnataka | S08;S18 | Verified |
-| R07 | After delivery: postnatal and newborn follow-up | All three states | S04;S01;S02 | Verified |
-| R08 | JSSK in Kerala (Ammayum Kunjum) and free travel home (Mathruyanam) | Kerala | S13;S15;S16;S17 | Verified |
-| R09 | Pregnancy registration and RCH ID in Tamil Nadu (PICME) | Tamil Nadu | S11;S12 | Verified |
-| R10 | Dr. Muthulakshmi Reddy Maternity Benefit Scheme (Tamil Nadu state top-up, context only) | Tamil Nadu | S10 | Verified |
+| G01 | KA-A C07 | Citizen self-service enrolment or status check not found in the public sources checked (portal pages and searches listed) | Open | Medium |
+| G02 | KA-A C15 | Outpatient diabetes medicine cover not found in the public sources checked (S01, S02, S03, S05) | Open | Medium |
+| G03 | KL-A C03 | Enrolment statistics show 43,07,073 families and 78,83,794 beneficiaries, above the 'about 64 lakh' beneficiaries stated on the English... | Open | High |
+| G04 | KL-A C07 | Beneficiary portal and CGRMS functionality not observable: both are JavaScript applications that returned no content | Open | Medium |
+| G05 | KL-A C07 | A citizen self-application page was not found in the public sources checked; FAQ directs registration and additions to empanelled hospitals | Open | Medium |
+| G06 | KL-A C10 | Economic Review 2025 states 597 hospitals empanelled (394 private and 203 public, including 5 Government of India hospitals) against 546... | Open | Medium |
+| G07 | KL-A C11 | Malayalam FAQ directs complaints about non-working hospital counters to the District Project Coordinator; escalation levels and response... | Open | High |
+| G08 | TN-A C07 | Working status of the tiles (including Search Beneficiary Details and Get Your Health History) not tested | Open | Medium |
+| G09 | TN-A C09 | 1,090 procedures (with 52 diagnostics and 8 follow-up treatments) on the About and Salient Features pages, over 1,900 in the FAQ, and a... | Open | High |
+| G10 | TN-A C09 | 1.48 crore families on the home page (2024), about 1.40 crore on the Salient Features page and about 1.37 crore (since January 2022) on... | Open | High |
+| G11 | TN-A C10 | 2,157 hospitals displayed on the empanelled hospital list on 04-12-2026, with the government and private counters at 0; the Salient... | Open (conflict shown) | Medium |
+| G12 | TN-A C11 | Helplines on the grievance page and home page (Mon-Sat 10 AM to 6 PM) while the About and Salient Features pages state 24-hour support | Open | High |
+| G13 | KA-B C02 | Government order or scheme guidelines not located online | Open | Medium |
+| G14 | KA-B C04 | An application form or document set was not found in the public sources checked; screening is offered at the household | Open | High |
+| G15 | KA-B C05 | An identity document requirement was not found in the public sources checked | Open | High |
+| G16 | KA-B C07 | A citizen-facing portal, app or booking channel was not found in the public sources checked | Open | Medium |
+| G17 | KA-B C11 | A Gruha Arogya-specific grievance route was not found in the public sources checked | Open | High |
+| G18 | KL-B C04 | Enrolment documents were not found in the public sources checked; treatment card and patient pass book used under IHCI | Open | High |
+| G19 | KL-B C05 | An identity document requirement was not found in the public sources checked | Open | High |
+| G20 | KL-B C07 | A citizen-facing booking or records portal was not found in the public sources checked | Open | Medium |
+| G21 | KL-B C11 | Process and response timelines not documented | Open | High |
+| G22 | TN-B C07 | A citizen-facing booking or records channel was not found in the public sources checked | Open | Medium |
+| G23 | TN-B C11 | An MTM-specific grievance route was not found in the public sources checked | Open | High |
+| G24 | TN-A C03 | G.O.(Ms) No. 560 order text (Tamil scan) not read; income limit rests on the listing title and S15 | Needs confirmation | Medium |
+| G25 | Pathway P4 | Gruha Arogya follow-up interval, refill rule and referral criteria not published | Not found | High |
+| G26 | Prototype | No testing with real users | Open | Medium |
+| G27 | Cover pages | Internship period and supervisor name not stated in any file received | Open | High |
 
-## Annex F. File list
+## Annex E. Files in this package
 
-See FILE_MANIFEST.md in the repository for every file and its purpose.
+| Item | File |
+|---|---|
+| Group brief | report/Group_A_Final_Report.docx / .pdf |
+| Pathway assessment (leader row) | report/Pathway_Assessment_Diabetes_Follow-up.docx / .pdf |
+| Six-slide presentation | Group_A_Presentation.pptx / .pdf |
+| Prototype | app.py, modules/, data/ (repository) |
+| Data template | data/data_template.csv, docs/data_template.md |
+| Test log | research/testing_log.md |
+| Technical handover | docs/technical_handover.md |
+| Source register (merged) | research/source_register.csv |
+| Journey maps | docs/maps/*.mmd and .png |
+| Contribution record | research/contribution_record.csv |
+| Individual outputs (Kevin Joseph) | Individual/ folder: matrix, report, maps, source register, claims audit, corrections tracker |

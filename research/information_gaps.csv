@@ -1,0 +1,6 @@
+gap_id,description,why_important,current_status,next_action,priority
+GAP001,"Exact current JSY cash amounts, documents and DBT process in Karnataka, Kerala and Tamil Nadu","Required for accurate comparison and prototype display","Needs confirmation from latest state Government Orders","Obtain and cite current GOs before displaying any amounts","High"
+GAP002,"District- or facility-level real facility directory with verified contacts for Karnataka pathway","Prototype should not present synthetic data as real","Not located; facilities.csv contains synthetic demo rows only","Isolate or remove synthetic rows; do not claim real directory without official source","High"
+GAP003,"Current multilingual / disability-accessible materials and assisted digital pathways for benefits","Digital inclusion analysis","Not located in detail","Record as gap; recommend local facilitation via ASHA/ANM","Medium"
+GAP004,"Live status-tracking URLs and grievance phone numbers for each state","User navigation","Needs confirmation","Direct users to local facility/ASHA; do not invent contacts","Medium"
+GAP005,"District-specific implementation evidence or recent evaluations of JSSK/JSY in the chosen Karnataka setting","Strengthens pathway claims","Limited to state NFHS and WHO ORS case study","Use available verified sources; note limitation","Medium"

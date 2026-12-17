@@ -1,970 +1,170 @@
+"""Group A - Inclusive UHC and Digital Access: maternal and newborn navigation prototype.
 
-from pathlib import Path
+Starter UI and styling by Athul Krishna V K (16 Dec 2026). Restructured on 17 Dec 2026 by
+Kevin Joseph (interim coordinator) to use verified, source-linked data and the tested modules/.
+Run:  streamlit run app.py
+"""
+from __future__ import annotations
 
 import pandas as pd
-import streamlit as st
 import plotly.express as px
+import streamlit as st
 
+from modules import benefit_comparison as bc
+from modules import help_routes as hr
+from modules import patient_journey as pj
+from modules import referral_guidance as rg
+from modules.data_loader import load, resolve_sources
+from modules.safety import SAFETY_TEXT, boundary_message
+from modules.search import search_records
 
-# --------------------------------------------------
-# 1. PROJECT CONFIGURATION
-# --------------------------------------------------
-
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
-
-st.set_page_config(
-    page_title="UHC Access Improvement",
-    page_icon="",
-    layout="wide",
-    initial_sidebar_state="collapsed"
-)
-
-
-# --------------------------------------------------
-# 2. CUSTOM CSS
-# --------------------------------------------------
-
-st.markdown("""
-<style>
-
-    .block-container {
-        padding-top: 1.8rem;
-        padding-bottom: 2.5rem;
-        max-width: 1250px;
-    }
-
-    h1, h2, h3 {
-        color: #183B35;
-    }
-
-    .intro {
-        color: #52645F;
-        font-size: 1.02rem;
-    }
-
-    .section-label {
-        color: #47766B;
-        font-weight: 600;
-        letter-spacing: .04em;
-        text-transform: uppercase;
-        font-size: .78rem;
-    }
-
-    div[data-testid="stMetric"] {
-        background: #F3F7F5;
-        border: 1px solid #DCE8E2;
-        padding: 14px;
-        border-radius: 8px;
-    }
-
-    div[data-testid="stDataFrame"] {
-        border: 1px solid #E0E7E3;
-        border-radius: 8px;
-    }
-
-    .notice {
-        background: #FFF8E8;
-        border-left: 4px solid #D9A441;
-        padding: 12px 15px;
-        border-radius: 4px;
-        color: #59451C;
-    }
-
-    .muted {
-        color: #66756F;
-        font-size: .88rem;
-    }
-
-
-    /* --------------------------------------------------
-       3. NAVIGATION RADIO BUTTON STYLING
-    -------------------------------------------------- */
-
-    /* Navigation container */
-
-    div[role="radiogroup"] {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 14px 0;
-        align-items: center;
-    }
-
-    /* Unselected navigation buttons */
-
-    div[role="radiogroup"] label {
-        background-color: #F1F5F2 !important;
-        border: 1px solid #C8D8CF !important;
-        border-radius: 9px !important;
-        padding: 11px 18px !important;
-        cursor: pointer;
-        transition: all 0.22s ease-in-out;
-    }
-
-    /* Inactive button text visibility */
-
-    div[role="radiogroup"] label,
-    div[role="radiogroup"] label p,
-    div[role="radiogroup"] label span,
-    div[role="radiogroup"] label div {
-        color: #183B35 !important;
-        -webkit-text-fill-color: #183B35 !important;
-        font-weight: 600 !important;
-        opacity: 1 !important;
-    }
-
-    /* Hover effect */
-
-    div[role="radiogroup"] label:hover {
-        background-color: #DCEBE3 !important;
-        border-color: #47766B !important;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(24, 59, 53, 0.12);
-    }
-
-    /* Selected navigation button */
-
-    div[role="radiogroup"] label:has(input:checked) {
-        background-color: #183B35 !important;
-        border: 1px solid #183B35 !important;
-        box-shadow: 0 4px 12px rgba(24, 59, 53, 0.20);
-    }
-
-    /* Selected button text */
-
-    div[role="radiogroup"] label:has(input:checked),
-    div[role="radiogroup"] label:has(input:checked) p,
-    div[role="radiogroup"] label:has(input:checked) span,
-    div[role="radiogroup"] label:has(input:checked) div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        font-weight: 600 !important;
-        opacity: 1 !important;
-    }
-
-    /* Radio indicator */
-
-    div[role="radiogroup"] input[type="radio"] {
-        accent-color: #47766B !important;
-        cursor: pointer;
-    }
-
-    /* Keyboard focus */
-
-    div[role="radiogroup"] label:focus-within {
-        outline: 2px solid #47766B;
-        outline-offset: 3px;
-    }
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# --------------------------------------------------
-# 3. DATA LOADING
-# --------------------------------------------------
-
-@st.cache_data
-def load_csv(filename):
-
-    path = DATA_DIR / filename
-
-    if not path.exists():
-        return pd.DataFrame()
-
-    try:
-        return pd.read_csv(path).fillna("")
-
-    except Exception as exc:
-        st.error(f"Could not read {filename}: {exc}")
-        return pd.DataFrame()
-
-
-services = load_csv("services.csv")
-benefits = load_csv("benefits.csv")
-referrals = load_csv("referrals.csv")
-facilities = load_csv("facilities.csv")
-journey = load_csv("patient_journey.csv")
-indicators = load_csv("state_indicators.csv")
-sources = load_csv("sources.csv")
-tests = load_csv("test_scenarios.csv")
-
-
-# --------------------------------------------------
-# 4. SOURCE DISPLAY FUNCTIONS
-# --------------------------------------------------
-
-def show_source(source_id):
-
-    if not source_id or sources.empty:
-        return
-
-    ids = [
-        x.strip()
-        for x in str(source_id).split(";")
-        if x.strip()
-    ]
-
-    if "source_id" not in sources.columns:
-        return
-
-    matches = sources[
-        sources["source_id"].astype(str).isin(ids)
-    ]
-
-    for _, row in matches.iterrows():
-
-        st.markdown(
-            f"- [{row['title']}]({row['url']}) — {row['publisher']}"
-        )
-
-
-def source_column(df):
-
-    if df.empty or "source_id" not in df.columns:
-        return
-
-    st.markdown("**Sources**")
-
-    all_ids = ";".join(
-        df["source_id"].astype(str)
-    )
-
-    unique_ids = sorted(
-        set(
-            x.strip()
-            for x in all_ids.split(";")
-            if x.strip()
-        )
-    )
-
-    for sid in unique_ids:
-        show_source(sid)
-
-
-# --------------------------------------------------
-# 5. APPLICATION HEADER
-# --------------------------------------------------
-
-st.title("UHC Access Improvement")
+st.set_page_config(page_title="Maternal & Newborn Care Navigator (prototype)", layout="wide", initial_sidebar_state="collapsed")
 
 st.markdown(
     """
-    <p class="intro">
-    Maternal and newborn healthcare navigation |
-    Karnataka case study with selected comparisons
-    to Kerala and Tamil Nadu
-    </p>
-    """,
-    unsafe_allow_html=True
+<style>
+.block-container {padding-top: 1.6rem; padding-bottom: 2.5rem; max-width: 1200px;}
+h1, h2, h3 {color: #183B35;}
+html, body, [class*="css"] {font-size: 17px;}
+.notice {background: #FFF8E8; border-left: 5px solid #B7791F; padding: 12px 15px; border-radius: 4px; color: #3D2E0F;}
+.muted {color: #4A5A55; font-size: .92rem;}
+div[role="radiogroup"] {display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0;}
+div[role="radiogroup"] label {background-color: #F1F5F2 !important; border: 1px solid #9FB8AB !important; border-radius: 9px !important; padding: 9px 14px !important;}
+div[role="radiogroup"] label p {color: #183B35 !important; font-weight: 600 !important;}
+div[role="radiogroup"] label:has(input:checked) {background-color: #183B35 !important;}
+div[role="radiogroup"] label:has(input:checked) p {color: #FFFFFF !important;}
+div[role="radiogroup"] label:focus-within {outline: 3px solid #1D4ED8; outline-offset: 2px;}
+</style>
+""",
+    unsafe_allow_html=True,
 )
 
-st.markdown("---")
+
+@st.cache_data
+def data():
+    return {k: load(k) for k in ["records", "comparison", "help_routes", "pathway", "referral_checklist", "facility_types", "indicators", "sources", "test_scenarios"]}
 
 
-# --------------------------------------------------
-# 6. NAVIGATION
-# --------------------------------------------------
-
-pages = [
-    "Overview",
-    "Find Services",
-    "Patient Journey",
-    "Referral Guidance",
-    "Benefits",
-    "State Comparison",
-    "Sources"
-]
-
-page = st.radio(
-    "Navigate",
-    pages,
-    horizontal=True,
-    label_visibility="collapsed"
-)
-
-st.markdown("---")
+D = data()
+SRC = D["sources"]
 
 
-# ==================================================
-# PAGE 1: OVERVIEW
-# ==================================================
+def sources_block(ids: str) -> None:
+    rows = resolve_sources(ids, SRC)
+    if rows.empty:
+        st.caption("Source: none located (see Sources page and information gaps).")
+        return
+    for r in rows.itertuples():
+        link = f"[{r.title}]({r.url})" if r.url else r.title
+        st.markdown(f"- {link}, {r.publisher} ({r.publication_date}). Status: **{r.verification_status}**. Accessed {r.date_accessed}.")
+
+
+def record_card(r) -> None:
+    with st.container(border=True):
+        st.markdown(f"### {r.title}")
+        st.markdown(f"**State:** {r.state}  |  **Journey stage:** {r.journey_stage}  |  **Status:** {r.verification_status}")
+        st.write(r.plain_language_summary)
+        st.markdown(f"**What you can do:** {r.what_you_can_do}")
+        c1, c2 = st.columns(2)
+        c1.markdown(f"**In person / phone help:** {r.offline_assisted_route}")
+        c2.markdown(f"**Online:** {r.online_route}")
+        st.markdown(f"**Papers to ask about:** {r.documents_to_ask_about}")
+        st.info(r.safety_note)
+        with st.expander("Sources for this record"):
+            sources_block(r.source_ids)
+
+
+st.title("Maternal & Newborn Care Navigator")
+st.markdown('<p class="muted">Prototype for a rural Karnataka setting (Raichur district) with comparison to Kerala and Tamil Nadu. Group A, South Region Internship. Not an official government service.</p>', unsafe_allow_html=True)
+st.markdown(f'<div class="notice" role="note"><strong>Safety:</strong> {SAFETY_TEXT}</div>', unsafe_allow_html=True)
+
+PAGES = ["Overview", "Find help", "Patient journey", "Referral checklist", "Benefit comparison", "Get help (online and offline)", "Indicators", "Sources and method"]
+page = st.radio("Choose a page", PAGES, horizontal=True)
+st.divider()
 
 if page == "Overview":
-
+    st.header("What this prototype does")
     st.markdown(
-        '<p class="section-label">Project overview</p>',
-        unsafe_allow_html=True
+        "- Explains, in plain language, the steps from finding out about a pregnancy to care after birth.\n"
+        "- Shows two benefits side by side in three states: **JSSK** (free delivery and newborn care) and **JSY** (cash help for institutional delivery).\n"
+        "- Lists in-person, phone and online help, so people without a smartphone are not left out.\n"
+        "- Links every record to an official or clearly labelled source with its verification status."
     )
-
-    st.header(
-        "Improving access across the maternal care pathway"
-    )
-
-    st.write(
-        """
-        This prototype brings together service information,
-        referral-navigation guidance, government benefit
-        summaries and official research sources.
-
-        It is designed to help users understand the services
-        available at different stages of maternal and newborn
-        healthcare.
-        """
-    )
-
-    # Project statistics
-
+    st.header("What it does not do")
+    st.markdown("- It does not diagnose, rate risk, or choose a hospital.\n- It does not list named facilities: no verified facility directory was available, so only facility *types* are shown.\n- It does not confirm anyone's eligibility. Staff decide eligibility.")
     c1, c2, c3 = st.columns(3)
-
-    c1.metric(
-        "Service records",
-        len(services)
-    )
-
-    c2.metric(
-        "Benefit records",
-        len(benefits)
-    )
-
-    c3.metric(
-        "Research sources",
-        len(sources)
-    )
-
-    st.subheader("Care pathway")
-
-    if not journey.empty:
-
-        for _, item in journey.iterrows():
-
-            with st.expander(
-                f"{item['stage_id']} · {item['stage_name']}"
-            ):
-
-                st.write(
-                    item["expected_services"]
-                )
-
-                st.caption(
-                    "Access questions: "
-                    + str(
-                        item["possible_access_gaps_to_investigate"]
-                    )
-                )
-
-                st.caption(
-                    "Next contact: "
-                    + str(item["next_contact_point"])
-                )
-
-                show_source(
-                    item["source_id"]
-                )
-
-    else:
-
-        st.info(
-            "No patient journey records found."
-        )
-
-    st.markdown(
-        """
-        <div class="notice">
-        This tool provides general service-navigation
-        information only. It does not diagnose, assess
-        symptoms, determine clinical urgency or replace
-        advice from a qualified health professional.
-        For an emergency, contact local emergency services
-        or go to an appropriate emergency facility.
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-# ==================================================
-# PAGE 2: FIND SERVICES
-# ==================================================
-
-elif page == "Find Services":
-
-    st.header(
-        "Find maternal and newborn services"
-    )
-
-    if services.empty:
-
-        st.warning(
-            "services.csv is missing or empty. "
-            "Add it to the data folder."
-        )
-
-    else:
-
-        f1, f2 = st.columns(2)
-
-        state_options = (
-            ["All states"]
-            + sorted(
-                services["state"]
-                .astype(str)
-                .unique()
-                .tolist()
-            )
-        )
-
-        state = f1.selectbox(
-            "State",
-            state_options
-        )
-
-        query = f2.text_input(
-            "Search services",
-            placeholder="e.g. antenatal, pregnancy registration, postnatal"
-        )
-
-        view = services.copy()
-
-        if state != "All states":
-
-            view = view[
-                view["state"] == state
-            ]
-
-        if query.strip():
-
-            searchable = view.astype(str).agg(
-                " ".join,
-                axis=1
-            )
-
-            view = view[
-                searchable.str.contains(
-                    query.strip(),
-                    case=False,
-                    na=False
-                )
-            ]
-
-        st.caption(
-            f"{len(view)} service record(s)"
-        )
-
-        if view.empty:
-
-            st.info(
-                "No matching services found. "
-                "Try another search term or state."
-            )
-
-        for _, item in view.iterrows():
-
-            with st.expander(
-                f"{item['service_name']} · {item['state']}"
-            ):
-
-                st.write(
-                    item["description"]
-                )
-
-                st.write(
-                    "**Where:** "
-                    + str(item["level_or_setting"])
-                )
-
-                st.write(
-                    "**How to navigate:** "
-                    + str(item["how_to_navigate"])
-                )
-
-                st.write(
-                    "**Intended user:** "
-                    + str(item["intended_user"])
-                )
-
-                st.caption(
-                    item["verification_note"]
-                )
-
-                show_source(
-                    item["source_id"]
-                )
-
-
-# ==================================================
-# PAGE 3: PATIENT JOURNEY
-# ==================================================
-
-elif page == "Patient Journey":
-
-    st.header(
-        "Patient journey map"
-    )
-
-    st.write(
-        """
-        A simplified pathway showing typical service contacts.
-        Actual care plans must be determined by qualified
-        health professionals.
-        """
-    )
-
-    if not journey.empty:
-
-        for i, item in journey.iterrows():
-
-            st.markdown(
-                f"### {i + 1}. {item['stage_name']}"
-            )
-
-            a, b = st.columns(2)
-
-            with a:
-
-                st.write(
-                    "**Expected services**"
-                )
-
-                st.write(
-                    item["expected_services"]
-                )
-
-                st.write(
-                    "**People involved**"
-                )
-
-                st.write(
-                    item["people_involved"]
-                )
-
-            with b:
-
-                st.write(
-                    "**Access gaps to investigate**"
-                )
-
-                st.write(
-                    item["possible_access_gaps_to_investigate"]
-                )
-
-                st.write(
-                    "**Next contact point**"
-                )
-
-                st.write(
-                    item["next_contact_point"]
-                )
-
-            with st.expander(
-                "Evidence and notes"
-            ):
-
-                st.caption(
-                    item["notes"]
-                )
-
-                show_source(
-                    item["source_id"]
-                )
-
-            if i < len(journey) - 1:
-
-                st.markdown(
-                    """
-                    <div style="
-                        text-align:center;
-                        color:#6A8A7F;
-                        font-size:22px;
-                    ">↓</div>
-                    """,
-                    unsafe_allow_html=True
-                )
-
-    else:
-
-        st.warning(
-            "patient_journey.csv is missing or empty."
-        )
-
-
-# ==================================================
-# PAGE 4: REFERRAL GUIDANCE
-# ==================================================
-
-elif page == "Referral Guidance":
-
-    st.header(
-        "Referral navigation"
-    )
-
-    st.markdown(
-        """
-        <div class="notice">
-        Referral examples are for understanding
-        administrative handoffs only. A clinician must
-        decide whether a referral is needed, its urgency
-        and the appropriate destination. Do not delay
-        emergency care to use this tool.
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    if referrals.empty:
-
-        st.warning(
-            "referrals.csv is missing or empty."
-        )
-
-    else:
-
-        for _, item in referrals.iterrows():
-
-            with st.expander(
-                f"{item['from_level']} → "
-                f"{item['to_level_or_facility']}"
-            ):
-
-                st.write(
-                    "**Reason / trigger:** "
-                    + str(item["trigger_or_reason"])
-                )
-
-                st.write(
-                    "**Process:** "
-                    + str(item["process_summary"])
-                )
-
-                st.write(
-                    "**Navigation checklist:** "
-                    + str(item["navigation_checklist"])
-                )
-
-                st.caption(
-                    item["safety_and_scope_note"]
-                )
-
-                show_source(
-                    item["source_id"]
-                )
-
-
-# ==================================================
-# PAGE 5: BENEFITS
-# ==================================================
-
-elif page == "Benefits":
-
-    st.header(
-        "Government benefits and entitlements"
-    )
-
-    st.write(
-        """
-        The entries below summarise programme information.
-        Eligibility, documents, payment values and local
-        availability must be confirmed through current
-        official guidance.
-        """
-    )
-
-    if benefits.empty:
-
-        st.warning(
-            "benefits.csv is missing or empty."
-        )
-
-    else:
-
-        state = st.selectbox(
-            "Filter by state",
-            [
-                "All states",
-                "Karnataka",
-                "Kerala",
-                "Tamil Nadu"
-            ]
-        )
-
-        view = benefits.copy()
-
-        if state != "All states":
-
-            view = view[
-                view["state_coverage"]
-                .astype(str)
-                .str.contains(
-                    state,
-                    case=False,
-                    na=False
-                )
-            ]
-
-        if view.empty:
-
-            st.info(
-                "No benefit records found for this state."
-            )
-
-        for _, item in view.iterrows():
-
-            with st.expander(
-                f"{item['scheme_name']} · "
-                f"{item['state_coverage']}"
-            ):
-
-                st.write(
-                    "**Eligibility summary:** "
-                    + str(item["eligibility_summary"])
-                )
-
-                st.write(
-                    "**Covered services / benefits:** "
-                    + str(item["covered_services_or_benefits"])
-                )
-
-                st.write(
-                    "**Cash amount / value:** "
-                    + str(item["cash_amount_or_value"])
-                )
-
-                st.write(
-                    "**How to access:** "
-                    + str(item["how_to_claim_or_access"])
-                )
-
-                st.caption(
-                    item["verification_note"]
-                )
-
-                show_source(
-                    item["source_id"]
-                )
-
-
-# ==================================================
-# PAGE 6: STATE COMPARISON
-# ==================================================
-
-elif page == "State Comparison":
-
-    st.header(
-        "Karnataka, Kerala and Tamil Nadu"
-    )
-
-    st.write(
-        """
-        Compare selected survey indicators.
-        Values are shown only where a source-backed
-        record is present.
-        """
-    )
-
-    if indicators.empty:
-
-        st.warning(
-            "state_indicators.csv is missing or empty."
-        )
-
-    else:
-
-        round_options = sorted(
-            indicators["survey_round"]
-            .astype(str)
-            .unique()
-            .tolist()
-        )
-
-        round_choice = st.selectbox(
-            "Survey round",
-            round_options
-        )
-
-        metric_options = sorted(
-            indicators[
-                indicators["survey_round"] == round_choice
-            ]["indicator"]
-            .astype(str)
-            .unique()
-            .tolist()
-        )
-
-        if metric_options:
-
-            metric = st.selectbox(
-                "Indicator",
-                metric_options
-            )
-
-            view = indicators[
-                (indicators["survey_round"] == round_choice)
-                & (indicators["indicator"] == metric)
-            ].copy()
-
-            if not view.empty:
-
-                view["value"] = pd.to_numeric(
-                    view["value"],
-                    errors="coerce"
-                )
-
-                chart_data = view.dropna(
-                    subset=["value"]
-                )
-
-                if not chart_data.empty:
-
-                    fig = px.bar(
-                        chart_data,
-                        x="state",
-                        y="value",
-                        text="value",
-                        title=f"{metric} – {round_choice}",
-                        labels={
-                            "value": "Percent",
-                            "state": "State"
-                        }
-                    )
-
-                    fig.update_traces(
-                        texttemplate="%{text:.1f}%",
-                        textposition="outside"
-                    )
-
-                    fig.update_layout(
-                        yaxis_range=[0, 110],
-                        showlegend=False,
-                        margin=dict(
-                            t=55,
-                            b=15,
-                            l=10,
-                            r=10
-                        )
-                    )
-
-                    st.plotly_chart(
-                        fig,
-                        use_container_width=True
-                    )
-
-                else:
-
-                    st.info(
-                        "No numeric values are available "
-                        "for this indicator."
-                    )
-
-                display_columns = [
-                    "state",
-                    "survey_period",
-                    "indicator",
-                    "value",
-                    "definition_or_note",
-                    "source_id"
-                ]
-
-                available_columns = [
-                    col for col in display_columns
-                    if col in view.columns
-                ]
-
-                st.dataframe(
-                    view[available_columns],
-                    use_container_width=True,
-                    hide_index=True
-                )
-
-                st.caption(
-                    """
-                    Do not interpret this chart as a ranking
-                    of health-system quality. Survey periods
-                    and indicator definitions must be checked.
-                    """
-                )
-
-                source_column(view)
-
-            else:
-
-                st.info(
-                    "No source-backed values are currently "
-                    "entered for this combination. Missing "
-                    "values are left blank rather than estimated."
-                )
-
-        else:
-
-            st.info(
-                "No indicators are available for this survey round."
-            )
-
-
-# ==================================================
-# PAGE 7: SOURCES
-# ==================================================
-
-elif page == "Sources":
-
-    st.header(
-        "Research sources"
-    )
-
-    st.write(
-        """
-        Official and institutional references used
-        to prepare the starter dataset.
-        """
-    )
-
-    if sources.empty:
-
-        st.warning(
-            "sources.csv is missing or empty."
-        )
-
-    else:
-
-        for _, item in sources.iterrows():
-
-            with st.container(border=True):
-
-                st.markdown(
-                    f"**{item['title']}**"
-                )
-
-                st.caption(
-                    str(item["publisher"])
-                    + " · "
-                    + str(item["date_or_period"])
-                )
-
-                st.write(
-                    item["relevance"]
-                )
-
-                st.markdown(
-                    f"[Open official source]({item['url']})"
-                )
-
-                st.caption(
-                    "Research note: "
-                    + str(item["caveat"])
-                )
-
-
-# --------------------------------------------------
-# 8. FOOTER
-# --------------------------------------------------
-
-st.markdown("---")
-
-st.caption(
-    """
-    UHC Access-Improvement Prototype ·
-    Research and demonstration tool ·
-    Verify current local services and entitlements
-    before relying on them.
-    """
-)
+    c1.metric("Navigation records", len(D["records"]))
+    c2.metric("Benefits compared", f"{D['comparison']['benefit'].nunique()} x {D['comparison']['state'].nunique()} states")
+    c3.metric("Sources in register", len(SRC))
+
+elif page == "Find help":
+    st.header("Find help")
+    q = st.text_input("Type what you need (for example: register pregnancy, free delivery, cash, ambulance)")
+    state = st.selectbox("State", ["All", "Karnataka", "Kerala", "Tamil Nadu"])
+    msg = boundary_message(q)
+    if msg:
+        st.error(msg)
+    res = search_records(D["records"], q, state)
+    st.caption(f"{len(res)} record(s) found")
+    for r in res.itertuples():
+        record_card(r)
+
+elif page == "Patient journey":
+    st.header("The maternal and newborn journey")
+    st.caption("One-page map: each stage, who helps in person, the digital route and the benefit touchpoint.")
+    st.graphviz_chart(pj.dot(D["pathway"]))
+    with st.expander("Mermaid source (for the report)"):
+        st.code(pj.mermaid(D["pathway"]), language="text")
+    st.dataframe(D["pathway"].drop(columns=["source_ids"]), hide_index=True, use_container_width=True)
+    choice = st.selectbox("See records for a stage", pj.stages(D["pathway"]))
+    for r in pj.records_for_stage(D["records"], choice.split(" ")[0]).itertuples():
+        record_card(r)
+
+elif page == "Referral checklist":
+    st.header("Referral checklist (after a health worker has advised referral)")
+    advised = st.radio("Has a health worker or doctor advised you to go to another facility?", ["Yes", "No / not sure"], horizontal=True)
+    g = rg.guidance(D["referral_checklist"], advised == "Yes")
+    st.info(g["scope"])
+    if g["message"]:
+        st.warning(g["message"])
+    for s in g["steps"]:
+        st.checkbox(s, key=s)
+    st.subheader("Facility types (no named facilities)")
+    st.dataframe(D["facility_types"], hide_index=True, use_container_width=True)
+
+elif page == "Benefit comparison":
+    st.header("JSSK and JSY in Karnataka, Kerala and Tamil Nadu")
+    st.caption("Same eleven fields for each benefit and state. Brackets show verification status and source IDs. 'Not located' means no official source was found on 17 Dec 2026.")
+    b = st.radio("Benefit", bc.BENEFITS, horizontal=True, format_func=lambda x: {"JSSK": "JSSK - free delivery and newborn care", "JSY": "JSY - cash help for institutional delivery"}[x])
+    st.dataframe(bc.wide(D["comparison"], b), use_container_width=True, height=560)
+    st.subheader("Verification status counts")
+    st.dataframe(bc.status_counts(D["comparison"]), use_container_width=True)
+
+elif page == "Get help (online and offline)":
+    st.header("Ways to get help")
+    state = st.selectbox("State", ["Karnataka", "Kerala", "Tamil Nadu"])
+    low_digital = st.checkbox("I do not have a smartphone or internet (show in-person and phone help first)", value=True)
+    df = hr.offline_first(D["help_routes"], state) if low_digital else hr.routes(D["help_routes"], state)
+    st.dataframe(df.drop(columns=["route_id"]), hide_index=True, use_container_width=True)
+    st.caption("Only contacts found in an official source are shown. Karnataka 104 is not shown because its official page could not be verified.")
+
+elif page == "Indicators":
+    st.header("Survey indicators (NFHS)")
+    ind = D["indicators"].copy()
+    ind["value_num"] = pd.to_numeric(ind["value"], errors="coerce")
+    pct = ind[(ind["unit"] == "percent") & (ind["survey_round"] == "NFHS-6") & (ind["area"] == "Total")]
+    code = st.selectbox("Indicator", sorted(pct["indicator_name"].unique()))
+    fig = px.bar(pct[pct["indicator_name"] == code], x="geography", y="value_num", text="value", labels={"value_num": "%", "geography": "State"}, title=f"{code} (NFHS-6, 2023-24)")
+    st.plotly_chart(fig, use_container_width=True)
+    st.subheader("Raichur district baseline (NFHS-5, needs confirmation)")
+    st.dataframe(ind[ind["geography_level"] == "District"][["indicator_name", "value", "unit", "survey_round", "verification_status"]], hide_index=True, use_container_width=True)
+    with st.expander("Full indicator table"):
+        st.dataframe(ind.drop(columns=["value_num"]), hide_index=True, use_container_width=True)
+
+elif page == "Sources and method":
+    st.header("Sources and method")
+    st.markdown("Every record cites IDs from the source register. Status: **Verified** (opened and checked on 17 Dec 2026), **Needs confirmation** (secondary, outdated or not fully opened), **Not located** (no official source found).")
+    st.dataframe(SRC["verification_status"].value_counts().rename("count"), use_container_width=True)
+    st.dataframe(SRC[["source_id", "title", "publisher", "publication_date", "verification_status", "url"]], hide_index=True, use_container_width=True)
+    st.subheader("Synthetic test scenarios")
+    st.dataframe(D["test_scenarios"], hide_index=True, use_container_width=True)

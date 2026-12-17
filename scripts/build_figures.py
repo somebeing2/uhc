@@ -2,6 +2,7 @@
 import pathlib, sys, textwrap
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.fonttype"] = "none"
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 ROOT = pathlib.Path(__file__).resolve().parents[1]

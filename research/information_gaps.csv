@@ -1,6 +1,14 @@
-gap_id,description,why_important,current_status,next_action,priority
-GAP001,"Exact current JSY cash amounts, documents and DBT process in Karnataka, Kerala and Tamil Nadu","Required for accurate comparison and prototype display","Needs confirmation from latest state Government Orders","Obtain and cite current GOs before displaying any amounts","High"
-GAP002,"District- or facility-level real facility directory with verified contacts for Karnataka pathway","Prototype should not present synthetic data as real","Not located; facilities.csv contains synthetic demo rows only","Isolate or remove synthetic rows; do not claim real directory without official source","High"
-GAP003,"Current multilingual / disability-accessible materials and assisted digital pathways for benefits","Digital inclusion analysis","Not located in detail","Record as gap; recommend local facilitation via ASHA/ANM","Medium"
-GAP004,"Live status-tracking URLs and grievance phone numbers for each state","User navigation","Needs confirmation","Direct users to local facility/ASHA; do not invent contacts","Medium"
-GAP005,"District-specific implementation evidence or recent evaluations of JSSK/JSY in the chosen Karnataka setting","Strengthens pathway claims","Limited to state NFHS and WHO ORS case study","Use available verified sources; note limitation","Medium"
+gap_id,description,why_it_matters,status,next_action,owner,priority
+G01,Official IIPS Raichur district NFHS-5 fact sheet values,District setting relies on secondary transcription (S02),Needs confirmation,Download Raichur PDF from rchiips.org or data.gov.in and check 9 values,Kevin Joseph,High
+G02,"Karnataka JSY payment mode, timeline and status tracking",Users cannot check whether cash was paid,Not located,Ask district RCH officer / NHM Karnataka for current JSY guideline or GO,Supervisor / Kevin Joseph,High
+G03,Whether BPL card is required for JSSK in Karnataka,Portal lists BPL card for a universal entitlement,Needs confirmation,Confirm with NHM Karnataka or a PHC medical officer,Kevin Joseph,High
+G04,Current Kerala JSY age condition (19+ vs regardless of age),State page dated 2020 conflicts with 2025 national statement,Needs confirmation,Check latest NHM Kerala guideline,Kevin Joseph,Medium
+G05,Kerala JSSK newborn age limit (30 days vs one year nationally),Affects sick-infant entitlement,Needs confirmation,Check NHM Kerala / national JSSK guideline,Kevin Joseph,Medium
+G06,JSSK/JSY grievance channels and numbers for all three states,Users need a complaint route when charged,Not located,Locate official grievance mechanism (state NHM),Kevin Joseph,High
+G07,Karnataka 104 Arogya Sahayavani official details,Potential phone route; not shown in app,Needs confirmation,Re-open NHM Karnataka page or GO,Kevin Joseph,Medium
+G08,Verified facility directory for Raichur (PHC/CHC/FRU),Prototype cannot show named facilities,Not located,Request official facility list (HMIS / district health office); keep synthetic rows isolated,Athul Krishna V K / Kevin Joseph,Medium
+G09,National NHM JSSK/JSY guideline pages and 17th CRM report,nhm.gov.in did not respond on 17 Dec 2026,Needs confirmation,Retry and add page-level citations,Kevin Joseph,Medium
+G10,Referral completion / feedback data for maternal referrals in Karnataka,Failure point F2 lacks implementation data,Not located,Search HMIS / CRM / district reports; ask supervisor,Sathyanarayana V (on return) / Kevin Joseph,Medium
+G11,Multilingual (Kannada) and disability-accessible benefit materials,Digital inclusion,Not located,Check NHM Karnataka IEC materials; translate prototype text,Team,Medium
+G12,Karnataka state cash top-up (e.g. Prasoothi Araike),Possible state equivalent of TN MRMBS,Not located,Locate official GO / WCD Karnataka page,Kevin Joseph,Low
+G13,Real-user usability testing,Only synthetic walkthroughs done,Not located,Seek supervisor/ethics guidance before any user testing,Supervisor,Medium

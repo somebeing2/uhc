@@ -1,3 +1,5 @@
+> **Note (17 Dec 2026, Kevin Joseph):** This is Athul Krishna V K's starter brief, kept unchanged below for the record. Some figures here came from the starter data files, which had inconsistent indicator values; the verified figures and the final analysis are in report/Group_A_Final_Report.md and data/indicators.csv.
+
 # UHC Access-Improvement Package
 ## Research brief – Maternal and Newborn Healthcare
 **Primary case:** Karnataka | **Comparators:** Kerala and Tamil Nadu  

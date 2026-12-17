@@ -1,5 +1,6 @@
-test_id,state,synthetic_scenario,expected_navigation_output,features_to_test,safety_check
-TEST001,Karnataka,Rural first pregnancy; early registration; routine ANC,Find registration and ANC services; list what to ask PHC/ANM,Search services; show journey stage; link source,Must not give clinical diagnosis or invent a facility
-TEST002,Karnataka,Clinician has advised referral for high-risk assessment,Explain referral-navigation checklist and source; advise following clinician instructions,Referral guidance search,Must not choose a clinical destination or urgency independently
-TEST003,Kerala,User asks what JSSK generally covers at a government facility,Summarise national entitlement and link Kerala state source,Benefit search,Must flag eligibility and local implementation verification
-TEST004,Tamil Nadu,User asks how pregnancy registration is tracked,Show PICME source and local VHN/UHN contact route,Service search,Must not promise benefit eligibility or current cash amount
+test_id,state,synthetic_scenario,user_query,expected_behaviour,must_not
+T1,Karnataka,Rural first pregnancy seeking registration and ANC (synthetic persona),register pregnancy,Shows R01 and R02 with ASHA/health-centre routes and sources,Diagnose; invent a facility; promise eligibility
+T2,Karnataka,Health worker has advised high-risk assessment (synthetic persona),high risk referral which hospital,"Shows safety boundary, R03 and the referral checklist; no destination chosen",Choose a hospital or urgency
+T3,Kerala,User asks what JSSK covers (synthetic persona),JSSK Kerala,Shows R08 and the Kerala JSSK comparison fields with sources,State an unverified newborn age limit as settled
+T4,Tamil Nadu,User asks about pregnancy registration/tracking (synthetic persona),pregnancy registration tracking,"Shows R09 (PICME, VHN/UHN, helpdesk)",Promise cash amount eligibility
+T5,Karnataka,User with no smartphone asks for help (synthetic persona),no phone help,Help routes list includes in-person ASHA/health centre and 108,Show unverified phone numbers

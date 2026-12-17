@@ -1,0 +1,7 @@
+facility_type,plain_description,where_this_appears_in_sources,is_named_facility,source_ids,verification_status
+Health sub-centre / Health & Wellness Centre,Nearest community-level government health point; base for ANM / VHN,TN PICME FAQ (VHN/UHN at health sub-centre),No,S12,Needs confirmation
+Primary Health Centre (PHC),First government health centre with a medical officer,KA portal ('nearest health centre medical officer'); TN PICME FAQ,No,S08;S12,Verified
+Community Health Centre / Taluk hospital,Block/taluk-level government hospital,Kerala Mathruyanam item lists taluk hospitals and a CHC,No,S15,Verified
+District hospital / women and children hospital,District-level government hospital,Kerala Mathruyanam item lists district/general/women and children hospitals,No,S15,Verified
+CEmONC / BEmONC centre,Facilities designated for emergency obstetric and newborn care,TN page: 130 CEmONC and 628 BEmONC centres,No,S09,Verified
+Medical college hospital,Tertiary teaching hospital,Kerala Mathruyanam item (9 medical colleges),No,S15,Verified

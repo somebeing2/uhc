@@ -1,0 +1,67 @@
+benefit,state,field,value,evidence_type,verification_status,source_ids
+JSSK,Karnataka,intended_population,"All categories of pregnant women who give birth in government hospitals, and newborns (state portal); nationally all pregnant women delivering in public institutions and sick infants up to one year",Programme design,Verified,S08;S04
+JSSK,Karnataka,entitlement_or_amount,Free normal or caesarean delivery; free medicines; free lab tests for mother and newborn; free meals 2 days (normal) / 7 days (caesarean); free vehicle home,Programme design,Verified,S08
+JSSK,Karnataka,eligibility_conditions,No income test in national design; state portal says 'holding a mother card issued by the department',Programme design,Verified,S08;S04
+JSSK,Karnataka,documents,"State portal lists BPL card, mother card and confirmation of residence; whether BPL card is actually required for a universal entitlement is unclear",Programme design,Needs confirmation,S08
+JSSK,Karnataka,offline_assisted_route,ASHA worker; medical officer at nearest health centre,Programme design,Verified,S08
+JSSK,Karnataka,online_route,No online application; entitlement delivered at facility,Programme design,Not located,
+JSSK,Karnataka,transport_link,108 Arogya Kavacha (emergency); Nagu Magu drop-back vehicle,Programme design,Verified,S08
+JSSK,Karnataka,status_tracking,No status-tracking route located,Programme design,Not located,
+JSSK,Karnataka,grievance_route,No JSSK-specific grievance channel located for Karnataka,Programme design,Not located,
+JSSK,Karnataka,state_variation,Meal days stated (2/7); Madilu 19-item kit is a separate state in-kind support,Programme design,Verified,S08
+JSSK,Karnataka,implementation_evidence,"FY2024-25: 5,10,341 pregnant women and 69,750 sick infants benefited (MoHFW). NFHS-6: 58.1% of births in public facilities (68.4% rural). NFHS-5 Raichur average out-of-pocket spend per public-facility delivery Rs 6,277 (needs confirmation) despite free-care design",Implementation,Verified,S07;S01;S02
+JSSK,Kerala,intended_population,All pregnant women and newborns (up to 30 days) seeking treatment at government hospitals,Programme design,Verified,S13
+JSSK,Kerala,entitlement_or_amount,Free maternity care incl. caesarean; free diagnostics and medicines; free stay and meals 3 days (normal) / 7 days (caesarean); free blood; transport to hospital and home; OP ticket fee waiver; free care up to 42 days after delivery; free newborn treatment and referral transport,Programme design,Verified,S13
+JSSK,Kerala,eligibility_conditions,Use of government hospital; no income test stated,Programme design,Verified,S13
+JSSK,Kerala,documents,Not stated in source,Programme design,Not located,S13
+JSSK,Kerala,offline_assisted_route,Government hospital; ASHA; NHM State Programme Manager 0471 2301181,Programme design,Verified,S13
+JSSK,Kerala,online_route,No online application; DISHA 1056 phone helpline for information,Programme design,Verified,S17
+JSSK,Kerala,transport_link,Mathruyanam free transport home after delivery (101 government hospitals); KANIV 108 emergency ambulance,Programme design,Verified,S15;S16
+JSSK,Kerala,status_tracking,No status-tracking route located,Programme design,Not located,
+JSSK,Kerala,grievance_route,No JSSK-specific grievance channel located; DISHA 1056 is a general health helpline,Programme design,Needs confirmation,S17
+JSSK,Kerala,state_variation,Newborn coverage stated as up to 30 days versus national sick infants up to one year; meals 3 days (normal),Programme design,Needs confirmation,S13;S04
+JSSK,Kerala,implementation_evidence,"FY2024-25: 4,76,211 pregnant women and 25,662 sick infants benefited (MoHFW). NFHS-6: 34.3% of births in public facilities",Implementation,Verified,S07;S01
+JSSK,Tamil Nadu,intended_population,Pregnant women delivering in public health institutions and sick infants (national design),Programme design,Verified,S04;S09
+JSSK,Tamil Nadu,entitlement_or_amount,"Free delivery, caesarean section, medicines, diagnostics, blood transfusion, diet and free transport",Programme design,Verified,S09
+JSSK,Tamil Nadu,eligibility_conditions,No income test in national design,Programme design,Verified,S04
+JSSK,Tamil Nadu,documents,Not stated on state page; RCH ID (PICME) is used for registration and birth registration,Programme design,Needs confirmation,S09;S12
+JSSK,Tamil Nadu,offline_assisted_route,VHN/UHN; PHC; government hospital,Programme design,Verified,S12;S09
+JSSK,Tamil Nadu,online_route,No online JSSK application; PICME used for pregnancy registration and tracking,Programme design,Verified,S11
+JSSK,Tamil Nadu,transport_link,108 ambulance referral network; JSSK-102 free drop-back (130 vehicles),Programme design,Verified,S09;S10
+JSSK,Tamil Nadu,status_tracking,PICME RCH ID tracks the pregnancy (not the JSSK entitlement itself),Programme design,Needs confirmation,S11;S12
+JSSK,Tamil Nadu,grievance_route,No JSSK-specific grievance channel located,Programme design,Not located,
+JSSK,Tamil Nadu,state_variation,Dedicated 102-JSSK drop-back fleet; 24x7 call centres for high-risk mothers,Programme design,Verified,S10;S09
+JSSK,Tamil Nadu,implementation_evidence,"State page: 4,15,415 mothers and 2,87,759 drop-backs (period not stated); 3,39,966 drop-back cases Apr 2025-Mar 2026; MoHFW FY2024-25: 13,68,660 women (figures differ by source/definition). NFHS-6: 63.6% public-facility births",Implementation,Verified,S09;S10;S07;S01
+JSY,Karnataka,intended_population,Pregnant women from BPL households and SC/ST women,Programme design,Verified,S08;S06
+JSY,Karnataka,entitlement_or_amount,Rs 700 (rural) / Rs 600 (urban) for institutional delivery; Rs 500 for home delivery,Programme design,Verified,S08;S06
+JSY,Karnataka,eligibility_conditions,"High Performing State rule: BPL/SC/ST, delivery in government or accredited private facility, regardless of age and number of children; must hold mother card",Programme design,Verified,S06;S08
+JSY,Karnataka,documents,BPL card; mother card (bank details/payment mode not confirmed),Programme design,Verified,S08
+JSY,Karnataka,offline_assisted_route,ASHA worker; medical officer at nearest health centre,Programme design,Verified,S08
+JSY,Karnataka,online_route,No online application located,Programme design,Not located,
+JSY,Karnataka,transport_link,Linked to institutional delivery; transport via JSSK/108,Programme design,Verified,S08
+JSY,Karnataka,status_tracking,No status-tracking route located,Programme design,Not located,
+JSY,Karnataka,grievance_route,No JSY grievance channel located,Programme design,Not located,
+JSY,Karnataka,state_variation,"State follows national HPS amounts; PMMVY (central) adds Rs 5,000 for first child, average Rs 6,000 with JSY",Programme design,Verified,S06;S04
+JSY,Karnataka,implementation_evidence,"JSY expenditure FY2023-24: Rs 4,391.89 lakh (state-reported to MoHFW)",Implementation,Verified,S06
+JSY,Kerala,intended_population,"BPL women aged 19+ and SC/ST women (state page, 2020)",Programme design,Verified,S14
+JSY,Kerala,entitlement_or_amount,Rs 700 (rural) / Rs 600 (municipal or corporation area) for delivery in government or accredited private hospital; Rs 500 for home delivery,Programme design,Verified,S14;S06
+JSY,Kerala,eligibility_conditions,State page (2020) sets age 19+; national 2025 HPS rule says regardless of age - current Kerala rule needs confirmation,Programme design,Needs confirmation,S14;S06
+JSY,Kerala,documents,Not stated in source,Programme design,Not located,
+JSY,Kerala,offline_assisted_route,Government hospital; ASHA,Programme design,Needs confirmation,S14
+JSY,Kerala,online_route,No online application located,Programme design,Not located,
+JSY,Kerala,transport_link,Linked to institutional delivery; Mathruyanam / 108 for transport,Programme design,Verified,S15;S16
+JSY,Kerala,status_tracking,No status-tracking route located,Programme design,Not located,
+JSY,Kerala,grievance_route,No JSY grievance channel located; DISHA 1056 general helpline,Programme design,Needs confirmation,S17
+JSY,Kerala,state_variation,Age condition (19+) on state page; PMMVY central maternity benefit applies separately,Programme design,Needs confirmation,S14;S04
+JSY,Kerala,implementation_evidence,"JSY expenditure FY2023-24: Rs 1,143.47 lakh (state-reported to MoHFW)",Implementation,Verified,S06
+JSY,Tamil Nadu,intended_population,Eligible pregnant women (state page does not restate criteria; national HPS rule: BPL/SC/ST),Programme design,Needs confirmation,S09;S06
+JSY,Tamil Nadu,entitlement_or_amount,Rs 700 (rural) / Rs 600 (urban),Programme design,Verified,S09;S06
+JSY,Tamil Nadu,eligibility_conditions,National HPS rule applies; state-specific conditions not stated on page,Programme design,Needs confirmation,S06
+JSY,Tamil Nadu,documents,Not stated in source,Programme design,Not located,
+JSY,Tamil Nadu,offline_assisted_route,VHN/UHN; PHC,Programme design,Needs confirmation,S12
+JSY,Tamil Nadu,online_route,No online JSY application located; PICME used for registration,Programme design,Needs confirmation,S11
+JSY,Tamil Nadu,transport_link,Linked to institutional delivery; 108 and JSSK-102 drop-back,Programme design,Verified,S09;S10
+JSY,Tamil Nadu,status_tracking,PICME RCH ID links the pregnancy record; JSY payment tracking not located,Programme design,Needs confirmation,S11
+JSY,Tamil Nadu,grievance_route,No JSY grievance channel located,Programme design,Not located,
+JSY,Tamil Nadu,state_variation,"State top-up: Dr. Muthulakshmi Reddy Maternity Benefit Scheme - Rs 18,000 for first pregnancy (Rs 14,000 cash in 3 instalments + 2 nutrition kits of Rs 2,000), co-branded with PMMVY 2.0",Programme design,Verified,S10
+JSY,Tamil Nadu,implementation_evidence,"3,45,388 mothers benefited (state-reported, as on 31 Mar 2026); JSY expenditure FY2023-24: Rs 2,385.29 lakh",Implementation,Verified,S09;S10;S06

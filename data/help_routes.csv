@@ -1,0 +1,15 @@
+route_id,state,route_type,name,contact_or_place,use_it_for,source_ids,verification_status
+H01,Karnataka,Assisted (in person),ASHA worker,Your village ASHA,"Pregnancy registration, JSY/JSSK/Madilu questions, accompaniment",S08,Verified
+H02,Karnataka,Assisted (in person),"Medical officer, nearest government health centre",Nearest health centre,"Registration, check-ups, JSY eligibility, JSSK entitlements",S08,Verified
+H03,Karnataka,Assisted (in person),Anganwadi centre,Village Anganwadi,Nutrition support for pregnant and breastfeeding women,S08,Verified
+H04,Karnataka,Phone (emergency),108 Arogya Kavacha,Call 108,Free emergency ambulance,S08;S18,Verified
+H05,Karnataka,Facility service,Nagu Magu drop-back vehicle,Ask hospital before discharge,Free ride home for mother and treated infant,S08,Verified
+H06,Kerala,Phone (information),DISHA 1056,Call 1056 or 0471-2552056,Health information and guidance,S17,Verified
+H07,Kerala,Phone (emergency),KANIV 108,Call 108,Free 24x7 emergency ambulance incl. maternal/neonatal emergencies,S16,Verified
+H08,Kerala,Facility service,Mathruyanam,Ask government hospital,Free transport home after delivery,S15,Verified
+H09,Kerala,Phone (programme office),NHM State Programme Manager (JSSK),0471 2301181,JSSK information,S13,Verified
+H10,Tamil Nadu,Assisted (in person),Village / Urban Health Nurse (VHN/UHN),Health sub-centre or PHC,"RCH ID registration, follow-up, benefits",S12,Needs confirmation
+H11,Tamil Nadu,Online,PICME self-registration,https://picme3.tn.gov.in/,Self-registration for RCH ID,S11,Verified
+H12,Tamil Nadu,Phone (portal help),PICME helpdesk,044-22280920 / +91 9489048910,Problems with PICME registration,S11,Verified
+H13,Tamil Nadu,Phone (emergency),108 ambulance,Call 108,Emergency obstetric referral transport,S09,Verified
+H14,Tamil Nadu,Facility service,JSSK-102 drop-back,Ask government hospital,Free ride home for mother and treated infant,S10,Verified

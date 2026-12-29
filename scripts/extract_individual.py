@@ -1,4 +1,4 @@
-"""Extracts Kevin Joseph's individual workbooks (final versions, 17 Dec 2026) into CSVs used by the group package.
+"""Extracts the individual workbooks (final versions, 17 Dec 2026) into CSVs used by the group package.
 Usage: python scripts/extract_individual.py <folder with Kevin_Joseph_*_Final.xlsx>
 Outputs: research/evidence_matrix.csv, research/verification_required.csv, research/individual_source_register.csv,
 research/data_feed.csv, data/benefit_comparison.csv (90 cells, status derived from the evidence rows by the published cell rule)."""
@@ -62,4 +62,11 @@ _, srows = rows(sr, 3)
 write(ROOT / "research" / "individual_source_register.csv", list(srows[0].keys()), [s for s in srows if re.match(r"S\d+", s["ID"])])
 df = openpyxl.load_workbook(SRC / "Kevin_Joseph_Group_Data_Feed_Final.xlsx")["Data_Feed"]
 _, drows = rows(df, 3)
+# Correct the original workbook wording only when it still matches the reviewed text (S02, A05).
+for row in drows:
+    if row["Record ID"] == "DF-01":
+        row["Who is eligible"] = row["Who is eligible"].replace(
+            "other patients can use the scheme on 30 per cent co-payment up to Rs 1.5 lakh a year",
+            "for general patients the government benefit is 30% of the package rate, capped at Rs 1.5 lakh per family per year",
+        )
 write(ROOT / "research" / "data_feed.csv", list(drows[0].keys()), [d for d in drows if d["Record ID"].startswith("DF-")])

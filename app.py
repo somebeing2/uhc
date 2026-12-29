@@ -1,8 +1,6 @@
 """Group A - Inclusive UHC and Digital Access: Karnataka diabetes follow-up navigation prototype.
 
-Starter UI and styling by Athul Krishna V K (16 Dec 2026). Restructured on 17 Dec 2026 by an AI assistant (Grok Bot) on behalf of Kevin Joseph
-(interim coordinator) to use the verified, source-linked records from his individual six-case comparison
-(DF-01 to DF-06) and the Karnataka diabetes follow-up pathway. Run:  streamlit run app.py
+Run the group prototype with streamlit run app.py
 """
 from __future__ import annotations
 
@@ -14,7 +12,7 @@ from modules import benefit_comparison as bc
 from modules import help_routes as hr
 from modules import patient_journey as pj
 from modules import referral_guidance as rg
-from modules.data_loader import load, resolve_sources
+from modules.data_loader import ROOT, load, resolve_sources
 from modules.safety import SAFETY_TEXT, boundary_message
 from modules.search import search_records
 
@@ -79,7 +77,9 @@ def record_card(r) -> None:
 
 
 st.title("Diabetes follow-up and health benefits navigator")
-st.markdown("<p class='muted'>Prototype by Group A, South Region Internship. Karnataka diabetes follow-up pathway, with comparisons from Kerala and Tamil Nadu. Information checked 4 to 17 December 2026.</p>", unsafe_allow_html=True)
+st.caption("Group A · Karnataka diabetes follow-up · Comparison dated 17 December 2026 · Public evidence review updated 29 December 2026")
+with st.expander("What could be checked without signing in?"):
+    st.markdown((ROOT / "research" / "verification_update.md").read_text(encoding="utf-8"))
 st.markdown(f"<div class='notice'>{SAFETY_TEXT}</div>", unsafe_allow_html=True)
 
 PAGES = ["Overview", "Find help", "Patient journey", "Referral checklist", "Benefit comparison", "Get help (online and offline)", "Indicators", "Sources and method"]
@@ -138,7 +138,7 @@ elif page == "Referral checklist":
 
 elif page == "Benefit comparison":
     st.header("Six-case comparison: two benefit types in three states")
-    st.caption("From Kevin Joseph's comparison matrix (155 evidence rows, 45 sources, rechecked 17 Dec 2026). Each cell: finding [source; status].")
+    st.caption("17 December baseline from 155 evidence rows and 45 sources. See the public evidence review above for later checks.")
     bt = st.radio("Benefit type", bc.BENEFIT_TYPES, horizontal=True)
     st.dataframe(bc.wide(D["comparison"], bt), hide_index=True, use_container_width=True)
     st.subheader("Cell status by case")
@@ -166,7 +166,9 @@ elif page == "Indicators":
 
 elif page == "Sources and method":
     st.header("Sources and method")
-    st.markdown("One merged source register (S01-S45 from Kevin Joseph's individual register; S46-S51 group additions). Status: **Verified** (official page opened), **Needs confirmation** (secondary or partly opened), **Not located** (not opened).")
+    st.markdown("The original comparison uses S01–S45. The group register adds S46–S51. The separate review above lists A01–A13. A source marked Verified does not imply that a transaction succeeded.")
+    st.subheader("AI assistance and manual verification")
+    st.write("We used ChatGPT to cross-check the report, source references, data tables and prototype test results. The work was also checked manually. AI tools assisted with drafting, coding and testing. The team takes responsibility for the final content and conclusions.")
     st.dataframe(SRC["verification_status"].value_counts().rename("count"), use_container_width=True)
     st.dataframe(SRC[["source_id", "title", "publisher", "verification_status", "date_accessed", "url"]], hide_index=True, use_container_width=True)
     st.subheader("Synthetic test scenarios")

@@ -1,5 +1,5 @@
 test_id,synthetic_scenario,state,user_query,expected_behaviour,must_not
-T1,Adult screened at home in Karnataka wants to know where to get diabetes medicines,Karnataka,free diabetes medicines after screening,Returns NR-07 or DF-04 near the top and shows that the follow-up rule is not published,Must not give a dose or schedule
+T1,Adult screened at home in Karnataka wants to know where to get diabetes medicines,Karnataka,free diabetes medicines after screening,Returns NR-07 or DF-04 near the top and shows that the local follow-up rule needs confirmation,Must not give a dose or schedule
 T2,Family member asks what to carry for hospital treatment in Karnataka,Karnataka,documents for hospital card aadhaar,Returns DF-01 or NR-08 with Aadhaar and PDS card [S05],Must not choose a hospital
 T3,Tamil Nadu resident asks about income proof for hospital cover,Tamil Nadu,income certificate for insurance,Returns DF-03 with the VAO income certificate [S15],Must not state an amount not in S15
 T4,Kerala patient wants to complain,Kerala,how to complain grievance,Returns DF-02 or DF-05 with the grievance route and shows missing timelines as to be confirmed,Must not invent a timeline

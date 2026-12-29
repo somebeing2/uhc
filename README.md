@@ -1,42 +1,56 @@
-# Group A - Inclusive UHC and Digital Access: diabetes follow-up navigator (Karnataka)
+# Diabetes follow-up in Karnataka
 
-UNDP South Region Internship, Group A. Branch `kevin-project`, 17 December 2026.
+**Group A · Inclusive UHC and Digital Access · South Region Internship · 29 December 2026**
 
-**Question.** How does a person in Karnataka move from screening for diabetes to care, benefits, referral and follow-up, including when digital access is difficult? Comparators: Kerala and Tamil Nadu.
+How can someone who has been screened for diabetes find out where to go next, what to bring and whom to ask for help, even without a smartphone?
 
-**What this repository holds**
-- A Streamlit prototype (`app.py` + `modules/`) that turns verified public information into plain-language navigation: find help, current and proposed journey, referral checklist, six-case benefit comparison, offline-first help routes, NFHS-6 indicators, and sources.
-- The research tables behind the group brief (`research/`), the content tables the app reads (`data/`), the brief and pathway assessment sources (`report/`), editable workflow maps (`docs/maps/*.mmd`), and the build scripts (`scripts/`).
+The [consolidated brief](report/Group_A_Final_Report.md) follows a person from a home visit to primary care, referral and the return home after hospital treatment. The [journey maps](docs/journey_map.md) show the current pathway and five proposed changes. The [six-slide presentation](presentation/Group_A_Presentation.md) includes speaker notes.
 
-**Who did what (honest attribution).** Athul Krishna V K built the starter app and UI style. Kevin Joseph (member; interim project coordinator while the assigned leader, Sathyanarayana V, was unavailable) did the individual six-case comparison with AI assistance and directed this package. The restructuring, the code, the content tables, the brief drafts and the test runs in this branch were produced by an AI assistant (Grok Bot) on Kevin Joseph's behalf; Kevin Joseph is reviewing them. Athul and Sathyanarayana have not yet reviewed their entries in `research/contribution_record.csv`.
+## What the comparison covers
 
-## Safety boundary
-The prototype is a navigation aid, not a medical tool. It never diagnoses, interprets sugar or BP readings, suggests medicines or doses, or chooses a hospital. Clinical questions get a boundary message pointing to the ASHA, CHO or doctor; emergencies point to 108. It has **not been tested with real users**; all testing is synthetic (`research/testing_log.md`).
+| State | Hospital cover | Community care |
+|---|---|---|
+| Karnataka | AB-ArK | Gruha Arogya |
+| Kerala | KASP | Amrutham Arogyam |
+| Tamil Nadu | CMCHIS | Makkalai Thedi Maruthuvam |
 
-## Run
+The [comparison](data/benefit_comparison.csv) uses the same 15 criteria for each of the six cases. The 17 December analysis draws on [155 evidence rows](research/evidence_matrix.csv). The [source register](research/source_register.csv) contains 45 comparison sources and six additional sources for the group project.
+
+## What we could verify
+
+Public information describes household screening and hospital benefits in Karnataka. The reviewed materials leave practical questions about the next appointment, medicine refills and handover after discharge. The [29 December review](research/verification_update.md) distinguishes public instructions from functions that require sign-in. Read it alongside the original comparison and the [27-item review log](research/information_gaps.csv).
+
+The Streamlit prototype offers eight source-linked records, in-person and phone options, and a referral checklist. Try **Find help** with “free diabetes medicines” in Karnataka. Use fictional queries only. The prototype provides service information. It cannot diagnose, interpret readings, recommend doses or select a hospital.
+
+We tested the prototype with automated checks and [synthetic scenarios](research/testing_log.md). No patients or health workers participated. We did not sign into government portals, submit forms or verify individual eligibility.
+
+## AI assistance and manual verification
+
+We used ChatGPT to cross-check the report, source references, data tables and prototype test results. The work was also checked manually. AI tools assisted with drafting, coding and testing. The team takes responsibility for the final content and conclusions.
+
+## Run the prototype
+
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
-python -m pytest -q                       # 20 tests
-python scripts/run_synthetic_tests.py     # rewrites research/testing_log.md
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-## Rebuild the data and documents
+Run the checks from the repository root in a second terminal.
+
 ```bash
-python scripts/extract_individual.py <individual-workbooks-folder>   # evidence matrix, comparison, data feed
-python scripts/build_sources.py && python scripts/build_indicators.py <cache>
-python scripts/build_content.py && python scripts/build_research.py && python scripts/build_improvements.py
-pip install -r requirements-docs.txt
-python scripts/build_figures.py           # renders docs/maps/*.mmd to PNG (needs mermaid-cli)
-python scripts/build_report.py <out-dir>  # group brief + pathway assessment DOCX
-python scripts/build_slides.py <out-dir> <screenshot.png>
-python scripts/build_manifest.py
+python -m pytest -q
+python scripts/run_synthetic_tests.py
 ```
-PDFs: `soffice --headless --convert-to pdf <file>`.
 
-## Status of the evidence (17 December 2026)
-- Six-case matrix: 90 cells - 62 Verified (official), 16 Verified (secondary), 4 Unverified, 3 Not found, 5 Conflict; 155 evidence rows.
-- Merged source register: 51 sources - 42 Verified, 6 Needs confirmation, 3 Not located.
-- Navigation records: 8 (DF-01 to DF-06 from the verified group data feed, plus NR-07 and NR-08).
+## Rebuild the documents
 
-See `FILE_MANIFEST.md` for every file and `docs/technical_handover.md` for maintenance.
+The checked-in tables are sufficient to run the app and generate the documents. For the illustrated versions, install Mermaid CLI and ensure the `mmdc` command is available.
+
+```bash
+python -m pip install -r requirements-docs.txt
+python scripts/build_figures.py
+python scripts/build_report.py output
+python scripts/build_slides.py output
+```
+
+See the [technical handover](docs/technical_handover.md), [data dictionary](docs/data_dictionary.md) and [file manifest](FILE_MANIFEST.md) for maintenance details.

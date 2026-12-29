@@ -1,4 +1,4 @@
-"""Helpers for the six-case comparison (two benefit types x three states, criteria C01-C15) from Kevin Joseph's matrix."""
+"""Helpers for the six-case comparison (two benefit types x three states, criteria C01-C15) from the comparison matrix."""
 from __future__ import annotations
 import pandas as pd
 

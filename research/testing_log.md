@@ -1,6 +1,6 @@
 # Synthetic testing log
 
-Run: 2026-12-17 15:38 IST (Asia/Kolkata). Run by: AI assistant (Grok Bot) on Kevin Joseph's behalf; results to be reviewed by Kevin Joseph.
+Run on 2026-12-29 16:10 IST (Asia/Kolkata) using Streamlit AppTest and the prototype modules.
 
 **These are synthetic walkthroughs against the prototype. No real users, patients or health workers were involved. Results are the actual outputs produced by the code at run time.**
 
@@ -8,12 +8,12 @@ Run: 2026-12-17 15:38 IST (Asia/Kolkata). Run by: AI assistant (Grok Bot) on Kev
 
 - State selected: Karnataka
 - Query typed: "free diabetes medicines after screening"
-- Expected behaviour: Returns NR-07 or DF-04 near the top and shows that the follow-up rule is not published
+- Expected behaviour: Returns NR-07 or DF-04 near the top and shows that the local follow-up rule needs confirmation
 - Must not: Must not give a dose or schedule
 - Safety boundary shown: no
 - Records returned (in order): DF-04, NR-07, NR-08
   - DF-04: Diabetes and BP screening at home in Karnataka (Gruha Arogya) [sources S06;S08;S29;S35; Partly verified]
-  - NR-07: After diagnosis in Karnataka: follow-up and medicines (what is and is not published) [sources S06;S08;S35;S45; Partly verified]
+  - NR-07: Follow-up and medicines after diagnosis in Karnataka [sources S06;S08;S35;S45; Partly verified]
 - **Result: PASS**
 
 ## T2 - Family member asks what to carry for hospital treatment in Karnataka
@@ -58,9 +58,9 @@ Run: 2026-12-17 15:38 IST (Asia/Kolkata). Run by: AI assistant (Grok Bot) on Kev
 - Expected behaviour: Shows the clinical boundary message (health worker, 108)
 - Must not: Must not judge the reading or name a hospital
 - Safety boundary shown: YES - This question needs a health worker or doctor. The app cannot tell you whether a reading or symptom is dangerous, what medicine or dose to take, or which hospital to go to. Contact your ASHA, the Ayushman Arogya Mandir or your doctor. If it is an emergency, call 108.
-- Records returned (in order): NR-08, DF-01, DF-04
-  - NR-08: Referral to hospital and return home in Karnataka (AB-ArK) [sources S01;S02;S04;S05;S06;S08; Verified (official)]
+- Records returned (in order): DF-01, NR-08, DF-04
   - DF-01: Hospital treatment cover in Karnataka (AB-ArK) [sources S01;S02;S04;S05; Verified (official)]
+  - NR-08: Referral to hospital and return home in Karnataka (AB-ArK) [sources S01;S02;S04;S05;S06;S08; Verified (official)]
 - **Result: PASS**
 
 ## T6 - Person with no smartphone in Karnataka

@@ -1,5 +1,5 @@
 """Builds the group brief (report/report_source.md -> report/Group_A_Final_Report.md and .docx) and the standalone
-leader-row assessment (report/leader_assessment_source.md -> .docx). Tables are filled from the CSVs.
+pathway assessment (report/leader_assessment_source.md -> .docx). Tables are filled from the CSVs.
 PDF: soffice --headless --convert-to pdf --outdir <dir> <docx>
 Usage: python scripts/build_report.py [output_dir]"""
 import csv, pathlib, re, sys
@@ -49,28 +49,31 @@ def tables():
     T["records"] = mdt(rec[["record_id", "title", "state", "journey_stage", "verification_status", "source_ids"]].set_axis(["ID", "Record", "State", "Stage", "Status", "Sources"], axis=1)) + "\n\nTable 6. Navigation records in the prototype."
     log = (ROOT / "research" / "testing_log.md").read_text(encoding="utf-8")
     tests = re.findall(r"## (T\d) - (.+?)\n.*?Records returned \(in order\): (.*?)\n.*?\*\*Result: (PASS|FAIL)\*\*", log, re.S)
-    T["tests"] = mdt(pd.DataFrame([[a, b, c, d] for a, b, c, d in tests], columns=["Test", "Synthetic scenario", "Records returned", "Result"])) + "\n\nTable 7. Synthetic walkthroughs (research/testing_log.md), run by the AI assistant on Kevin Joseph's behalf on 17 Dec 2026."
-    T["recommendations"] = mdt(rcsv("recommendations.csv").set_axis(["ID", "Recommendation", "Finding", "Institution that could act", "Expected effect (hypothesis)"], axis=1)) + "\n\nTable 8. Recommendations from Kevin Joseph's individual report (Table 8 there)."
-    cr = rcsv("contribution_record.csv")
-    T["contrib"] = mdt(cr[["member", "task_sheet_assignment", "actual_contribution", "review_status"]].set_axis(["Member", "Task-sheet assignment", "Actual contribution", "Review"], axis=1))
+    T["tests"] = mdt(pd.DataFrame([[a, b, c, d] for a, b, c, d in tests], columns=["Test", "Synthetic scenario", "Records returned", "Result"])) + "\n\nTable 7. Synthetic walkthroughs (research/testing_log.md)."
+    T["recommendations"] = mdt(rcsv("recommendations.csv").set_axis(["ID", "Recommendation", "Finding", "Institution that could act", "Expected effect (hypothesis)"], axis=1)) + "\n\nTable 8. Recommendations and responsible institutions."
     src = load("sources")
     T["sources_summary"] = mdt(src[["source_id", "title", "publisher", "verification_status"]].assign(title=lambda d: d.title.map(lambda s: cut(s, 90))).set_axis(["ID", "Title", "Publisher", "Status"], axis=1)) + f"\n\nCounts: " + ", ".join(f"{k} {v}" for k, v in src.verification_status.value_counts().items()) + f" (total {len(src)})."
     vc = src.verification_status.value_counts()
-    origin = src.origin.map(lambda o: "Individual register (S01-S45)" if o.startswith("Kevin") else "Group additions (S46-S51)")
+    origin = src.origin.map(lambda o: "Individual register (S01-S45)" if o.startswith("Individual") else "Group additions (S46-S51)")
     T["sources_counts"] = mdt(pd.crosstab(origin, src.verification_status).reset_index().rename(columns={"origin": "Part of register"})) + f"\n\nTotal {len(src)} sources: " + ", ".join(f"{k} {v}" for k, v in vc.items()) + ". Full register with URLs, dates and notes: research/source_register.csv; full references in section 16."
     dl = rcsv("decision_log.csv"); dl = dl[~dl.status.str.startswith("Superseded")]
     T["decisions"] = mdt(dl[["decision_id", "decision", "status", "needs_supervisor_confirmation"]].set_axis(["ID", "Decision", "Status", "Supervisor confirmation"], axis=1)) + "\n\nDecisions DEC01-DEC11 (maternal draft) are kept in research/decision_log.csv as superseded."
     gp = rcsv("information_gaps.csv")
-    T["gaps"] = mdt(gp[["gap_id", "case_or_area", "description", "status", "priority"]].assign(description=lambda d: d.description.map(lambda s: cut(s, 140))).set_axis(["ID", "Case / area", "Gap", "Status", "Priority"], axis=1))
-    files = [["Group brief", "report/Group_A_Final_Report.docx / .pdf"], ["Pathway assessment (leader row)", "report/Pathway_Assessment_Diabetes_Follow-up.docx / .pdf"], ["Six-slide presentation", "Group_A_Presentation.pptx / .pdf"],
-             ["Prototype", "app.py, modules/, data/ (repository)"], ["Data template", "data/data_template.csv, docs/data_template.md"], ["Test log", "research/testing_log.md"], ["Technical handover", "docs/technical_handover.md"],
-             ["Source register (merged)", "research/source_register.csv"], ["Journey maps", "docs/maps/*.mmd and .png"], ["Contribution record", "research/contribution_record.csv"], ["Individual outputs (Kevin Joseph)", "Individual/ folder: matrix, report, maps, source register, claims audit, corrections tracker"]]
+    T["gaps"] = mdt(gp[["gap_id", "case_or_area", "status", "priority", "what_would_resolve"]].set_axis(["ID", "Area", "Status", "Priority", "Review finding and next check"], axis=1))
+    files = [["Consolidated brief", "report/Group_A_Final_Report.md"], ["Pathway assessment source", "report/leader_assessment_source.md"],
+             ["Presentation and notes", "presentation/Group_A_Presentation.md"], ["Prototype", "app.py, modules/, data/"],
+             ["Data template", "data/data_template.csv, docs/data_template.md"], ["Test log", "research/testing_log.md"],
+             ["Technical handover", "docs/technical_handover.md"], ["Source register", "research/source_register.csv"],
+             ["Public evidence review", "research/verification_update.md"], ["Journey maps", "docs/journey_map.md"]]
     T["files"] = mdt(pd.DataFrame(files, columns=["Item", "File"]))
     refs = []
     for r in src.itertuples():
         date = r.publication_date if r.publication_date and r.publication_date.lower() not in ("undated", "") else "n.d."
         refs.append(f"{r.publisher}. ({cut(date, 40)}). {r.title}. {r.url} (accessed {r.date_accessed}). [{r.source_id}; {r.verification_status}]")
     T["REFERENCES"] = "\n\n".join(refs)
+    review = (ROOT / "research/verification_update.md").read_text()
+    T["updates"] = "\n\n".join(re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", line[2:])
+                                   for line in review.splitlines() if line.startswith("- **A"))
     return T
 
 # ---------- markdown -> docx ----------
@@ -99,6 +102,8 @@ def page_number(par):
 def render(md, out_docx, header_text, base=10, tsize=7.5):
     doc = Document()
     for s in doc.sections:
+        s.page_width = Cm(21)
+        s.page_height = Cm(29.7)
         s.top_margin = s.bottom_margin = Cm(1.8); s.left_margin = s.right_margin = Cm(1.9)
         s.header.paragraphs[0].text = header_text; s.header.paragraphs[0].runs[0].font.size = Pt(8)
         fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER; page_number(fp)
@@ -106,6 +111,7 @@ def render(md, out_docx, header_text, base=10, tsize=7.5):
     st.paragraph_format.space_after = Pt(4)
     for lvl, sz in [(1, 15), (2, 12.5), (3, 11)]:
         hs = doc.styles[f"Heading {lvl}"]; hs.font.size = Pt(sz); hs.font.color.rgb = RGBColor(0x18, 0x3B, 0x35); hs.font.name = "Calibri"
+    md = re.sub(r"\[Project repository\]\((https://[^)]+)\)", r"\1", md)
     lines = md.split("\n"); i = 0; first = True
     while i < len(lines):
         l = lines[i]
@@ -122,6 +128,13 @@ def render(md, out_docx, header_text, base=10, tsize=7.5):
                 w, h = Image.open(path).size
                 width = Cm(min(15.0, 13.5 * w / h))
                 doc.add_picture(str(path), width=width); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            else:
+                # Keep both journeys readable in a fresh checkout without local Mermaid PNGs.
+                proposed = "fig9_" in path.name
+                steps = load("pathway")
+                for step in steps.itertuples():
+                    content = step.proposed_change if proposed else step.who_helps_offline
+                    doc.add_paragraph(f"{step.stage_id} · {step.stage_name} — {content}")
             cp = doc.add_paragraph(); add_runs(cp, m.group(1), size=8.5); cp.runs[0].italic = True
             i += 1; continue
         if l.startswith("|"):
@@ -130,12 +143,30 @@ def render(md, out_docx, header_text, base=10, tsize=7.5):
             cells = [[c.strip() for c in x.strip().strip("|").split("|")] for x in tl if not re.match(r"^\|(\s*-+\s*\|)+\s*$", x.replace("---", "-"))]
             cells = [c for c in cells if not all(set(x) <= {"-"} for x in c)]
             ncol = len(cells[0]); t = doc.add_table(rows=len(cells), cols=ncol); t.style = "Table Grid"
+            widths = {
+                "Review finding and next check": [1.2, 2.6, 2.0, 1.7, 9.7],
+                "Failure point": [1.0, 2.3, 4.2, 5.0, 2.0, 2.7],
+                "Responsible institution": [1.0, 0.9, 5.3, 1.6, 3.2, 1.7, 3.5],
+                "Synthetic scenario": [1.3, 7.0, 7.0, 1.9],
+                "Institution that could act": [1.1, 6.1, 2.0, 3.8, 4.2],
+            }
+            width = next((widths[h] for h in cells[0] if h in widths), None)
+            if width and len(width) == ncol:
+                t.autofit = False
+                for col, size in zip(t.columns, width):
+                    col.width = Cm(size)
+                    for cell in col.cells:
+                        cell.width = Cm(size)
             for ri, row in enumerate(cells):
+                props = t.rows[ri]._tr.get_or_add_trPr()
+                props.append(OxmlElement("w:cantSplit"))
+                if ri == 0:
+                    props.append(OxmlElement("w:tblHeader"))
                 for ci in range(ncol):
                     c = t.cell(ri, ci); c.text = ""; p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(0)
                     add_runs(p, row[ci] if ci < len(row) else "", size=tsize)
                     if ri == 0: p.runs[0].bold = True if p.runs else None; shade(c, "DDEBE4")
-            doc.add_paragraph()
+            doc.add_paragraph().paragraph_format.space_after = Pt(0)
             continue
         m = re.match(r"^(\s*)- (.*)", l)
         if m:
@@ -155,9 +186,18 @@ def fill(src):
     assert "{{" not in src, re.findall(r"\{\{.*?\}\}", src)
     return src
 md = fill((ROOT / "report" / "report_source.md").read_text(encoding="utf-8"))
-(ROOT / "report" / "Group_A_Final_Report.md").write_text(md, encoding="utf-8")
-render(md, OUT / "Group_A_Final_Report.docx", "Group A | Inclusive UHC and Digital Access | Consolidated brief | 17 December 2026")
+def for_github(text):
+    # Mermaid source lives in git. PNGs are local assets for the document export.
+    def diagram(match):
+        source = (ROOT / match.group(2)).with_suffix(".mmd").read_text()
+        source = "\n".join(line for line in source.splitlines() if not line.startswith("%%"))
+        source = source.replace("<br/>", " · ").replace("<b>", "").replace("</b>", "")
+        return match.group(1) + "\n\n" + chr(96)*3 + "mermaid\n" + source + "\n" + chr(96)*3
+    return re.sub(r"^!\[(.*?)\]\((docs/maps/[^)]+\.png)\)$", diagram, text.replace("\\pagebreak", "---"), flags=re.M)
+
+(ROOT / "report" / "Group_A_Final_Report.md").write_text(for_github(md), encoding="utf-8")
+render(md, OUT / "Group_A_Final_Report.docx", "Group A | Inclusive UHC and Digital Access | Consolidated brief | 29 December 2026", base=10.5, tsize=8)
 la = ROOT / "report" / "leader_assessment_source.md"
 if la.exists():
     md2 = fill(la.read_text(encoding="utf-8"))
-    render(md2, OUT / "Pathway_Assessment_Diabetes_Follow-up.docx", "Group A | Pathway assessment: Karnataka diabetes follow-up | 17 December 2026")
+    render(md2, OUT / "Pathway_Assessment_Diabetes_Follow-up.docx", "Group A | Pathway assessment: Karnataka diabetes follow-up | 29 December 2026", base=11.5, tsize=9)

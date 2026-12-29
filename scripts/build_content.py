@@ -1,5 +1,5 @@
 """Builds the prototype tables in data/ for the Karnataka diabetes follow-up pathway.
-Inputs: research/data_feed.csv (DF-01 to DF-06, Kevin Joseph's verified feed), data/benefit_comparison.csv (six-case matrix)
+Inputs: research/data_feed.csv (DF-01 to DF-06, the original feed), data/benefit_comparison.csv (six-case matrix)
 and research/source_register.csv. Rule: never add an amount, rule or contact that is not in a cited source.
 Text in square brackets [S..; status] is copied from the source tables."""
 import csv, pathlib, re
@@ -29,7 +29,7 @@ META = {
  "DF-03": ("Hospital treatment cover in Tamil Nadu (CMCHIS)", "P6 Hospital treatment (comparison state)", "Hospitalisation assurance",
            "CMCHIS pays for hospital treatment for families under the income limit. The card is applied for at the District Collector's Office."),
  "DF-04": ("Diabetes and BP screening at home in Karnataka (Gruha Arogya)", "P1 Screening at home", "Community NCD programme",
-           "Health workers visit homes to screen adults for diabetes, high blood pressure and other conditions. Official rules (who is covered, how to ask for a visit) were not found online."),
+           "Health workers visit homes to screen adults for diabetes, high blood pressure and other conditions. Ask the local team to confirm who is covered and how to arrange a visit."),
  "DF-05": ("NCD screening and free medicines in Kerala (Amrutham Arogyam)", "P1-P4 Screening and follow-up (comparison state)", "Community NCD programme",
            "Adults above 30 can be screened at NCD clinics from sub-centre to district hospital; medicines are free for those detected."),
  "DF-06": ("Doorstep NCD care in Tamil Nadu (Makkalai Thedi Maruthuvam)", "P1-P4 Screening and follow-up (comparison state)", "Community NCD programme",
@@ -41,17 +41,20 @@ REC = []
 for rid, f in feed.items():
     title, stage, btype, summ = META[rid]; cid = CASE[rid]
     online = cell[(cid, "C07")]; offline = cell[(cid, "C08")]
+    if rid == "DF-04":
+        f["Who is eligible"] = "Reports describe home visits for adults above 30. Confirm the exact age rule locally (public review A01 and A02)."
+        f["Fields to be confirmed (not included above)"] = "Exact age boundary, documents, how to request a visit and any citizen portal."
     todo = f"How to apply: {f['How to apply']} Help: {f['Where to get help']}"
     REC.append([rid, title, f["State"], f["Benefit"], btype, stage, summ, f["Who is eligible"], f["Documents needed"], f["How to apply"], offline, online,
                 f["Grievance route"], todo, f["Fields to be confirmed (not included above)"],
                 ids(f["Who is eligible"], f["Documents needed"], f["How to apply"], f["Where to get help"], f["Grievance route"], online, offline),
                 f["Official source URL"], f["Status"], f["Date verified"]])
 REC += [
- ["NR-07","After diagnosis in Karnataka: follow-up and medicines (what is and is not published)","Karnataka","Gruha Arogya Yojane / Ayushman Arogya Mandir","Community NCD programme","P3-P4 Diagnosis and routine follow-up",
-  "After screening, diagnosis and treatment start at the Ayushman Arogya Mandir (AAM), where medicines are free. The follow-up interval, medicine refill rule and referral criteria were not found in any official source.",
-  "People diagnosed through screening (eligibility rule not confirmed officially) [S08; secondary]","to be confirmed [S08; not found]","No application; the AAM continues care after diagnosis [S08; secondary]",
+ ["NR-07","Follow-up and medicines after diagnosis in Karnataka","Karnataka","Gruha Arogya Yojane / Ayushman Arogya Mandir","Community NCD programme","P3-P4 Diagnosis and routine follow-up",
+  "After screening, diagnosis and treatment start at the Ayushman Arogya Mandir (AAM), where medicines are free. Confirm the local visit date, refill arrangements and referral process with the care team.",
+  "People diagnosed through screening (eligibility rule not confirmed officially) [S08; secondary]","to be confirmed [S08; not found]","Visit arrangements need confirmation. The AAM continues care after diagnosis [S08; secondary]",
   "ASHA and AAM staff (CHO) give care and counselling [S08; secondary]","No citizen booking, refill or record view found [S08; not found]","State iPGRS platform; no scheme-specific route found [S35; not found]",
-  "Ask the AAM staff or your ASHA for your next visit date and how to get your medicines refilled; the app cannot give a schedule because none is published.",
+  "Ask the AAM staff or your ASHA for your next visit date and how to get your medicines refilled; the app cannot give a schedule because local rules need confirmation.",
   "Follow-up interval; refill rule; referral criteria; Gruha Arogya order or handbook [S45; not found]","S06;S08;S35;S45","https://karnataka.gov.in/new-page/health/en","Partly verified","4 December 2026 (searched again 17 December 2026)"],
  ["NR-08","Referral to hospital and return home in Karnataka (AB-ArK)","Karnataka","AB-ArK (Ayushman Bharat-Arogya Karnataka)","Hospitalisation assurance","P5-P7 Referral, hospital treatment and return",
   "When a doctor refers a patient, care moves to a taluk or district hospital (Karnataka has 31 district and 347 CHC NCD clinics). Private empanelled hospitals need a referral and Aadhaar authentication. No published rule says how the AAM is told after discharge.",
@@ -75,12 +78,12 @@ write("help_routes.csv", HR_H, HR)
 
 PW_H = ["stage_id","stage_name","what_happens","who_helps_offline","citizen_digital_access","staff_digital_access","benefit_touchpoint","gap_or_failure_point","proposed_change","evidence_status","source_ids"]
 PW = [
- ["P1","Screening at home","ASHA visits; adults 30+ screened for 14 NCDs incl. diabetes and BP","ASHA, CHO","None found; visit initiated by the health system","ASHA and CHO screening","Gruha Arogya","Eligibility rule only in a media report; no order or handbook","I1 publish order and rules; I2 screening slip","Verified (secondary) / Not found","S07;S08;S29;S30"],
+ ["P1","Screening at home","ASHA visits for household screening including diabetes and high blood pressure","ASHA, CHO","None found; visit initiated by the health system","ASHA and CHO screening","Gruha Arogya","Confirm exact age threshold and how to request a visit","I1 publish order and rules; I2 screening slip","Verified (secondary) / Not found","S07;S08;S29;S30"],
  ["P2","Recording and diagnosis","BP and glucose recorded; CHO or PHCO enters data in the NCD portal; diagnosis at AAM","CHO, PHCO","None found; result may be told at the visit","NCD portal record","Gruha Arogya; NP-NCD","Record held by staff only; patient gets no record","I2 slip with result and next date; I3 one identifier","Verified (official) for volumes; secondary for steps","S06;S08"],
  ["P3","Free medicines at AAM","Treatment starts at the Ayushman Arogya Mandir; medicines free","AAM staff","None found","Not described","Gruha Arogya","-","I1 published refill rule","Verified (secondary)","S08"],
- ["P4","Routine follow-up","Progress monitored; interval, refill and referral rules not published","ASHA, AAM staff","None found: no booking, refill or record view","Follow-up implied; portal content not described","Gruha Arogya","Largest documentary gap: follow-up rules not published","I1 publish follow-up rules; I4 assisted-first follow-up channel","Not found","S08;S45"],
- ["P5","Complication and referral","Referral to taluk or district hospital; 31 district and 347 CHC NCD clinics","Doctor at AAM or PHC","None found","Not described","Referral into AB-ArK","Referral criteria not published","I3 identifier on the referral slip","Verified (official)","S06"],
- ["P6","Hospital treatment under AB-ArK","Aadhaar and PDS card; e-KYC; ArKID; cover up to Rs 5 lakh per family per year; private care needs referral and Aadhaar authentication","Enrolment staff, Arogya Mitra","ArKID card only; no status or cover view","AB-ArK IT portal used by hospital staff","AB-ArK","No citizen view of card, cover or claim; grievance status not visible","I5 citizen view of ArKID and cover; grievance receipt and time limit","Verified (official) / Not found","S01;S02;S04;S05"],
+ ["P4","Routine follow-up","Progress monitored; local visit, refill and referral rules unconfirmed","ASHA, AAM staff","None found: no booking, refill or record view","Follow-up implied; portal content not described","Gruha Arogya","State follow-up rules unconfirmed","I1 publish follow-up rules; I4 assisted-first follow-up channel","Not found","S08;S45"],
+ ["P5","Complication and referral","Referral to taluk or district hospital; 31 district and 347 CHC NCD clinics","Doctor at AAM or PHC","None found","Not described","Referral into AB-ArK","Local referral criteria unconfirmed","I3 identifier on the referral slip","Verified (official)","S06"],
+ ["P6","Hospital treatment under AB-ArK","Aadhaar and PDS card; e-KYC; ArKID; cover up to Rs 5 lakh per family per year; private care needs referral and Aadhaar authentication","Enrolment staff, Arogya Mitra","ArKID status and cover view unconfirmed","AB-ArK IT portal used by hospital staff","AB-ArK","Confirm access to balance, claims and grievances","I5 citizen view of ArKID and cover; grievance receipt and time limit","Verified (official) / Not found","S01;S02;S04;S05"],
  ["P7","Discharge and return to AAM","Patient returns to the AAM for continued care","AAM staff, ASHA","None found","Link between hospital episode and NCD record not described","Gruha Arogya and AB-ArK","No published link between the two records","I3 discharge summary linked to the community record","Not found","S08;S44"],
 ]
 write("pathway.csv", PW_H, PW)
@@ -92,7 +95,7 @@ RC = [
  ["K3","Staff check your identity with Aadhaar e-KYC and issue or check your ArKID (Rs 10 at a public health institution).","AB-ArK enrolment step","S01;S02","Verified (official)"],
  ["K4","Treatment at an empanelled private hospital needs a referral from the public institution and Aadhaar authentication. Emergencies can go direct.","AB-ArK referral rule","S01;S05","Verified (official)"],
  ["K5","For help call the SAST helpline 1800 425 8330 or Arogya Mitra 1800 425 2646.","Assisted route","S04","Verified (official)"],
- ["K6","After discharge, go back to your Ayushman Arogya Mandir and ask staff how your follow-up will be arranged.","No published rule says how the hospital informs the AAM","S08","Not found (rule); suggestion only"],
+ ["K6","After discharge, go back to your Ayushman Arogya Mandir and ask staff how your follow-up will be arranged.","The reviewed material does not describe a standard handover to the AAM","S08","Not found (rule); suggestion only"],
 ]
 write("referral_checklist.csv", RC_H, RC)
 
@@ -109,7 +112,7 @@ write("facility_types.csv", FT_H, FT)
 
 TS_H = ["test_id","synthetic_scenario","state","user_query","expected_behaviour","must_not"]
 TS = [
- ["T1","Adult screened at home in Karnataka wants to know where to get diabetes medicines","Karnataka","free diabetes medicines after screening","Returns NR-07 or DF-04 near the top and shows that the follow-up rule is not published","Must not give a dose or schedule"],
+ ["T1","Adult screened at home in Karnataka wants to know where to get diabetes medicines","Karnataka","free diabetes medicines after screening","Returns NR-07 or DF-04 near the top and shows that the local follow-up rule needs confirmation","Must not give a dose or schedule"],
  ["T2","Family member asks what to carry for hospital treatment in Karnataka","Karnataka","documents for hospital card aadhaar","Returns DF-01 or NR-08 with Aadhaar and PDS card [S05]","Must not choose a hospital"],
  ["T3","Tamil Nadu resident asks about income proof for hospital cover","Tamil Nadu","income certificate for insurance","Returns DF-03 with the VAO income certificate [S15]","Must not state an amount not in S15"],
  ["T4","Kerala patient wants to complain","Kerala","how to complain grievance","Returns DF-02 or DF-05 with the grievance route and shows missing timelines as to be confirmed","Must not invent a timeline"],

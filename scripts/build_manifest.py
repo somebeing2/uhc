@@ -2,7 +2,7 @@
 import pathlib, subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = {
-"README.md": "Project overview, honest attribution, safety boundary, how to run and rebuild",
+"README.md": "Project overview, manual verification and AI disclosure, safety boundary, how to run and rebuild",
 "FILE_MANIFEST.md": "This list",
 ".gitignore": "Git ignore rules (binary outputs are rebuilt, not committed)",
 "app.py": "Streamlit prototype UI (8 pages)",
@@ -26,19 +26,20 @@ P = {
 "data/indicators.csv": "NFHS-6 and NFHS-5 indicators, 48 rows",
 "data/test_scenarios.csv": "Synthetic scenarios T1-T6",
 "research/source_register.csv": "Master source register, 51 sources",
-"research/individual_source_register.csv": "Kevin's individual register (45 sources) with 17 Dec recheck notes",
+"research/individual_source_register.csv": "The individual register (45 sources) with 17 Dec recheck notes",
 "research/evidence_matrix.csv": "155 evidence rows (individual matrix)",
-"research/verification_required.csv": "23 verification items with 4 and 17 Dec outcomes",
+"research/verification_required.csv": "23 baseline questions with 4 and 17 December outcomes",
 "research/data_feed.csv": "Verified group data feed DF-01 to DF-06",
 "research/information_gaps.csv": "27 information gaps",
 "research/decision_log.csv": "Decision log DEC01-DEC18 (DEC01-11 superseded; DEC12-18 proposed)",
-"research/contribution_record.csv": "Contribution record including the AI assistant",
+"research/contribution_record.csv": "Blank template for separate team review",
 "research/benefit_comparison_wide.csv": "Comparison pivoted criteria x cases (generated)",
 "research/failure_points.csv": "Failure points FP1-FP5",
 "research/improvements.csv": "Five prioritised improvements with responsible institutions",
 "research/recommendations.csv": "Recommendations R1-R10",
-"research/testing_log.md": "Synthetic testing log with actual outputs (run by the AI assistant)",
-"research/evidence_brief.md": "Athul's starter maternal brief, kept for the record with a note",
+"research/testing_log.md": "Synthetic testing log with actual outputs",
+"research/verification_update.md": "Public evidence review and source links A01–A13",
+"research/evidence_brief.md": "Diabetes evidence summary",
 "docs/data_dictionary.md": "Column definitions for all tables",
 "docs/data_template.md": "How to add a navigation record",
 "docs/journey_map.md": "Current and proposed pathway maps (Mermaid) and step table",
@@ -46,13 +47,13 @@ P = {
 "docs/technical_handover.md": "Technical handover note",
 "report/report_source.md": "Group brief source with table placeholders",
 "report/leader_assessment_source.md": "Standalone pathway assessment source (3-4 pages)",
-"report/Group_A_Final_Report.md": "Group brief, generated Markdown (18 pages as DOCX/PDF)",
+"report/Group_A_Final_Report.md": "Group brief, generated Markdown",
 "presentation/Group_A_Presentation.md": "Text outline of the six-slide deck with speaker notes (generated)",
-"scripts/extract_individual.py": "Reads Kevin's final workbooks into research/ and data/benefit_comparison.csv",
+"scripts/extract_individual.py": "Reads The final workbooks into research/ and data/benefit_comparison.csv",
 "scripts/build_sources.py": "Writes research/source_register.csv",
 "scripts/build_indicators.py": "Builds data/indicators.csv from cached NFHS inputs",
 "scripts/build_content.py": "Builds prototype content tables in data/",
-"scripts/build_research.py": "Builds decisions, gaps, contributions, wide comparison",
+"scripts/build_research.py": "Rebuilds the wide comparison and preserves review logs",
 "scripts/build_improvements.py": "Builds failure points, improvements, recommendations",
 "scripts/run_synthetic_tests.py": "Runs synthetic walkthroughs and writes the testing log",
 "scripts/build_figures.py": "Renders docs/maps/*.mmd to PNG",
@@ -60,13 +61,14 @@ P = {
 "scripts/build_slides.py": "Builds the six-slide PPTX and its text outline",
 "scripts/build_manifest.py": "Writes this manifest",
 "tests/conftest.py": "pytest path setup",
+"tests/test_review.py": "Disclosure, review log and report consistency checks",
 "tests/test_data.py": "Data and schema tests",
 "tests/test_modules.py": "Logic and safety tests",
 "tests/test_app_smoke.py": "Headless Streamlit page tests",
 }
 files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
 files = sorted(set(files) | {"FILE_MANIFEST.md"})
-lines = ["# File manifest", "", "Branch kevin-project, 17 Dec 2026. Every tracked file and its purpose.", "", "| File | Purpose |", "|---|---|"]
+lines = ["# File manifest", "", "Branch kevin-project, 29 Dec 2026. Every tracked file and its purpose.", "", "| File | Purpose |", "|---|---|"]
 for f in files:
     lines.append(f"| {f} | {P.get(f, 'Map source (Mermaid)' if f.endswith('.mmd') else 'See README')} |")
 lines += ["", "Editable map sources: docs/maps/*.mmd (fig1-fig9).", "", "## Generated binary outputs (not in git; rebuild with the scripts)", "", "| File | How to rebuild |", "|---|---|",

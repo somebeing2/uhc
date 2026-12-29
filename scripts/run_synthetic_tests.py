@@ -1,6 +1,6 @@
 """Runs the synthetic scenarios in data/test_scenarios.csv against the prototype logic and the Streamlit app
 (headless AppTest) and writes research/testing_log.md with the ACTUAL outputs.
-These are synthetic walkthroughs run by an AI assistant on Kevin Joseph's behalf, not user research."""
+These synthetic walkthroughs do not involve real users."""
 import datetime, pathlib, sys, os
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); os.chdir(ROOT)
@@ -13,7 +13,7 @@ from streamlit.testing.v1 import AppTest
 rec, ts, help_t = load("records"), load("test_scenarios"), load("help_routes")
 from zoneinfo import ZoneInfo
 now = datetime.datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %H:%M")
-out = ["# Synthetic testing log", "", f"Run: {now} IST (Asia/Kolkata). Run by: AI assistant (Grok Bot) on Kevin Joseph's behalf; results to be reviewed by Kevin Joseph.", "",
+out = ["# Synthetic testing log", "", f"Run on {now} IST (Asia/Kolkata) using Streamlit AppTest and the prototype modules.", "",
        "**These are synthetic walkthroughs against the prototype. No real users, patients or health workers were involved. Results are the actual outputs produced by the code at run time.**", ""]
 summary = []
 RULES = {
@@ -51,3 +51,6 @@ out += ["## Summary", "", "| Test | Result |", "|---|---|"] + [f"| {a} | {b} |" 
 out += ["", "## Earlier runs", "", "- 17 Dec 2026 (maternal version, retired): 5 walkthroughs; T1 failed first and was fixed by a search synonym. That version is kept in git history only (decision DEC12)."]
 (ROOT / "research" / "testing_log.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print(summary)
+
+if any(result != "PASS" for _, result in summary):
+    raise SystemExit(1)

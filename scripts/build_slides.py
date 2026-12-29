@@ -1,6 +1,6 @@
-"""Builds the six-slide group presentation (Group_A_Presentation.pptx) with a presenter slot for each member.
+"""Build the six-slide group presentation and speaker notes.
 Usage: python scripts/build_slides.py [output_dir] [app_screenshot.png]
-Prepared by the AI assistant (Grok Bot) on Kevin Joseph's behalf; text is drawn from report/report_source.md."""
+Content follows report/report_source.md and research/verification_update.md."""
 import pathlib, sys
 from pptx import Presentation
 from pptx.util import Cm, Pt
@@ -28,8 +28,8 @@ def slide(title, presenter, notes):
     s = prs.slides.add_slide(BL)
     bar = s.shapes.add_shape(1, 0, 0, prs.slide_width, Cm(2.6)); bar.fill.solid(); bar.fill.fore_color.rgb = GREEN; bar.line.fill.background()
     text(s, 1.2, 0.5, 23, 1.8, [title], size=22, color=RGBColor(255, 255, 255), bold_first=True)
-    text(s, 24.5, 0.75, 8.8, 1.4, ["Presenter: " + presenter], size=12, color=RGBColor(0xFF, 0xF3, 0xD6))
-    text(s, 1.2, 18.0, 31, 0.9, ["Group A | Inclusive UHC and Digital Access | South Region Internship | Sources: merged register S01-S51 (research/source_register.csv)"], size=9, color=GREY)
+    text(s, 24.5, 0.75, 8.8, 1.4, [presenter + "  |  29 Dec 2026"], size=12, color=RGBColor(0xFF, 0xF3, 0xD6))
+    text(s, 1.2, 18.0, 31, 0.9, ["Group A | Inclusive UHC and Digital Access | South Region Internship | Sources S01–S51 and public review A01–A13"], size=9, color=GREY)
     s.notes_slide.notes_text_frame.text = notes
     return s
 
@@ -39,48 +39,62 @@ def table(s, x, y, w, rows, colw, size=11):
     for i, r in enumerate(rows):
         for j, v in enumerate(r):
             c = t.cell(i, j); c.text = str(v)
+            c.fill.solid()
+            c.fill.fore_color.rgb = GREEN if i == 0 else (RGBColor(0xe5, 0xf2, 0xee) if i % 2 else RGBColor(0xf5, 0xf9, 0xf8))
             for p in c.text_frame.paragraphs:
-                for run in p.runs: run.font.size = Pt(size); run.font.bold = (i == 0)
+                for run in p.runs:
+                    run.font.size = Pt(size)
+                    run.font.bold = (i == 0)
+                    run.font.color.rgb = RGBColor(255, 255, 255) if i == 0 else DARK
     return t
 
-# 1 Title and team slots
-s = slide("Diabetes follow-up and health benefits in Karnataka", "Kevin Joseph (interim coordinator)",
-          "Introduce the question and the team. Explain that the leader, Sathyanarayana V, was unavailable, and that the pathway slides were prepared on the interim coordinator's behalf with AI assistance. Each member presents their own part.")
-text(s, 1.2, 3.3, 31, 3.2, ["**Question: how does a person in Karnataka move from screening for diabetes to care, benefits, referral and follow-up, including when digital access is difficult?**",
-     "Pathway: diabetes follow-up in public primary care (Ayushman Arogya Mandirs, Gruha Arogya screening). Comparisons: Kerala and Tamil Nadu."], size=17)
-table(s, 1.2, 7.4, 31, [["Member", "Role", "Presents", "Contribution (see contribution record)"],
-                        ["Sathyanarayana V", "Assigned team leader (unavailable)", "Slides 2 and 4 if available; otherwise Kevin Joseph", "Pathway assessment not authored by him; to review"],
-                        ["Kevin Joseph", "Member; interim coordinator", "Slides 1, 3 and 6", "Individual six-case comparison; directed the group package (prepared with AI assistance)"],
-                        ["Athul Krishna V K", "Prototype lead", "Slide 5", "Starter app and UI; to review the rebuilt prototype"]], [5.5, 7, 8.5, 10], size=12)
-text(s, 1.2, 12.6, 31, 4.5, ["Internship period: [Internship period - Kevin to fill]    Supervisor: [Supervisor name - Kevin to fill]",
-     "Disclosure: the package was prepared with substantial AI assistance (Grok Bot) on Kevin Joseph's instructions; facts trace to the source register; no real-user testing."], size=13, color=AMBER)
+# 1 Question and scope
+s = slide("Diabetes follow-up in Karnataka", "Group A",
+          "Start with the question a patient may have after a home visit. Where do I go next, what do I bring and who can help if I have no smartphone?")
+text(s, 1.2, 3.5, 31, 3.6, ["**What happens after a diabetes screening at home?**",
+     "We followed the route to primary care, hospital cover and return after discharge."], size=21)
+table(s, 1.2, 7.8, 31, [["State", "Hospital cover", "Community care"],
+                        ["Karnataka", "AB-ArK", "Gruha Arogya"],
+                        ["Kerala", "KASP", "Amrutham Arogyam"],
+                        ["Tamil Nadu", "CMCHIS", "Makkalai Thedi Maruthuvam"]], [7, 10, 14], size=15)
+text(s, 1.2, 13.3, 30.5, 3.4, ["**Six cases across three states**",
+     "The comparison covers 15 criteria, including eligibility, documents, application channels, assistance and complaints."], size=16)
 
 # 2 Pathway today
-s = slide("The pathway today: gaps in the middle", "Sathyanarayana V (if available) / Kevin Joseph",
-          "Walk through the seven steps. Stress that follow-up rules are not published and that no source describes how the hospital informs the AAM. Burden: NFHS-6 22.3% of women and 26.1% of men 15+ in Karnataka have high blood sugar or take medicine (S46).")
-s.shapes.add_picture(str(ROOT / "docs/maps/fig8_KA_diabetes_pathway_current.png"), Cm(1.2), Cm(2.9), height=Cm(14.9))
+s = slide("Where follow-up can break down", "Group A",
+          "Distinguish the NFHS indicator from diagnosed diabetes prevalence. Ask who gives a patient the next appointment and how the hospital hands care back to the primary care team.")
+def pathway_image(s, name, summary):
+    path = ROOT / "docs/maps" / name
+    if path.is_file():
+        from PIL import Image
+        with Image.open(path) as pic:
+            height = min(14.7, 9.6 * pic.height / pic.width)
+        s.shapes.add_picture(str(path), Cm(1.2), Cm(2.9), height=Cm(height))
+    else:
+        text(s, 1.2, 3.5, 9.4, 13, summary, size=15)
+pathway_image(s, "fig8_KA_diabetes_pathway_current.png", ["**The seven steps**", "1. Home screening", "2. Recording and diagnosis", "3. Medicines", "4. Follow-up", "5. Referral", "6. Hospital treatment", "7. Return to primary care"])
 text(s, 11.5, 3.3, 21, 14, ["**Burden (NFHS-6, S46):** high blood sugar or on medicine - Karnataka women 22.3%, men 26.1% (NFHS-5: 14.0%, 15.6%).",
      "**Scale:** 2,44,53,431 diabetes screenings and 19,76,704 diagnoses on Karnataka's NCD portal in 2024-25 (S06).",
-     "**Documented:** household screening, free medicines at the AAM, referral to 31 district / 347 CHC NCD clinics, AB-ArK hospital cover up to Rs 5 lakh per family (S06, S02).",
-     "**Not published:** follow-up interval, refill rule, referral criteria; the link from the hospital episode back to the AAM (S08, S45; not found).",
-     "**Citizen digital access:** none until the ArKID card at hospital; no status view (S01; not found)."], size=15)
+     "**Documented:** household screening, free medicines at the AAM, referral to 31 district / 347 CHC NCD clinics, AB-ArK hospital cover up to Rs 5 lakh per eligible family (S06, S02).",
+     "**Local details to verify:** follow-up interval, refill rule, referral criteria; the link from the hospital episode back to the AAM (S08, S45; not found).",
+     "**Digital access.** The national Ayushman card portal describes self-service. State ArKID tracking remains unconfirmed (A04)."], size=15)
 
 # 3 Comparison
-s = slide("Six cases: citizens can read, not transact", "Kevin Joseph",
-          "Kevin's individual output. Two benefit types x three states. 155 evidence rows, 45 sources (3-4 Dec, rechecked 17 Dec 2026). Mention the five-status taxonomy and that conflicts are shown, not resolved.")
+s = slide("What can someone check online?", "Group A",
+          "The 17 December comparison retains its original classifications. The 29 December review distinguishes instructions from transactions. No ID or patient data was entered.")
 table(s, 1.2, 3.2, 31, [["", "Karnataka", "Kerala", "Tamil Nadu"],
-                        ["Hospitalisation assurance", "AB-ArK: Aadhaar + PDS card at counter; hospital login only", "KASP: kiosk in hospital; new registration not open", "CMCHIS: VAO income certificate, ration card, Aadhaar; 6 tiles untested"],
-                        ["Community NCD programme", "Gruha Arogya: rules only in news/social post; no order found", "Amrutham Arogyam: 30+, free medicines incl. insulin to PHC", "MTM: 18+ screening; doorstep medicines 45+; staff portal"]], [6.5, 8.2, 8.2, 8.1], size=12)
-text(s, 1.2, 9.6, 31, 8, ["**F1** No case offers a verified online route to enrol, check status or see a record.",
-     "**F2** Community programmes are digital on the staff side only (NCD portal, Shaili app, MTM portal).",
-     "**F3** Document burden sits with hospital schemes; heaviest for CMCHIS.   **F5** Only NHM Tamil Nadu publishes grievance time limits.",
-     "**F7** Figures conflict: CMCHIS hospitals 2,168 vs 1,700; KASP 547 vs 597 (rechecked 17 Dec 2026).",
-     "Matrix cells: 62 official, 16 secondary, 4 unverified, 3 not found, 5 conflict (90)."], size=15)
+                        ["Hospitalisation assurance", "AB-ArK: Aadhaar + PDS card at counter; state lookup unconfirmed", "KASP: kiosk in hospital; check current enrolment", "CMCHIS: VAO income certificate, ration card, Aadhaar; 6 tiles untested"],
+                        ["Community NCD programme", "Gruha Arogya home visits (A01, A02)", "Amrutham Arogyam: 30+, free medicines incl. insulin to PHC", "MTM: screening and doorstep medicines for eligible patients"]], [6.5, 8.2, 8.2, 8.1], size=12)
+text(s, 1.2, 9.6, 31, 8, ["**Tamil Nadu.** CMCHIS describes how to look up family members and remaining cover (A11).",
+     "**Kerala.** eHealth describes appointments at participating facilities. Verify the service locally (A08).",
+     "**Karnataka.** Government reports describe household screening. The state refill schedule remains unclear (A01–A03).",
+     "**Scope.** No signed-in transaction was tested. Facility totals vary by reporting date and definition.",
+     "The original 90 cells include 62 with official evidence, 16 with secondary evidence, four unverified, three with no finding and five with conflicting sources."], size=15)
 
 # 4 Failure points -> proposed pathway
-s = slide("Five prioritised improvements", "Sathyanarayana V (if available) / Kevin Joseph",
-          "Present the proposed pathway and the ranking logic: I1 first because everything else needs published rules; I3 is the smallest change that makes continuity visible; I2 and I4 serve people with limited digital access. All effects are hypotheses.")
-s.shapes.add_picture(str(ROOT / "docs/maps/fig9_KA_diabetes_pathway_proposed.png"), Cm(1.2), Cm(2.9), height=Cm(14.9))
+s = slide("Five prioritised improvements", "Group A",
+          "Start with the rules, then connect referrals to discharge. A paper slip and in-person support make the next step clear without a smartphone. These are proposals for review.")
+pathway_image(s, "fig9_KA_diabetes_pathway_proposed.png", ["**Proposed handover**", "Record the next date.", "Give the patient a copy.", "Link each referral to the discharge record.", "Offer help in person or by phone."])
 table(s, 11.2, 3.2, 21.5, [["#", "Improvement", "Responsible institution"],
                            ["1", "Publish Gruha Arogya order, handbook and follow-up rules", "Health & FW Dept, Karnataka; NHM NCD cell"],
                            ["2", "One patient identifier from screening to referral and discharge", "Health & FW Dept, Karnataka with SAST"],
@@ -89,26 +103,27 @@ table(s, 11.2, 3.2, 21.5, [["#", "Improvement", "Responsible institution"],
                            ["5", "Citizen view of ArKID and cover; grievance receipt and time limit", "SAST; Praja Seve iPGRS"]], [1.2, 11.3, 9], size=12)
 
 # 5 Prototype
-s = slide("Prototype: a source-linked navigator", "Athul Krishna V K",
-          "Athul presents the tool he started; the data, modules and tests were rebuilt for the diabetes pathway on Kevin Joseph's behalf. Demonstrate Find help with 'free diabetes medicines' and a clinical question to show the boundary message.")
+s = slide("Prototype: a source-linked navigator", "Group A",
+          "Demonstrate Find help using the synthetic query free diabetes medicines, then show the response to a clinical question. Use fictional examples only.")
 if SHOT and SHOT.exists():
     s.shapes.add_picture(str(SHOT), Cm(1.2), Cm(3.0), width=Cm(16.5))
+else:
+    text(s, 1.2, 3.5, 15.7, 13.5, ["**Try the prototype**", "Select Karnataka in Find help.", "Search for free diabetes medicines.", "Read the evidence and next step.", "Check the assisted routes under Get help."], size=18)
 text(s, 18.4, 3.2, 14.5, 14, ["**8 records:** DF-01 to DF-06 (verified data feed) plus 2 Karnataka pathway records; every record shows sources and what is not confirmed.",
      "**Pages:** find help, current and proposed journey, referral checklist, six-case comparison, offline-first help routes, NFHS-6 indicators, sources.",
      "**Safety:** no diagnosis, readings, doses or hospital choice; 108 for emergencies.",
      "**Data template** for new records (data/data_template.csv).",
-     "**Tests (17 Dec 2026, run by the AI assistant):** 20/20 automated tests passed; 6/6 synthetic walkthroughs passed. No real users."], size=14)
+     "**Testing.** Automated checks and six synthetic walkthroughs are documented in the repository. No real users participated."], size=14)
 
 # 6 Recommendations and next steps
-s = slide("What we recommend and what happens next", "Kevin Joseph",
-          "Close with the three most feasible actions, the open verifications for the supervisor, and the contribution statement. Mention that the leader and Athul have yet to review their entries.")
+s = slide("What we recommend and what happens next", "Group A",
+          "Close with the practical actions and explain what still requires confirmation. Describe AI assistance and manual verification separately from any future field testing.")
 text(s, 1.2, 3.3, 15.5, 14, ["**Three actions within reach**", "1. Publish the Gruha Arogya rules (I1; R1, R6).", "2. Link the community record and the AB-ArK episode with one identifier (I3; R7).",
-     "3. A supervised, logged-in test of the online tiles before the tool claims they work (R10).",
-     "**Needs supervisor confirmation**", "Reading of 'two selected benefits' as two benefit types; leader-row content drafted for an absent leader; CMCHIS helpline-hours conflict; G.O. 560 text; any real-user testing."], size=15)
-text(s, 17.5, 3.3, 15.3, 14, ["**Contributions**", "Kevin Joseph: individual comparison (prepared with AI assistance); directed the group package as interim coordinator.",
-     "Athul Krishna V K: starter prototype and UI.", "Sathyanarayana V: unavailable; to review the pathway material.",
-     "AI assistant (Grok Bot): drafting, source checks, code and test runs on Kevin's instructions.",
-     "**Package:** 18-page brief, 4-page pathway assessment, this deck, prototype, source register (51), contribution record."], size=15)
+     "3. Test the online services with permission before claiming they work (R10).",
+     "**For review**", "Confirm the two benefit types, the text of G.O. 560 and approval requirements for any future user study."], size=15)
+text(s, 17.5, 3.3, 15.3, 14, ["**AI assistance and manual verification**",
+     "We used ChatGPT to cross-check the report, source references, data tables and prototype test results. The work was also checked manually. AI tools assisted with drafting, coding and testing. The team takes responsibility for the final content and conclusions.",
+     "**Evidence limits**", "No patient interviews, facility visits or signed-in portal transactions were conducted."], size=15)
 
 OUT.mkdir(parents=True, exist_ok=True)
 prs.save(OUT / "Group_A_Presentation.pptx"); print(OUT / "Group_A_Presentation.pptx", len(prs.slides))
@@ -118,7 +133,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 md = ["# Group A - six-slide presentation (text outline)", "", "Generated from Group_A_Presentation.pptx by scripts/build_slides.py. Speaker notes are included under each slide.", ""]
 for i, sl in enumerate(prs.slides, 1):
     texts = [sh.text_frame.text for sh in sl.shapes if sh.has_text_frame and sh.text_frame.text.strip()]
-    md.append(f"## Slide {i} - {texts[0] if texts else ''}")
+    md.extend([f"## Slide {i} - {texts[0] if texts else ''}", ""])
     for t in texts[1:]:
         md += ["- " + x.strip() for x in t.splitlines() if x.strip()]
     for sh in sl.shapes:

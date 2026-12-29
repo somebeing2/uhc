@@ -165,14 +165,14 @@ Synthetic walkthroughs T1-T6
 
 | File | Content | Columns |
 |---|---|---|
-| research/source_register.csv | Master register of 51 sources; verification_status Verified / Needs confirmation / Not located; origin = Kevin's register or added | source_id, title, publisher, url, source_type, publication_date, date_accessed, opened, verification_status, reliability_note, used_for, origin |
-| research/evidence_matrix.csv | 155 evidence rows from Kevin's final matrix | #, Case ID, State, Scheme, Criterion, Criterion name, Value, Source ID, Source date, Status, Comment / what would resolve |
-| research/verification_required.csv | 23 open verification items with outcomes of 4 and 17 December 2026 | #, Case ID, Criterion, Item as recorded, Status, Source ID, What would resolve it, Outcome (4 December 2026), Priority, Target date, Outcome (17 December 2026) |
-| research/individual_source_register.csv | Kevin's 45-source register as submitted | ID, Title, Publisher, URL, Document date, Access date, Source type, Opened successfully (Yes / Partly / No), Reliability note, Cases and criteria supported, Recheck 17-12-2026 |
-| research/data_feed.csv | Kevin's verified group data feed DF-01 to DF-06 | Record ID, Benefit, State, Who is eligible, Documents needed, How to apply, Where to get help, Grievance route, Official source URL, Date verified, Status, Fields to be confirmed (not included above) |
-| research/decision_log.csv | DEC01-DEC11 (maternal scope, superseded) and DEC12-DEC18 (proposed, Kevin to confirm) | decision_id, date, decision, options_considered, rationale, evidence_ids, made_by, status, needs_supervisor_confirmation |
-| research/information_gaps.csv | 27 open gaps with what would resolve them | gap_id, case_or_area, description, status, what_would_resolve, owner, priority |
-| research/contribution_record.csv | Who did what, including the AI assistant; review status per member | member, assigned_role, task_sheet_assignment, actual_contribution, evidence, dates, review_status, notes |
+| research/source_register.csv | Master register of 51 sources; verification_status Verified / Needs confirmation / Not located; origin = the register or added | source_id, title, publisher, url, source_type, publication_date, date_accessed, opened, verification_status, reliability_note, used_for, origin |
+| research/evidence_matrix.csv | 155 evidence rows from the final matrix | #, Case ID, State, Scheme, Criterion, Criterion name, Value, Source ID, Source date, Status, Comment / what would resolve |
+| research/verification_required.csv | 23 baseline verification items with outcomes of 4 and 17 December 2026 | #, Case ID, Criterion, Item as recorded, Status, Source ID, What would resolve it, Outcome (4 December 2026), Priority, Target date, Outcome (17 December 2026) |
+| research/individual_source_register.csv | the 45-source register as submitted | ID, Title, Publisher, URL, Document date, Access date, Source type, Opened successfully (Yes / Partly / No), Reliability note, Cases and criteria supported, Recheck 17-12-2026 |
+| research/data_feed.csv | the verified group data feed DF-01 to DF-06 | Record ID, Benefit, State, Who is eligible, Documents needed, How to apply, Where to get help, Grievance route, Official source URL, Date verified, Status, Fields to be confirmed (not included above) |
+| research/decision_log.csv | DEC01-DEC11 (maternal scope, superseded) and DEC12-DEC18 (current scope and review decisions) | decision_id, date, decision, options_considered, rationale, evidence_ids, made_by, status, needs_supervisor_confirmation |
+| research/information_gaps.csv | 27 tracked gaps with what would resolve them | gap_id, case_or_area, description, status, what_would_resolve, owner, priority |
+| research/contribution_record.csv | Blank template for later team review | member, assigned_role, task_sheet_assignment, actual_contribution, evidence, dates, review_status, notes |
 | research/failure_points.csv | FP1-FP5 on the Karnataka pathway | id, pathway_step, failure_point, evidence, sources, status |
 | research/improvements.csv | Five ranked improvements with responsible institutions | rank, id, improvement, addresses, responsible_institution, supporting_actors, link_to_recommendations, expected_effect_hypothesis, why_this_rank |
 | research/recommendations.csv | R1-R10 from the individual report | id, recommendation, finding, institution, expected_effect_hypothesis |

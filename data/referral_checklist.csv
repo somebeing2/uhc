@@ -4,4 +4,4 @@ K2,Carry your Aadhaar card and PDS (food) card to the public health institution.
 K3,Staff check your identity with Aadhaar e-KYC and issue or check your ArKID (Rs 10 at a public health institution).,AB-ArK enrolment step,S01;S02,Verified (official)
 K4,Treatment at an empanelled private hospital needs a referral from the public institution and Aadhaar authentication. Emergencies can go direct.,AB-ArK referral rule,S01;S05,Verified (official)
 K5,For help call the SAST helpline 1800 425 8330 or Arogya Mitra 1800 425 2646.,Assisted route,S04,Verified (official)
-K6,"After discharge, go back to your Ayushman Arogya Mandir and ask staff how your follow-up will be arranged.",No published rule says how the hospital informs the AAM,S08,Not found (rule); suggestion only
+K6,"After discharge, go back to your Ayushman Arogya Mandir and ask staff how your follow-up will be arranged.",The reviewed material does not describe a standard handover to the AAM,S08,Not found (rule); suggestion only
